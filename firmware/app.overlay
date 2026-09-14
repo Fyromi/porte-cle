@@ -1,0 +1,9 @@
+/ {
+	leds {
+		compatible = "gpio-leds";
+
+		led_test: led_test {
+			gpios = <&xiao_d 0 GPIO_ACTIVE_HIGH>;
+		};
+	};
+};
