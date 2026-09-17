@@ -2,8 +2,24 @@
 	leds {
 		compatible = "gpio-leds";
 
-		led_test: led_test {
+		feu_rouge: feu_rouge {
 			gpios = <&xiao_d 0 GPIO_ACTIVE_HIGH>;
+		};
+
+		feu_orange: feu_orange {
+			gpios = <&xiao_d 1 GPIO_ACTIVE_HIGH>;
+		};
+
+		feu_vert: feu_vert {
+			gpios = <&xiao_d 2 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	button {
+		compatible = "gpio-keys";
+
+		boutton_vert: boutton_vet {
+			gpios = <&xiao_d 3 GPIO_ACTIVE_HIGH>;
 		};
 	};
 };
