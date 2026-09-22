@@ -1,42 +1,43 @@
+/*
+ * Premier essai de l'écran e-ink : un texte en dur, rien d'autre.
+ */
+
+#include <zephyr/device.h>
+#include <zephyr/display/cfb.h>
+#include <zephyr/drivers/display.h>
 #include <zephyr/kernel.h>
-#include <zephyr/drivers/gpio.h>
+#include <zephyr/logging/log.h>
 
-#define DUREE_VERT_MS   10000
-#define DUREE_ORANGE_MS 3000
-#define DUREE_ROUGE_MS  10000
+LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
 
-static const struct gpio_dt_spec rouge  = GPIO_DT_SPEC_GET(DT_NODELABEL(feu_rouge),  gpios);
-static const struct gpio_dt_spec orange = GPIO_DT_SPEC_GET(DT_NODELABEL(feu_orange), gpios);
-static const struct gpio_dt_spec vert   = GPIO_DT_SPEC_GET(DT_NODELABEL(feu_vert),   gpios);
-static const struct gpio_dt_spec boutton_vert = GPIO_DT_SPEC_GET(DT_NODELABEL(boutton_vert), gpios);
+static const struct device *const display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 
 int main(void)
 {
-	gpio_pin_configure_dt(&rouge, GPIO_OUTPUT);
-	gpio_pin_configure_dt(&orange, GPIO_OUTPUT);
-	gpio_pin_configure_dt(&vert, GPIO_OUTPUT);
-	gpio_pin_configure_dt(&boutton_vert, GPIO_INPUT);
+	int err;
 
-	while (1) {
-
-		if (gpio_pin_get_dt(&boutton_vert))
-		{
-			gpio_pin_set_dt(&vert, 1);
-			k_msleep(DUREE_VERT_MS);
-			gpio_pin_set_dt(&vert, 0);
-		}
-		
-
-		gpio_pin_set_dt(&vert, 1);
-		k_msleep(DUREE_VERT_MS);
-		gpio_pin_set_dt(&vert, 0);
-
-		gpio_pin_set_dt(&orange, 1);
-		k_msleep(DUREE_ORANGE_MS);
-		gpio_pin_set_dt(&orange, 0);
-
-		gpio_pin_set_dt(&rouge, 1);
-		k_msleep(DUREE_ROUGE_MS);
-		gpio_pin_set_dt(&rouge, 0);
+	if (!device_is_ready(display)) {
+		LOG_ERR("Écran pas prêt");
+		return 0;
 	}
+
+	if (display_set_pixel_format(display, PIXEL_FORMAT_MONO10) != 0) {
+		LOG_ERR("Format de pixel refusé");
+		return 0;
+	}
+
+	err = cfb_framebuffer_init(display);
+	if (err) {
+		LOG_ERR("CFB : err %d", err);
+		return 0;
+	}
+
+	cfb_framebuffer_clear(display, true);
+	cfb_print(display, "Bonjour", 0, 0);
+	cfb_print(display, "porte-cle", 0, 20);
+
+	err = cfb_framebuffer_finalize(display);
+	LOG_INF("Écran mis à jour (err %d)", err);
+
+	return 0;
 }
