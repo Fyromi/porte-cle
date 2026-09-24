@@ -1,6 +1,6 @@
 /*
  * Écran e-ink Waveshare 2.13" V4 (SSD1680) sur la XIAO nRF52840 :
- *   BUSY -> D1   RST -> D0   DC -> D2   CS -> D3
+ *   BUSY -> D0   RST -> D1   DC -> D2   CS -> D3
  *   CLK  -> D8   DIN -> D10  VCC -> 3V3 GND -> GND
  */
 
@@ -13,7 +13,7 @@
 		compatible = "zephyr,mipi-dbi-spi";
 		spi-dev = <&xiao_spi>;
 		dc-gpios = <&xiao_d 2 GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&xiao_d 0 GPIO_ACTIVE_LOW>;
+		reset-gpios = <&xiao_d 1 GPIO_ACTIVE_LOW>;
 		#address-cells = <1>;
 		#size-cells = <0>;
 
@@ -24,7 +24,7 @@
 			reg = <0>;
 			width = <250>;
 			height = <122>;
-			busy-gpios = <&xiao_d 1 GPIO_ACTIVE_HIGH>;
+			busy-gpios = <&xiao_d 0 GPIO_ACTIVE_HIGH>;
 			tssv = <0x80>;
 
 			full {
