@@ -1,0 +1,18 @@
+mainmenu "Porte-cle horaires"
+
+menu "Application"
+
+config APP_FULL_REFRESH_EVERY
+	int "Rafraîchissement complet de l'écran toutes les N mises à jour"
+	default 20
+	help
+	  Les autres mises à jour sont partielles (plus rapides, sans
+	  clignotement). Un rafraîchissement complet efface les traces.
+
+module = APP
+module-str = app
+source "subsys/logging/Kconfig.template.log_config"
+
+endmenu
+
+source "Kconfig.zephyr"
