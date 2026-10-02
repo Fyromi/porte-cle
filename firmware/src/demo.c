@@ -9,11 +9,13 @@ static struct transit_fav favs[] = {
 	{"TER", "Gare de l'Est", "Meaux", {12, 27}},
 };
 
+#define FAV_COUNT (sizeof(favs) / sizeof(favs[0]))
+
 static unsigned int current;
 
 void demo_tick(void)
 {
-	for (unsigned int i = 0; i < sizeof(favs) / sizeof(favs[0]); i++) {
+	for (unsigned int i = 0; i < FAV_COUNT; i++) {
 		for (int k = 0; k < 2; k++) {
 			favs[i].minutes[k]--;
 			if (favs[i].minutes[k] < 0) {
@@ -21,6 +23,16 @@ void demo_tick(void)
 			}
 		}
 	}
+}
+
+void demo_next(void)
+{
+	current = (current + 1) % FAV_COUNT;
+}
+
+void demo_prev(void)
+{
+	current = (current + FAV_COUNT - 1) % FAV_COUNT;
 }
 
 const struct transit_fav *demo_current(void)

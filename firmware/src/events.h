@@ -1,0 +1,21 @@
+/*
+ * File d'événements de l'application, traitée par le thread main.
+ * events_post() peut être appelée depuis n'importe quel thread.
+ */
+
+#ifndef EVENTS_H_
+#define EVENTS_H_
+
+#include <zephyr/kernel.h>
+
+enum app_event {
+	EVT_NEXT, /* bouton favori suivant */
+	EVT_PREV, /* bouton favori précédent */
+};
+
+void events_post(enum app_event evt);
+
+/* Attend un événement. Renvoie 0, ou -EAGAIN si rien avant timeout. */
+int events_wait(enum app_event *evt, k_timeout_t timeout);
+
+#endif /* EVENTS_H_ */

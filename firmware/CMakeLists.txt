@@ -5,6 +5,8 @@ project(porte_cle)
 
 target_sources(app PRIVATE
 	src/main.c
+	src/events.c
+	src/inputs.c
 	src/demo.c
 	src/ui.c
 	src/draw.c
