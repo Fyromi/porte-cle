@@ -61,3 +61,8 @@
 &xiao_spi {
 	cs-gpios = <&xiao_d 3 GPIO_ACTIVE_LOW>;
 };
+
+/* D4 et D5 servent de boutons : on coupe l'I2C qui les utilise par défaut */
+&xiao_i2c {
+	status = "disabled";
+};
