@@ -23,7 +23,7 @@ int draw_init(void);
 
 uint16_t draw_screen_width(void);
 
-/* Texte (police choisie par draw_init) */
+/* Texte en gras (dessiné deux fois, décalé d'un pixel) */
 void draw_text(enum draw_font font, const char *text, int16_t x, int16_t y);
 int16_t draw_text_width(enum draw_font font, const char *text);
 

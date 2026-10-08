@@ -48,8 +48,10 @@ uint16_t draw_screen_width(void)
 
 void draw_text(enum draw_font font, const char *text, int16_t x, int16_t y)
 {
+	/* Le CFB superpose les pixels : deux passes décalées = gras */
 	cfb_framebuffer_set_font(display, fonts[font].idx);
 	cfb_draw_text(display, text, x, y);
+	cfb_draw_text(display, text, x + 1, y);
 }
 
 int16_t draw_text_width(enum draw_font font, const char *text)

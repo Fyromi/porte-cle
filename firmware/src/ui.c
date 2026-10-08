@@ -2,7 +2,8 @@
  * Mise en page :
  *
  *   +--------------------------------------------+
- *   |#### M1  Chateau de Vincennes ##############|  bandeau noir : ligne + direction
+ *   | (1)  Chateau de Vincennes                  |  logo + direction
+ *   |============================================|
  *   |      2 min          |      6 min           |  2 prochains passages
  *   |                                            |
  *   | Nation                                     |  arrêt
@@ -11,6 +12,7 @@
 
 #include "ui.h"
 #include "draw.h"
+#include "logo.h"
 
 #include <stdio.h>
 
@@ -22,9 +24,10 @@
 
 LOG_MODULE_REGISTER(ui, CONFIG_APP_LOG_LEVEL);
 
-#define MARGIN      4
-#define HEADER_H    24
-#define DEPARTURE_Y 46
+#define MARGIN        4
+#define LOGO_CENTER_Y 14
+#define HEADER_LINE_Y 30
+#define DEPARTURE_Y   50
 #define FOOTER_Y    104
 #define UNIT_GAP    6
 
@@ -32,17 +35,20 @@ static const struct device *const display = DEVICE_DT_GET(DT_CHOSEN(zephyr_displ
 
 static unsigned int updates_since_full;
 
+/*
+ * En-tête blanc : logo de la ligne puis direction, souligné d'un trait épais.
+ * (Un bandeau noir inversait aussi les logos, qui disparaissaient dedans.)
+ */
 static void draw_header(const struct transit_fav *fav, int16_t width)
 {
-	char title[TRANSIT_LINE_LEN + TRANSIT_DIR_LEN + 2];
-	char cut[sizeof(title)];
+	char cut[TRANSIT_DIR_LEN];
+	int16_t x = MARGIN + logo_draw(fav->line, MARGIN, LOGO_CENTER_Y) + 8;
 
-	snprintf(title, sizeof(title), "%s %s", fav->line, fav->direction);
-	draw_fit(cut, sizeof(cut), title, FONT_SMALL, width - 2 * MARGIN);
-	draw_text(FONT_SMALL, cut, MARGIN, (HEADER_H - FONT_SMALL_HEIGHT) / 2);
+	draw_fit(cut, sizeof(cut), fav->direction, FONT_SMALL, width - x - MARGIN);
+	draw_text(FONT_SMALL, cut, x, LOGO_CENTER_Y - FONT_SMALL_HEIGHT / 2);
 
-	/* Bandeau noir derrière la ligne et la direction */
-	cfb_invert_area(display, 0, 0, width, HEADER_H);
+	draw_line(0, HEADER_LINE_Y, width - 1, HEADER_LINE_Y);
+	draw_line(0, HEADER_LINE_Y + 1, width - 1, HEADER_LINE_Y + 1);
 }
 
 static void draw_departure(int16_t minutes, int16_t col_x, int16_t col_w)
@@ -65,7 +71,7 @@ static void draw_fav(const struct transit_fav *fav)
 	draw_header(fav, width);
 	draw_departure(fav->minutes[0], 0, width / 2);
 	draw_departure(fav->minutes[1], width / 2, width / 2);
-	draw_line(width / 2, HEADER_H + 12, width / 2, FOOTER_Y - 12);
+	draw_line(width / 2, HEADER_LINE_Y + 12, width / 2, FOOTER_Y - 12);
 	draw_text(FONT_SMALL, fav->stop, MARGIN, FOOTER_Y);
 }
 

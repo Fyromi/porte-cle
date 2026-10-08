@@ -10,4 +10,6 @@ target_sources(app PRIVATE
 	src/demo.c
 	src/ui.c
 	src/draw.c
+	src/shapes.c
+	src/logo.c
 )
