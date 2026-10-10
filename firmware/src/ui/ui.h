@@ -5,7 +5,7 @@
 #ifndef UI_H_
 #define UI_H_
 
-#include "transit.h"
+#include "transit/transit.h"
 
 int ui_init(void);
 

@@ -6,7 +6,7 @@
 #ifndef DEMO_H_
 #define DEMO_H_
 
-#include "transit.h"
+#include "transit/transit.h"
 
 /* Une minute de plus : chaque passage se rapproche (et revient au départ) */
 void demo_tick(void);

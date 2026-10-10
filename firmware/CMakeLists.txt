@@ -3,13 +3,20 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 
 project(porte_cle)
 
+target_include_directories(app PRIVATE src)
+
+# Application : boucle d'événements, entrées, horaires de démonstration
 target_sources(app PRIVATE
 	src/main.c
 	src/events.c
 	src/inputs.c
 	src/demo.c
-	src/ui.c
-	src/draw.c
-	src/shapes.c
-	src/logo.c
+)
+
+# Affichage e-ink
+target_sources(app PRIVATE
+	src/ui/ui.c
+	src/ui/draw.c
+	src/ui/shapes.c
+	src/ui/logo.c
 )

@@ -12,7 +12,7 @@
 
 #include "demo.h"
 #include "events.h"
-#include "ui.h"
+#include "ui/ui.h"
 
 LOG_MODULE_REGISTER(app, CONFIG_APP_LOG_LEVEL);
 

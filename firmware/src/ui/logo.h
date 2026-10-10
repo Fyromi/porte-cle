@@ -1,5 +1,5 @@
 /*
- * Logo d'une ligne, déduit de son nom (utilisé par ui.c) :
+ * Logo d'une ligne, déduit de son nom (interne au dossier ui/) :
  *   "M3", "M14"    -> numéro blanc dans un rond noir   (métro)
  *   "RER B" ou "B" -> lettre noire dans un cercle      (RER)
  *   autre ("TER")  -> texte dans un rectangle à coins arrondis

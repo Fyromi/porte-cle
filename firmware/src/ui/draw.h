@@ -1,10 +1,10 @@
 /*
- * Primitives de dessin sur le framebuffer de l'écran (utilisé par ui.c).
+ * Primitives de dessin sur le framebuffer de l'écran (interne au dossier ui/).
  * Rien n'est envoyé à l'écran ici : voir ui_render().
  */
 
-#ifndef DRAW_H_
-#define DRAW_H_
+#ifndef UI_DRAW_H_
+#define UI_DRAW_H_
 
 #include <stddef.h>
 #include <stdint.h>
@@ -33,4 +33,4 @@ const char *draw_fit(char *buf, size_t size, const char *text, enum draw_font fo
 
 void draw_line(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
 
-#endif /* DRAW_H_ */
+#endif /* UI_DRAW_H_ */

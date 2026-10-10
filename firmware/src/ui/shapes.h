@@ -1,5 +1,5 @@
 /*
- * Formes dessinées sur le framebuffer (utilisé par ui.c) :
+ * Formes dessinées sur le framebuffer (interne au dossier ui/) :
  * disques et lignes inversés (noir <-> blanc), contours épais.
  */
 
