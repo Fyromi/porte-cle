@@ -12,6 +12,7 @@
 
 #include "demo.h"
 #include "events.h"
+#include "inputs.h"
 #include "ui/ui.h"
 
 LOG_MODULE_REGISTER(app, CONFIG_APP_LOG_LEVEL);
@@ -36,6 +37,11 @@ int main(void)
 	if (err) {
 		LOG_ERR("Écran indisponible (err %d)", err);
 		return 0;
+	}
+
+	err = inputs_init();
+	if (err) {
+		LOG_ERR("Bluetooth indisponible (err %d)", err);
 	}
 
 	while (1) {

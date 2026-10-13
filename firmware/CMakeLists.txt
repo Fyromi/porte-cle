@@ -20,3 +20,10 @@ target_sources(app PRIVATE
 	src/ui/shapes.c
 	src/ui/logo.c
 )
+
+# Bluetooth : lien avec l'iPhone, notifications (ANCS)
+target_sources(app PRIVATE
+	src/ble/ancs_link.c
+	src/ble/ancs_discovery.c
+	src/ble/ancs_notif.c
+)

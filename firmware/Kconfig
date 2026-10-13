@@ -2,6 +2,11 @@ mainmenu "Porte-cle horaires"
 
 menu "Application"
 
+config APP_PAYLOAD_MAX_LEN
+	int "Taille max d'un message reçu de l'iPhone (octets)"
+	default 512
+	range 64 2048
+
 config APP_FULL_REFRESH_EVERY
 	int "Rafraîchissement complet de l'écran toutes les N mises à jour"
 	default 20
