@@ -8,8 +8,7 @@
 #ifndef ANCS_NOTIF_H_
 #define ANCS_NOTIF_H_
 
-#include <bluetooth/services/ancs_client.h>
-
+#include "ancs_client.h"
 #include "ancs_link.h"
 
 int ancs_notif_init(const struct ancs_link_cb *cb);

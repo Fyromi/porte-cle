@@ -27,3 +27,11 @@ target_sources(app PRIVATE
 	src/ble/ancs_discovery.c
 	src/ble/ancs_notif.c
 )
+
+# Copie modifiée du client ANCS du SDK (voir lib/ancs_client/ancs_client.h)
+target_sources(app PRIVATE
+	lib/ancs_client/ancs_client.c
+	lib/ancs_client/ancs_attr_parser.c
+	lib/ancs_client/ancs_app_attr_get.c
+)
+target_include_directories(app PRIVATE lib/ancs_client)

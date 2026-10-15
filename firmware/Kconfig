@@ -20,4 +20,17 @@ source "subsys/logging/Kconfig.template.log_config"
 
 endmenu
 
+menu "Client ANCS (copie modifiée du SDK, lib/ancs_client)"
+
+config APP_ANCS_CP_BUFF_SIZE
+	int "Taille du tampon d'envoi du Control Point"
+	default 160
+	range 20 65535
+
+module = APP_ANCS
+module-str = ANCS client
+source "subsys/logging/Kconfig.template.log_config"
+
+endmenu
+
 source "Kconfig.zephyr"
