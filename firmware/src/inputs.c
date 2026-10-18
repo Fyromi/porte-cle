@@ -1,22 +1,40 @@
 #include "inputs.h"
 #include "ble/ancs_link.h"
 #include "events.h"
+#include "favorites.h"
+#include "transit/transit.h"
 
 #include <zephyr/input/input.h>
+#include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
 LOG_MODULE_REGISTER(inputs, CONFIG_APP_LOG_LEVEL);
 
-/* Thread Bluetooth : pour l'instant on regarde juste ce qui arrive */
+/* Dernière liste reçue (thread Bluetooth), rangée par main sur EVT_DATA */
+static struct transit_update pending;
+static bool has_pending;
+static K_MUTEX_DEFINE(pending_lock);
+
+static atomic_t link_ready;
+
+/* Thread Bluetooth */
 static void on_message(const char *msg)
 {
-	LOG_INF("Notification : %s", msg);
+	k_mutex_lock(&pending_lock, K_FOREVER);
+	if (transit_parse(msg, &pending)) {
+		LOG_WRN("Message illisible");
+	}
+	has_pending = true;
+	k_mutex_unlock(&pending_lock);
+
+	events_post(EVT_DATA);
 }
 
 /* Thread Bluetooth */
 static void on_link_ready(bool ready)
 {
-	LOG_INF("iPhone %s", ready ? "prêt" : "absent");
+	atomic_set(&link_ready, ready);
+	events_post(EVT_LINK);
 }
 
 static const struct ancs_link_cb link_cb = {
@@ -27,8 +45,12 @@ static const struct ancs_link_cb link_cb = {
 /* Thread input (boutons, anti-rebond fait par le driver gpio-keys) */
 static void on_input(struct input_event *evt, void *user_data)
 {
+	if (evt->type != INPUT_EV_KEY) {
+		return;
+	}
+
 	/* value == 1 : bouton enfoncé (0 : relâché) */
-	if (evt->type != INPUT_EV_KEY || evt->value != 1) {
+	if (evt->value != 1) {
 		return;
 	}
 
@@ -43,4 +65,28 @@ INPUT_CALLBACK_DEFINE(NULL, on_input, NULL);
 int inputs_init(void)
 {
 	return ancs_link_init(&link_cb);
+}
+
+bool inputs_take_data(void)
+{
+	static struct transit_update update;
+	bool taken;
+
+	k_mutex_lock(&pending_lock, K_FOREVER);
+	taken = has_pending;
+	update = pending;
+	has_pending = false;
+	k_mutex_unlock(&pending_lock);
+
+	if (!taken) {
+		return false;
+	}
+
+	favorites_apply(&update);
+	return true;
+}
+
+bool inputs_link_ready(void)
+{
+	return atomic_get(&link_ready);
 }

@@ -1,5 +1,5 @@
 /*
- * Recherche du service ANCS de l'iPhone (interne au dossier ble/).
+ * Recherche des services de l'iPhone (interne au dossier ble/).
  *
  * L'iPhone peut publier ANCS un peu après la connexion : on écoute aussi
  * son service GATT, qui prévient quand ses services changent.

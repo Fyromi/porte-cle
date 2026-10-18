@@ -9,8 +9,10 @@
 #include <zephyr/kernel.h>
 
 enum app_event {
-	EVT_NEXT, /* bouton favori suivant */
-	EVT_PREV, /* bouton favori précédent */
+	EVT_DATA,   /* nouveaux horaires reçus */
+	EVT_NEXT,   /* bouton favori suivant */
+	EVT_PREV,   /* bouton favori précédent */
+	EVT_LINK,   /* iPhone connecté / déconnecté */
 };
 
 void events_post(enum app_event evt);

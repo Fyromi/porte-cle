@@ -1,12 +1,20 @@
 /*
- * Entrées de l'application : Bluetooth (notifications de l'iPhone) et
+ * Entrées de l'application : Bluetooth (horaires, état de l'iPhone) et
  * boutons. Chacune est transformée en événement (voir events.h).
  */
 
 #ifndef INPUTS_H_
 #define INPUTS_H_
 
+#include <stdbool.h>
+
 /* Démarre le Bluetooth */
 int inputs_init(void);
+
+/* Sur EVT_DATA : remplace la liste des favoris. Renvoie true si un message a été pris. */
+bool inputs_take_data(void);
+
+/* iPhone connecté et notifications actives ? */
+bool inputs_link_ready(void);
 
 #endif /* INPUTS_H_ */

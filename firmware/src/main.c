@@ -1,60 +1,85 @@
 /*
- * Porte-clé horaires : affiche les prochains passages d'un favori.
+ * Porte-clé horaires : affiche les prochains passages reçus de l'iPhone.
  *
- * Pour l'instant, les horaires viennent de demo.c ; ils viendront de
- * l'iPhone plus tard. Les boutons (inputs.c) deviennent des événements
- * (events.h), traités ici. L'écran est redessiné après chaque événement et
- * chaque minute.
+ * Les entrées (Bluetooth, boutons) deviennent des événements
+ * (events.h), traités ici dans le thread main. Après chaque événement, on
+ * redessine l'écran : view.c calcule quoi montrer, ui_render() ne
+ * rafraîchit l'e-ink que si quelque chose a changé.
  */
 
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
-#include "demo.h"
 #include "events.h"
+#include "favorites.h"
 #include "inputs.h"
 #include "ui/ui.h"
+#include "view.h"
 
 LOG_MODULE_REGISTER(app, CONFIG_APP_LOG_LEVEL);
 
-#define MINUTE_MS (60 * 1000)
-
-static void handle_event(enum app_event evt)
+static void on_button(enum app_event evt)
 {
 	if (evt == EVT_NEXT) {
-		demo_next();
+		favorites_next();
 	} else {
-		demo_prev();
+		favorites_prev();
 	}
 }
 
-int main(void)
+static void on_data(void)
 {
-	int64_t next_tick = k_uptime_get() + MINUTE_MS;
-	enum app_event evt;
-	int err = ui_init();
+	(void)inputs_take_data();
+}
 
+static void handle_event(enum app_event evt)
+{
+	switch (evt) {
+	case EVT_DATA:
+		on_data();
+		break;
+	case EVT_NEXT:
+	case EVT_PREV:
+		on_button(evt);
+		break;
+	case EVT_LINK: /* rien à faire : view_build() lit l'état de la liaison */
+		break;
+	}
+}
+
+static void render(void)
+{
+	struct ui_view view;
+
+	view_build(&view);
+	ui_render(&view);
+}
+
+static void start(void)
+{
+	int err;
+
+	err = ui_init();
 	if (err) {
 		LOG_ERR("Écran indisponible (err %d)", err);
-		return 0;
 	}
 
 	err = inputs_init();
 	if (err) {
 		LOG_ERR("Bluetooth indisponible (err %d)", err);
 	}
+}
+
+int main(void)
+{
+	enum app_event evt;
+
+	start();
 
 	while (1) {
-		err = ui_render(demo_current());
-		if (err) {
-			LOG_ERR("Écriture écran impossible (err %d)", err);
-		}
-
-		if (events_wait(&evt, K_TIMEOUT_ABS_MS(next_tick)) == 0) {
+		render();
+		if (events_wait(&evt, K_FOREVER) == 0) {
 			handle_event(evt);
-		} else {
-			demo_tick();
-			next_tick += MINUTE_MS;
 		}
 	}
 

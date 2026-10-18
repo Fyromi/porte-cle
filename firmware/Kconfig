@@ -6,6 +6,8 @@ config APP_PAYLOAD_MAX_LEN
 	int "Taille max d'un message reçu de l'iPhone (octets)"
 	default 512
 	range 64 2048
+	help
+	  Un message PC1 contient toute la liste des favoris (10 au plus).
 
 config APP_FULL_REFRESH_EVERY
 	int "Rafraîchissement complet de l'écran toutes les N mises à jour"
@@ -13,6 +15,12 @@ config APP_FULL_REFRESH_EVERY
 	help
 	  Les autres mises à jour sont partielles (plus rapides, sans
 	  clignotement). Un rafraîchissement complet efface les traces.
+
+config APP_DISMISS_NOTIFICATIONS
+	bool "Effacer de l'iPhone les notifications d'horaires une fois lues"
+	default y
+	help
+	  Évite de remplir le centre de notifications de l'iPhone.
 
 module = APP
 module-str = app

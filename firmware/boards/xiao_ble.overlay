@@ -1,11 +1,13 @@
 /*
- * Écran e-ink Waveshare 2.13" V4 (SSD1680) sur la XIAO nRF52840 :
- *   BUSY -> D0   RST -> D1   DC -> D2   CS -> D3
- *   CLK  -> D8   DIN -> D10  VCC -> 3V3 GND -> GND
+ * Câblage sur la XIAO nRF52840 :
  *
- * Boutons (entre la broche et GND, pull-up interne) :
- *   Suivant   -> D4
- *   Précédent -> D5
+ *   Écran e-ink Waveshare 2.13" V4 (SSD1680)
+ *     BUSY -> D0   RST -> D1   DC -> D2   CS -> D3
+ *     CLK  -> D8   DIN -> D10  VCC -> 3V3 GND -> GND
+ *
+ *   Boutons (entre la broche et GND, pull-up interne)
+ *     Suivant   -> D4
+ *     Précédent -> D5
  */
 
 #include <zephyr/dt-bindings/input/input-event-codes.h>

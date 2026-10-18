@@ -1,8 +1,9 @@
 /*
  * Notifications de l'iPhone (interne au dossier ble/).
  *
- * Pour chaque notification signalée par l'iPhone, on demande son texte et
- * on le transmet à l'application.
+ * Pour chaque notification signalée par l'iPhone, on demande son texte ;
+ * si c'est un message d'horaires, on le transmet à l'application puis on
+ * efface la notification de l'iPhone.
  */
 
 #ifndef ANCS_NOTIF_H_

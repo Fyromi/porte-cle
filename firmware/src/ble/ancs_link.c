@@ -1,4 +1,4 @@
-/* Connexion avec l'iPhone : annonce, connexion, appairage */
+/* Connexion avec l'iPhone : annonce, connexion, appairage (suite : ancs_discovery.c) */
 
 #include "ancs_link.h"
 #include "ancs_discovery.h"
@@ -102,18 +102,37 @@ static struct bt_conn_auth_info_cb auth_info_cb = {
 	.pairing_failed = pairing_failed,
 };
 
-int ancs_link_init(const struct ancs_link_cb *cb)
+/* Allume le Bluetooth et recharge l'appairage mémorisé */
+static int bt_start(void)
+{
+	int err = bt_enable(NULL);
+
+	if (!err && IS_ENABLED(CONFIG_SETTINGS)) {
+		err = settings_load();
+	}
+
+	return err;
+}
+
+/* Services lus sur l'iPhone : notifications (ANCS) */
+static int clients_init(const struct ancs_link_cb *cb)
 {
 	int err = ancs_notif_init(cb);
 
 	if (!err) {
 		err = ancs_discovery_init();
 	}
+
+	return err;
+}
+
+int ancs_link_init(const struct ancs_link_cb *cb)
+{
+	int err;
+
+	err = clients_init(cb);
 	if (!err) {
-		err = bt_enable(NULL);
-	}
-	if (!err && IS_ENABLED(CONFIG_SETTINGS)) {
-		err = settings_load();
+		err = bt_start();
 	}
 	if (!err) {
 		err = bt_conn_auth_info_cb_register(&auth_info_cb);
