@@ -1,6 +1,7 @@
-/* Connexion avec l'iPhone : annonce, connexion, appairage (suite : ancs_discovery.c) */
+/* Connexion avec l'iPhone : connexion, appairage (suite : ancs_discovery.c) */
 
 #include "ancs_link.h"
+#include "ancs_adv.h"
 #include "ancs_discovery.h"
 #include "ancs_notif.h"
 
@@ -13,31 +14,6 @@
 
 LOG_MODULE_REGISTER(ancs_link, CONFIG_APP_LOG_LEVEL);
 
-#define DEVICE_NAME     CONFIG_BT_DEVICE_NAME
-#define DEVICE_NAME_LEN (sizeof(DEVICE_NAME) - 1)
-
-/* L'annonce indique qu'on cherche le service ANCS de l'iPhone */
-static const struct bt_data ad[] = {
-	BT_DATA_BYTES(BT_DATA_FLAGS, (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR)),
-	BT_DATA_BYTES(BT_DATA_SOLICIT128, BT_UUID_ANCS_VAL),
-};
-
-static const struct bt_data sd[] = {
-	BT_DATA(BT_DATA_NAME_COMPLETE, DEVICE_NAME, DEVICE_NAME_LEN),
-};
-
-static void advertise(void)
-{
-	int err = bt_le_adv_start(BT_LE_ADV_CONN_FAST_1, ad, ARRAY_SIZE(ad), sd, ARRAY_SIZE(sd));
-
-	if (err) {
-		LOG_ERR("Annonce impossible (err %d)", err);
-		return;
-	}
-
-	LOG_INF("Annonce (nom : %s)", DEVICE_NAME);
-}
-
 static void connected(struct bt_conn *conn, uint8_t err)
 {
 	if (err) {
@@ -46,6 +22,7 @@ static void connected(struct bt_conn *conn, uint8_t err)
 	}
 
 	LOG_INF("iPhone connecté");
+	ancs_adv_connected();
 
 	/* ANCS exige une liaison chiffrée : déclenche l'appairage */
 	err = bt_conn_set_security(conn, BT_SECURITY_L2);
@@ -58,6 +35,7 @@ static void disconnected(struct bt_conn *conn, uint8_t reason)
 {
 	LOG_INF("iPhone déconnecté (0x%02x)", reason);
 	ancs_notif_stop();
+	ancs_adv_start();
 }
 
 static void security_changed(struct bt_conn *conn, bt_security_t level,
@@ -73,16 +51,25 @@ static void security_changed(struct bt_conn *conn, bt_security_t level,
 	}
 }
 
+/* Réglages de liaison acceptés par l'iPhone (voir prj.conf) */
+static void le_param_updated(struct bt_conn *conn, uint16_t interval, uint16_t latency,
+			     uint16_t timeout)
+{
+	LOG_INF("Liaison : rendez-vous %u ms, latence %u, coupure %u ms",
+		interval * 5 / 4, latency, timeout * 10);
+}
+
 /* L'objet connexion est libéré : on peut se ré-annoncer */
 static void recycled(void)
 {
-	advertise();
+	ancs_adv_start();
 }
 
 BT_CONN_CB_DEFINE(conn_callbacks) = {
 	.connected = connected,
 	.disconnected = disconnected,
 	.security_changed = security_changed,
+	.le_param_updated = le_param_updated,
 	.recycled = recycled,
 };
 
@@ -130,6 +117,8 @@ int ancs_link_init(const struct ancs_link_cb *cb)
 {
 	int err;
 
+	ancs_adv_init();
+
 	err = clients_init(cb);
 	if (!err) {
 		err = bt_start();
@@ -138,7 +127,7 @@ int ancs_link_init(const struct ancs_link_cb *cb)
 		err = bt_conn_auth_info_cb_register(&auth_info_cb);
 	}
 	if (!err) {
-		advertise();
+		ancs_adv_start();
 	}
 
 	return err;

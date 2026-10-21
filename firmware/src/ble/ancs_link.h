@@ -1,7 +1,7 @@
 /*
  * Lien Bluetooth avec l'iPhone : tout ce que l'application voit du dossier ble/.
  *
- * Le porte-clé s'annonce ; une fois connecté et appairé, il
+ * Le porte-clé s'annonce (ancs_adv.c) ; une fois connecté et appairé, il
  * cherche le service ANCS (Apple Notification Center Service) de l'iPhone
  * (ancs_discovery.c). L'iPhone signale alors chaque notification, on en lit
  * le texte (ancs_notif.c) et on le transmet à l'application s'il commence
