@@ -34,6 +34,8 @@ target_sources(app PRIVATE
 	src/ble/ancs_link.c
 	src/ble/ancs_discovery.c
 	src/ble/ancs_notif.c
+	src/ble/ancs_cmd.c
+	src/ble/ancs_queue.c
 )
 
 # Copie modifiée du client ANCS du SDK (voir lib/ancs_client/ancs_client.h)

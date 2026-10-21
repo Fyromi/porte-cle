@@ -10,7 +10,11 @@
 
 LOG_MODULE_REGISTER(inputs, CONFIG_APP_LOG_LEVEL);
 
-/* Dernière liste reçue (thread Bluetooth), rangée par main sur EVT_DATA */
+/*
+ * Dernière liste reçue (thread Bluetooth), rangée par main sur EVT_DATA.
+ * Lue dans un tampon à part : un message illisible ne touche pas aux horaires.
+ */
+static struct transit_update received;
 static struct transit_update pending;
 static bool has_pending;
 static K_MUTEX_DEFINE(pending_lock);
@@ -20,10 +24,13 @@ static atomic_t link_ready;
 /* Thread Bluetooth */
 static void on_message(const char *msg)
 {
-	k_mutex_lock(&pending_lock, K_FOREVER);
-	if (transit_parse(msg, &pending)) {
+	if (transit_parse(msg, &received)) {
 		LOG_WRN("Message illisible");
+		return;
 	}
+
+	k_mutex_lock(&pending_lock, K_FOREVER);
+	pending = received;
 	has_pending = true;
 	k_mutex_unlock(&pending_lock);
 
