@@ -13,6 +13,7 @@ enum app_event {
 	EVT_NEXT,   /* bouton favori suivant */
 	EVT_PREV,   /* bouton favori précédent */
 	EVT_LINK,   /* iPhone connecté / déconnecté */
+	EVT_TIME,   /* heure reçue de l'iPhone */
 };
 
 void events_post(enum app_event evt);

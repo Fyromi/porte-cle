@@ -40,6 +40,7 @@ target_sources(app PRIVATE
 	src/ble/ancs_notif.c
 	src/ble/ancs_cmd.c
 	src/ble/ancs_queue.c
+	src/ble/phone_time.c
 )
 
 # Copie modifiée du client ANCS du SDK (voir lib/ancs_client/ancs_client.h)

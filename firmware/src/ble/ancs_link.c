@@ -4,6 +4,7 @@
 #include "ancs_adv.h"
 #include "ancs_discovery.h"
 #include "ancs_notif.h"
+#include "phone_time.h"
 
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/bluetooth/conn.h>
@@ -35,6 +36,7 @@ static void disconnected(struct bt_conn *conn, uint8_t reason)
 {
 	LOG_INF("iPhone déconnecté (0x%02x)", reason);
 	ancs_notif_stop();
+	phone_time_stop();
 	ancs_adv_start();
 }
 
@@ -101,13 +103,16 @@ static int bt_start(void)
 	return err;
 }
 
-/* Services lus sur l'iPhone : notifications (ANCS) */
+/* Services lus sur l'iPhone : notifications (ANCS) et heure */
 static int clients_init(const struct ancs_link_cb *cb)
 {
 	int err = ancs_notif_init(cb);
 
 	if (!err) {
 		err = ancs_discovery_init();
+	}
+	if (!err) {
+		err = phone_time_init(cb->time);
 	}
 
 	return err;

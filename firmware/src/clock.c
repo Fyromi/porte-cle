@@ -36,6 +36,12 @@ void clock_sync(int32_t sec_of_day)
 	synced = true;
 }
 
+void clock_set_exact(int32_t sec_of_day)
+{
+	set(sec_of_day);
+	synced = true;
+}
+
 int32_t clock_now(void)
 {
 	return (int32_t)(now_ms() / 1000);

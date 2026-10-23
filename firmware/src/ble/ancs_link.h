@@ -2,10 +2,11 @@
  * Lien Bluetooth avec l'iPhone : tout ce que l'application voit du dossier ble/.
  *
  * Le porte-clé s'annonce (ancs_adv.c) ; une fois connecté et appairé, il
- * cherche le service ANCS (Apple Notification Center Service) de l'iPhone
- * (ancs_discovery.c). L'iPhone signale alors chaque notification, on en lit
- * le texte (ancs_notif.c) et on le transmet à l'application s'il commence
- * par TRANSIT_PREFIX.
+ * cherche les services de l'iPhone (ancs_discovery.c) :
+ *   - ANCS (Apple Notification Center Service) : l'iPhone signale chaque
+ *     notification, on en lit le texte (ancs_notif.c) et on le transmet à
+ *     l'application s'il commence par TRANSIT_PREFIX ;
+ *   - Current Time : l'heure de l'iPhone (phone_time.c).
  */
 
 #ifndef ANCS_LINK_H_
@@ -19,6 +20,8 @@ struct ancs_link_cb {
 	void (*message)(const char *msg);
 	/* L'iPhone est connecté et les notifications sont activées (ou plus) */
 	void (*ready)(bool ready);
+	/* Heure locale de l'iPhone, en secondes depuis minuit (thread Bluetooth) */
+	void (*time)(int32_t sec_of_day);
 };
 
 int ancs_link_init(const struct ancs_link_cb *cb);

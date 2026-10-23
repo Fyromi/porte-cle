@@ -1,6 +1,6 @@
 /*
- * Horloge locale : heure du jour, recalée sur l'heure d'envoi de chaque
- * message du serveur.
+ * Horloge locale : heure du jour, réglée sur l'heure de l'iPhone à chaque
+ * connexion, et recalée sur l'heure d'envoi de chaque message du serveur.
  * Entre les deux, elle avance toute seule (quartz, quelques secondes de
  * dérive par jour au pire).
  * À utiliser depuis un seul thread (main).
@@ -21,6 +21,9 @@
  * sur l'iPhone pendant une absence) ne fait pas reculer l'horloge.
  */
 void clock_sync(int32_t sec_of_day);
+
+/* Heure exacte de l'iPhone (secondes depuis minuit) : toujours prise */
+void clock_set_exact(int32_t sec_of_day);
 
 /* Secondes depuis minuit */
 int32_t clock_now(void);

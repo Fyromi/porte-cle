@@ -42,6 +42,9 @@ static void handle_event(enum app_event evt)
 	case EVT_DATA:
 		on_data();
 		break;
+	case EVT_TIME:
+		inputs_take_time();
+		break;
 	case EVT_NEXT:
 	case EVT_PREV:
 		on_button(evt);

@@ -21,6 +21,7 @@ static bool has_pending;
 static K_MUTEX_DEFINE(pending_lock);
 
 static atomic_t link_ready;
+static atomic_t phone_time; /* secondes depuis minuit */
 
 /* Thread Bluetooth */
 static void on_message(const char *msg)
@@ -45,9 +46,17 @@ static void on_link_ready(bool ready)
 	events_post(EVT_LINK);
 }
 
+/* Thread Bluetooth */
+static void on_phone_time(int32_t sec_of_day)
+{
+	atomic_set(&phone_time, sec_of_day);
+	events_post(EVT_TIME);
+}
+
 static const struct ancs_link_cb link_cb = {
 	.message = on_message,
 	.ready = on_link_ready,
+	.time = on_phone_time,
 };
 
 /* Thread input (boutons, anti-rebond fait par le driver gpio-keys) */
@@ -97,6 +106,11 @@ bool inputs_take_data(void)
 
 	clock_sync(update.clock_sec);
 	return true;
+}
+
+void inputs_take_time(void)
+{
+	clock_set_exact(atomic_get(&phone_time));
 }
 
 bool inputs_link_ready(void)

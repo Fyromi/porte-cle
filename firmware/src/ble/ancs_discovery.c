@@ -4,6 +4,7 @@
 
 #include "ancs_discovery.h"
 #include "ancs_notif.h"
+#include "phone_time.h"
 
 #include <zephyr/logging/log.h>
 
@@ -27,6 +28,9 @@ static void discovery_finished(struct bt_conn *conn)
 {
 	atomic_clear_bit(&flags, DISCOVERY_ONGOING);
 	discover_ancs(conn, true);
+
+	/* Une seule recherche de service à la fois : l'heure passe après ANCS */
+	phone_time_start(conn);
 }
 
 static void ancs_found(struct bt_gatt_dm *dm, void *ctx)

@@ -28,7 +28,9 @@ void ancs_queue_push(const struct bt_ancs_evt_notif *notif)
 	}
 
 	if (count == ANCS_QUEUE_SIZE) {
-		return;
+		/* Pleine : on oublie la plus ancienne, tout en bas */
+		memmove(&items[0], &items[1], (count - 1) * sizeof(items[0]));
+		count--;
 	}
 
 	items[count++] = *notif;
@@ -40,7 +42,6 @@ bool ancs_queue_pop(struct bt_ancs_evt_notif *notif)
 		return false;
 	}
 
-	*notif = items[0];
-	memmove(&items[0], &items[1], (--count) * sizeof(items[0]));
+	*notif = items[--count];
 	return true;
 }

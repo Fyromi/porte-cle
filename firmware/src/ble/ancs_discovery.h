@@ -2,7 +2,8 @@
  * Recherche des services de l'iPhone (interne au dossier ble/).
  *
  * L'iPhone peut publier ANCS un peu après la connexion : on écoute aussi
- * son service GATT, qui prévient quand ses services changent.
+ * son service GATT, qui prévient quand ses services changent. Une fois ANCS
+ * trouvé (ou pas), on cherche le service heure (phone_time.c).
  */
 
 #ifndef ANCS_DISCOVERY_H_
