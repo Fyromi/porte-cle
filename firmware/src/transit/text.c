@@ -1,5 +1,7 @@
 #include "text.h"
 
+#include <errno.h>
+
 /* Lettre ASCII d'un caractère accentué UTF-8 "0xC3 c" (é = C3 A9, etc.) */
 static char unaccent_c3(uint8_t c)
 {
@@ -55,4 +57,41 @@ size_t text_read_number(const char *s, size_t len, size_t *k, unsigned int *valu
 	}
 
 	return *k - start;
+}
+
+/* Nombre à deux chiffres, au plus max, ou -1 */
+static int two_digits(const char *s, int max)
+{
+	int value;
+
+	if (s[0] < '0' || s[0] > '9' || s[1] < '0' || s[1] > '9') {
+		return -1;
+	}
+
+	value = (s[0] - '0') * 10 + (s[1] - '0');
+	return value <= max ? value : -1;
+}
+
+int text_parse_time(const char *s, size_t len, int32_t *sec_of_day)
+{
+	int h;
+	int m;
+	int sec = 0;
+
+	if ((len != 5 && len != 8) || s[2] != ':' || (len == 8 && s[5] != ':')) {
+		return -EINVAL;
+	}
+
+	h = two_digits(s, 23);
+	m = two_digits(s + 3, 59);
+	if (len == 8) {
+		sec = two_digits(s + 6, 59);
+	}
+
+	if (h < 0 || m < 0 || sec < 0) {
+		return -EINVAL;
+	}
+
+	*sec_of_day = (h * 60 + m) * 60 + sec;
+	return 0;
 }

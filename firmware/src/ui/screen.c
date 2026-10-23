@@ -1,5 +1,6 @@
 #include "screen.h"
 #include "draw.h"
+#include "icons.h"
 #include "layout.h"
 #include "logo.h"
 
@@ -51,28 +52,55 @@ static void draw_departure(int16_t minutes, int16_t col_x, int16_t col_w)
 	}
 }
 
+/*
+ * En bas à droite : l'heure actuelle, ou ce qui ne va pas
+ * (Bluetooth barré : iPhone absent ; nuage barré : plus de données).
+ * Renvoie le x du bord gauche de ce qui a été dessiné.
+ */
+static int16_t draw_status(const struct ui_view *view, int16_t width)
+{
+	int16_t x;
+
+	if (!view->connected) {
+		x = width - LAYOUT_MARGIN - ICON_NO_BT_WIDTH;
+		icon_no_bluetooth(x, LAYOUT_FOOTER_Y);
+	} else if (view->stale) {
+		x = width - LAYOUT_MARGIN - ICON_NO_DATA_WIDTH;
+		icon_no_data(x, LAYOUT_FOOTER_Y);
+	} else {
+		x = width - LAYOUT_MARGIN - draw_text_width(FONT_SMALL, view->time);
+		draw_text(FONT_SMALL, view->time, x, LAYOUT_FOOTER_Y);
+	}
+
+	return x;
+}
+
 static void draw_footer(const struct ui_view *view, int16_t width)
 {
 	char cut[TRANSIT_STOP_LEN];
+	int16_t status_x = draw_status(view, width);
 
-	draw_fit(cut, sizeof(cut), view->fav->stop, FONT_SMALL, width - 2 * LAYOUT_MARGIN);
+	draw_fit(cut, sizeof(cut), view->fav->stop, FONT_SMALL, status_x - 3 * LAYOUT_MARGIN);
 	draw_text(FONT_SMALL, cut, LAYOUT_MARGIN, LAYOUT_FOOTER_Y);
 }
 
 /* Les 2 passages, séparés par un trait */
 static void draw_departures(const struct ui_view *view, int16_t width)
 {
-	draw_departure(view->fav->minutes[0], 0, width / 2);
-	draw_departure(view->fav->minutes[1], width / 2, width / 2);
+	draw_departure(view->next_min[0], 0, width / 2);
+	draw_departure(view->next_min[1], width / 2, width / 2);
 	draw_line(width / 2, HEADER_LINE_Y + 12, width / 2, LAYOUT_FOOTER_Y - 12);
 }
 
-/* Pas encore d'horaires */
+/* Pas encore d'horaires : "En attente des horaires...", Bluetooth barré si l'iPhone est absent */
 static void draw_waiting(const struct ui_view *view, int16_t width)
 {
 	draw_text(FONT_SMALL, "En attente", 2 * LAYOUT_MARGIN, 30);
-	draw_text(FONT_SMALL, view->connected ? "des horaires..." : "de l'iPhone...", 2 * LAYOUT_MARGIN,
-		  50);
+	draw_text(FONT_SMALL, "des horaires...", 2 * LAYOUT_MARGIN, 50);
+
+	if (!view->connected) {
+		icon_no_bluetooth(width - LAYOUT_MARGIN - ICON_NO_BT_WIDTH, LAYOUT_FOOTER_Y);
+	}
 }
 
 void screen_draw(const struct ui_view *view)

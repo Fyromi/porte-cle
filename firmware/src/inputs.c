@@ -1,5 +1,6 @@
 #include "inputs.h"
 #include "ble/ancs_link.h"
+#include "clock.h"
 #include "events.h"
 #include "favorites.h"
 #include "transit/transit.h"
@@ -89,7 +90,12 @@ bool inputs_take_data(void)
 		return false;
 	}
 
-	favorites_apply(&update);
+	if (!favorites_apply(&update)) {
+		LOG_INF("Horaires plus anciens que ceux déjà reçus : ignorés");
+		return false;
+	}
+
+	clock_sync(update.clock_sec);
 	return true;
 }
 

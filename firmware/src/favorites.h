@@ -11,8 +11,11 @@
 
 #include "transit/transit.h"
 
-/* Remplace la liste */
-void favorites_apply(const struct transit_update *update);
+/*
+ * Remplace la liste. Renvoie false si le message est ignoré : plus ancien que
+ * le dernier reçu (notification restée sur l'iPhone pendant une absence).
+ */
+bool favorites_apply(const struct transit_update *update);
 
 void favorites_next(void);
 void favorites_prev(void);

@@ -11,7 +11,10 @@
 /* Démarre le Bluetooth */
 int inputs_init(void);
 
-/* Sur EVT_DATA : remplace la liste des favoris. Renvoie true si un message a été pris. */
+/*
+ * Sur EVT_DATA : remplace la liste des favoris et recale l'horloge.
+ * Renvoie true si le message a été pris (pas plus ancien que le dernier).
+ */
 bool inputs_take_data(void);
 
 /* iPhone connecté et notifications actives ? */

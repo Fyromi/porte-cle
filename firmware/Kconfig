@@ -4,10 +4,10 @@ menu "Application"
 
 config APP_PAYLOAD_MAX_LEN
 	int "Taille max d'un message reçu de l'iPhone (octets)"
-	default 512
+	default 768
 	range 64 2048
 	help
-	  Un message PC1 contient toute la liste des favoris (10 au plus).
+	  Un message PC2 contient toute la liste des favoris (10 au plus).
 
 config APP_FULL_REFRESH_EVERY
 	int "Rafraîchissement complet de l'écran toutes les N mises à jour"
@@ -21,6 +21,14 @@ config APP_DISMISS_NOTIFICATIONS
 	default y
 	help
 	  Évite de remplir le centre de notifications de l'iPhone.
+
+config APP_STALE_TIMEOUT_SEC
+	int "Données considérées comme périmées après (secondes)"
+	default 420
+	help
+	  Le serveur envoie un message dès que les horaires changent, et au
+	  moins toutes les 5 min. Sans message pendant ce délai (7 min), le
+	  serveur ou Bark est en panne : l'heure est remplacée par un nuage barré.
 
 module = APP
 module-str = app

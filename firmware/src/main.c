@@ -2,14 +2,16 @@
  * Porte-clé horaires : affiche les prochains passages reçus de l'iPhone.
  *
  * Les entrées (Bluetooth, boutons) deviennent des événements
- * (events.h), traités ici dans le thread main. Après chaque événement, on
- * redessine l'écran : view.c calcule quoi montrer, ui_render() ne
- * rafraîchit l'e-ink que si quelque chose a changé.
+ * (events.h), traités ici dans le thread main. Après chaque événement, et à
+ * chaque changement de minute (décompte et heure), on redessine l'écran :
+ * view.c calcule quoi montrer, ui_render() ne rafraîchit l'e-ink que si
+ * quelque chose a changé.
  */
 
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
+#include "clock.h"
 #include "events.h"
 #include "favorites.h"
 #include "inputs.h"
@@ -29,7 +31,9 @@ static void on_button(enum app_event evt)
 
 static void on_data(void)
 {
-	(void)inputs_take_data();
+	if (inputs_take_data()) {
+		view_data_received();
+	}
 }
 
 static void handle_event(enum app_event evt)
@@ -78,7 +82,7 @@ int main(void)
 
 	while (1) {
 		render();
-		if (events_wait(&evt, K_FOREVER) == 0) {
+		if (events_wait(&evt, K_MSEC(clock_ms_to_next_minute())) == 0) {
 			handle_event(evt);
 		}
 	}

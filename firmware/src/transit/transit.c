@@ -6,22 +6,24 @@
 
 #define FAV_FIELD_COUNT 4
 
-/* "2,6" : minutes avant les 2 prochains passages. "-" ou nombre invalide : pas de passage. */
-static void parse_minutes(const char *s, size_t len, struct transit_fav *fav)
+/* "17:21,17:25,..." : heures de passage. "-" ou heure invalide : ignorée. */
+static void parse_departures(const char *s, size_t len, struct transit_fav *fav)
 {
-	size_t k = 0;
+	const char *start = s;
+	int32_t sec;
 
-	for (int i = 0; i < 2; i++) {
-		unsigned int value;
+	fav->departure_count = 0;
 
-		fav->minutes[i] = TRANSIT_NO_DEPARTURE;
-		if (k < len && text_read_number(s, len, &k, &value) > 0) {
-			fav->minutes[i] = (int16_t)value;
+	for (size_t i = 0; i <= len && fav->departure_count < TRANSIT_MAX_DEPARTURES; i++) {
+		if (i < len && s[i] != ',') {
+			continue;
 		}
-		while (k < len && s[k] != ',') {
-			k++;
+		if (text_parse_time(start, (size_t)(&s[i] - start), &sec) == 0) {
+			fav->departures[fav->departure_count++] = (uint16_t)(sec / 60);
 		}
-		k++;
+		if (i < len) {
+			start = &s[i + 1];
+		}
 	}
 }
 
@@ -57,7 +59,7 @@ static int parse_fav(const char *s, size_t len, struct transit_fav *fav)
 	text_copy_ascii(fav->line, sizeof(fav->line), f[0], n[0]);
 	text_copy_ascii(fav->stop, sizeof(fav->stop), f[1], n[1]);
 	text_copy_ascii(fav->direction, sizeof(fav->direction), f[2], n[2]);
-	parse_minutes(f[3], n[3], fav);
+	parse_departures(f[3], n[3], fav);
 
 	return 0;
 }
@@ -100,13 +102,16 @@ int transit_parse(const char *msg, struct transit_update *out)
 	memset(out, 0, sizeof(*out));
 	p = msg + strlen(TRANSIT_PREFIX);
 	len = segment_len(p);
+	if (text_parse_time(p, len, &out->clock_sec)) {
+		return -EINVAL;
+	}
 
 	/* Un favori par segment, jusqu'à la fin du message */
-	do {
-		if (out->count < TRANSIT_MAX_FAVS && parse_fav(p, len, &out->favs[out->count]) == 0) {
+	while (next_segment(&p, &len) && out->count < TRANSIT_MAX_FAVS) {
+		if (parse_fav(p, len, &out->favs[out->count]) == 0) {
 			out->count++;
 		}
-	} while (next_segment(&p, &len));
+	}
 
 	return out->count > 0 ? 0 : -EINVAL;
 }

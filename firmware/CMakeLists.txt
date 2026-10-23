@@ -11,6 +11,7 @@ target_sources(app PRIVATE
 	src/events.c
 	src/inputs.c
 	src/favorites.c
+	src/clock.c
 	src/view.c
 )
 
@@ -18,6 +19,7 @@ target_sources(app PRIVATE
 target_sources(app PRIVATE
 	src/transit/transit.c
 	src/transit/text.c
+	src/transit/departures.c
 )
 
 # Affichage e-ink
@@ -27,6 +29,7 @@ target_sources(app PRIVATE
 	src/ui/draw.c
 	src/ui/shapes.c
 	src/ui/logo.c
+	src/ui/icons.c
 )
 
 # Bluetooth : lien avec l'iPhone, annonce, notifications (ANCS), heure

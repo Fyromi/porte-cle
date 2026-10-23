@@ -1,8 +1,10 @@
 #include "favorites.h"
+#include "clock.h"
 
 #include <stddef.h>
 
 static struct transit_update list;
+static bool has_list;
 
 /*
  * Favori affiché, retenu par son identité (ligne, arrêt, direction) et pas par
@@ -13,12 +15,27 @@ static struct transit_fav shown;
 static bool has_shown;
 static uint8_t selected;
 
-void favorites_apply(const struct transit_update *u)
+/* msg_sec envoyé avant ref_sec ? (passage de minuit compris) */
+static bool sent_before(int32_t msg_sec, int32_t ref_sec)
 {
+	int32_t behind = (ref_sec - msg_sec + CLOCK_SEC_PER_DAY) % CLOCK_SEC_PER_DAY;
+
+	return behind > 0 && behind < CLOCK_SEC_PER_DAY / 2;
+}
+
+bool favorites_apply(const struct transit_update *u)
+{
+	if (has_list && sent_before(u->clock_sec, list.clock_sec)) {
+		return false;
+	}
+
 	list = *u;
+	has_list = true;
 	if (selected >= list.count) {
 		selected = 0;
 	}
+
+	return true;
 }
 
 /* Place du favori affiché, s'il est dans la liste */

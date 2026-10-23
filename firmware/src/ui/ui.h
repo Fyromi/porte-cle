@@ -15,7 +15,10 @@
 /* Tout ce qu'il faut pour dessiner un écran */
 struct ui_view {
 	const struct transit_fav *fav; /* NULL : rien à afficher */
+	int16_t next_min[2];           /* minutes avant les 2 prochains passages */
+	char time[6];                  /* heure actuelle "HH:MM" */
 	bool connected;                /* iPhone connecté, notifications actives */
+	bool stale;                    /* dernier message trop ancien */
 };
 
 int ui_init(void);

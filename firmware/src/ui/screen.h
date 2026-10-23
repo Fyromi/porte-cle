@@ -6,8 +6,12 @@
  *   |============================================|
  *   |      2 min          |      4 min           |  2 prochains passages
  *   |                                            |
- *   | Nation                                     |  arrêt
+ *   | Nation                             17:18   |  arrêt + heure
  *   +--------------------------------------------+
+ *
+ * L'heure est remplacée par un symbole Bluetooth barré si l'iPhone n'est pas
+ * connecté, ou par un nuage barré s'il n'y a plus de données depuis
+ * CONFIG_APP_STALE_TIMEOUT_SEC (7 min par défaut).
  *
  * Avant les premiers horaires : "En attente des horaires...".
  */

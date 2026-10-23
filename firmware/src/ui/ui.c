@@ -34,8 +34,9 @@ static void frame_key(const struct ui_view *view, char *buf, size_t size)
 		return;
 	}
 
-	snprintf(buf, size, "%s|%s|%s|%d|%d|%d", fav->line, fav->direction, fav->stop,
-		 fav->minutes[0], fav->minutes[1], view->connected);
+	snprintf(buf, size, "%s|%s|%s|%d|%d|%d|%s", fav->line, fav->direction, fav->stop,
+		 view->next_min[0], view->next_min[1], view->connected,
+		 view->stale ? "" : view->time);
 }
 
 /*
