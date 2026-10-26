@@ -35,12 +35,41 @@
 			busy-gpios = <&xiao_d 0 GPIO_ACTIVE_HIGH>;
 			tssv = <0x80>;
 
+			/* Bordure : suit la forme d'onde, redevient blanche à chaque complet */
 			full {
 				border-waveform = <0x05>;
 			};
 
+			/*
+			 * Rafraîchissement partiel : forme d'onde et tensions du code
+			 * Waveshare de la 2.13" V3 (même puce SSD1680). Pour revenir à
+			 * celle de l'écran, supprimer lut, gdv, sdv et vcom.
+			 *
+			 * Bordure 0x80 (tenue à VCOM) : pas pilotée pendant un partiel.
+			 */
 			partial {
-				border-waveform = <0x3c>;
+				border-waveform = <0x80>;
+				lut = [00 40 00 00 00 00 00 00 00 00 00 00
+				      80 80 00 00 00 00 00 00 00 00 00 00
+				      40 40 00 00 00 00 00 00 00 00 00 00
+				      00 80 00 00 00 00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00 00 00 00 00 00
+				      14 00 00 00 00 00 00
+				      01 00 00 00 00 00 00
+				      01 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      22 22 22 22 22 22 00 00 00];
+				gdv = [17];
+				sdv = [41 00 32];
+				vcom = <0x36>;
 			};
 		};
 	};

@@ -11,10 +11,12 @@ config APP_PAYLOAD_MAX_LEN
 
 config APP_FULL_REFRESH_EVERY
 	int "Rafraîchissement complet de l'écran toutes les N mises à jour"
-	default 20
+	default 15
 	help
 	  Les autres mises à jour sont partielles (plus rapides, sans
 	  clignotement). Un rafraîchissement complet efface les traces.
+	  L'écran change environ une fois par minute : 15 = toutes les
+	  ~15 min. Moins souvent = un peu plus d'autonomie, plus de traces.
 
 config APP_DISMISS_NOTIFICATIONS
 	bool "Effacer de l'iPhone les notifications d'horaires une fois lues"
