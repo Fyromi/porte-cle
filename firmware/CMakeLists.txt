@@ -15,6 +15,12 @@ target_sources(app PRIVATE
 	src/view.c
 )
 
+# Alimentation : batterie, chargeur
+target_sources(app PRIVATE
+	src/power/battery.c
+	src/power/charger.c
+)
+
 # Lecture des messages du serveur
 target_sources(app PRIVATE
 	src/transit/transit.c
@@ -30,6 +36,8 @@ target_sources(app PRIVATE
 	src/ui/shapes.c
 	src/ui/logo.c
 	src/ui/icons.c
+	src/ui/gauge.c
+	src/ui/notice.c
 )
 
 # Bluetooth : lien avec l'iPhone, annonce, notifications (ANCS), heure

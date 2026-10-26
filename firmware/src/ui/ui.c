@@ -29,14 +29,24 @@ static void frame_key(const struct ui_view *view, char *buf, size_t size)
 {
 	const struct transit_fav *fav = view->fav;
 
+	if (view->charging) {
+		snprintf(buf, size, "charging");
+		return;
+	}
+
 	if (fav == NULL) {
 		snprintf(buf, size, "waiting|%d", view->connected);
 		return;
 	}
 
-	snprintf(buf, size, "%s|%s|%s|%d|%d|%d|%s", fav->line, fav->direction, fav->stop,
+	if (view->night) {
+		snprintf(buf, size, "night");
+		return;
+	}
+
+	snprintf(buf, size, "%s|%s|%s|%d|%d|%d|%s|%d", fav->line, fav->direction, fav->stop,
 		 view->next_min[0], view->next_min[1], view->connected,
-		 view->stale ? "" : view->time);
+		 view->stale ? "" : view->time, view->battery);
 }
 
 /*

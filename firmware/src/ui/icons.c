@@ -6,6 +6,8 @@
 
 #include <zephyr/sys/util.h>
 
+#define BATTERY_TERMINAL_ROWS 3
+
 void icon_no_bluetooth(int16_t x, int16_t y)
 {
 	const int16_t c = x + ICON_NO_BT_WIDTH / 2;
@@ -66,4 +68,21 @@ void icon_no_data(int16_t x, int16_t y)
 	/* Barre inversée : blanche sur le nuage, noire autour */
 	shape_invert_line(x, y, x + ICON_NO_DATA_WIDTH - 2, bottom);
 	shape_invert_line(x + 1, y, x + ICON_NO_DATA_WIDTH - 1, bottom);
+}
+
+/* Borne + en haut, puis le corps, vide */
+void icon_battery_empty(int16_t x, int16_t y)
+{
+	const int16_t right = x + ICON_BATTERY_WIDTH - 1;
+	const int16_t bottom = y + ICON_BATTERY_HEIGHT - 1;
+	const int16_t body_y = y + BATTERY_TERMINAL_ROWS;
+
+	for (int16_t row = 0; row < BATTERY_TERMINAL_ROWS; row++) {
+		draw_line(x + 3, y + row, right - 3, y + row);
+	}
+
+	draw_line(x, body_y, right, body_y);
+	draw_line(x, bottom, right, bottom);
+	draw_line(x, body_y, x, bottom);
+	draw_line(right, body_y, right, bottom);
 }

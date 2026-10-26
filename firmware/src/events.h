@@ -14,6 +14,7 @@ enum app_event {
 	EVT_PREV,   /* bouton favori précédent */
 	EVT_LINK,   /* iPhone connecté / déconnecté */
 	EVT_TIME,   /* heure reçue de l'iPhone */
+	EVT_CHARGE, /* début ou fin de la recharge */
 };
 
 void events_post(enum app_event evt);

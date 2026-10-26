@@ -19,6 +19,9 @@ struct ui_view {
 	char time[6];                  /* heure actuelle "HH:MM" */
 	bool connected;                /* iPhone connecté, notifications actives */
 	bool stale;                    /* dernier message trop ancien */
+	bool night;                    /* nuit : "Bonne nuit", écran figé */
+	bool charging;                 /* recharge : "En charge" sur tout l'écran */
+	int8_t battery;                /* batterie en %, négatif si inconnue */
 };
 
 int ui_init(void);

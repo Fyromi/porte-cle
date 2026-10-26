@@ -8,6 +8,10 @@
  *   Boutons (entre la broche et GND, pull-up interne)
  *     Suivant   -> D4
  *     Précédent -> D5
+ *
+ *   Batterie LiPo : sur les pastilles BAT+ / BAT- sous la carte. Sa tension
+ *   est mesurée par le pont diviseur intégré à la XIAO, et l'état de charge
+ *   lu sur la sortie CHG du chargeur (rien à câbler).
  */
 
 #include <zephyr/dt-bindings/input/input-event-codes.h>
@@ -15,6 +19,11 @@
 / {
 	chosen {
 		zephyr,display = &epaper;
+	};
+
+	zephyr,user {
+		/* Sortie CHG du chargeur BQ25101 (aussi la LED rouge) : bas = en charge */
+		charging-gpios = <&gpio0 17 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
 	};
 
 	mipi_dbi_epaper {
@@ -74,6 +83,17 @@
 		};
 	};
 
+	/*
+	 * Pont diviseur intégré : BAT+ -- 1 MΩ -- P0.31 (AIN7) -- 510 kΩ -- P0.14.
+	 * La tension lue vaut BAT+ x 510 / 1510 (4,2 V -> 1,42 V).
+	 */
+	vbatt: vbatt {
+		compatible = "voltage-divider";
+		io-channels = <&adc 7>;
+		output-ohms = <510000>;
+		full-ohms = <(1000000 + 510000)>;
+	};
+
 	buttons {
 		compatible = "gpio-keys";
 
@@ -91,6 +111,39 @@
 
 &xiao_spi {
 	cs-gpios = <&xiao_d 3 GPIO_ACTIVE_LOW>;
+};
+
+/* Entrée AIN7 = P0.31, tension de la batterie après le pont diviseur */
+&adc {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@7 {
+		reg = <7>;
+		zephyr,gain = "ADC_GAIN_1_6";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		/* Temps long : le pont diviseur a une forte résistance */
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+		zephyr,input-positive = <NRF_SAADC_AIN7>;
+		zephyr,resolution = <12>;
+	};
+};
+
+/*
+ * P0.14 ferme le pont diviseur vers la masse : toujours à l'état bas
+ * (consigne de Seeed : P0.31 ne doit pas dépasser 3,6 V pendant la charge).
+ */
+&gpio0 {
+	vbat_read_enable {
+		gpio-hog;
+		gpios = <14 GPIO_ACTIVE_HIGH>;
+		output-low;
+	};
+};
+
+/* La carte route son PWM de LED sur P0.17, qui sert ici à lire la charge */
+&pwm0 {
+	status = "disabled";
 };
 
 /* D4 et D5 servent de boutons : on coupe l'I2C qui les utilise par défaut */

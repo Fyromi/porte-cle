@@ -7,6 +7,8 @@
  *     notification, on en lit le texte (ancs_notif.c) et on le transmet à
  *     l'application s'il commence par TRANSIT_PREFIX ;
  *   - Current Time : l'heure de l'iPhone (phone_time.c).
+ * Le niveau de batterie est publié par le service Bluetooth Batterie
+ * (power/battery.c), que l'iPhone lit de lui-même.
  */
 
 #ifndef ANCS_LINK_H_

@@ -1,7 +1,7 @@
 /*
  * Porte-clé horaires : affiche les prochains passages reçus de l'iPhone.
  *
- * Les entrées (Bluetooth, boutons) deviennent des événements
+ * Les entrées (Bluetooth, boutons, chargeur) deviennent des événements
  * (events.h), traités ici dans le thread main. Après chaque événement, et à
  * chaque changement de minute (décompte et heure), on redessine l'écran :
  * view.c calcule quoi montrer, ui_render() ne rafraîchit l'e-ink que si
@@ -15,6 +15,8 @@
 #include "events.h"
 #include "favorites.h"
 #include "inputs.h"
+#include "power/battery.h"
+#include "power/charger.h"
 #include "ui/ui.h"
 #include "view.h"
 
@@ -22,6 +24,8 @@ LOG_MODULE_REGISTER(app, CONFIG_APP_LOG_LEVEL);
 
 static void on_button(enum app_event evt)
 {
+	view_button_pressed();
+
 	if (evt == EVT_NEXT) {
 		favorites_next();
 	} else {
@@ -49,6 +53,9 @@ static void handle_event(enum app_event evt)
 	case EVT_PREV:
 		on_button(evt);
 		break;
+	case EVT_CHARGE:
+		battery_set_charging(charger_is_charging());
+		break;
 	case EVT_LINK: /* rien à faire : view_build() lit l'état de la liaison */
 		break;
 	}
@@ -69,6 +76,11 @@ static void start(void)
 	err = ui_init();
 	if (err) {
 		LOG_ERR("Écran indisponible (err %d)", err);
+	}
+
+	err = charger_init();
+	if (err) {
+		LOG_ERR("État du chargeur illisible (err %d)", err);
 	}
 
 	err = inputs_init();

@@ -18,6 +18,30 @@ config APP_FULL_REFRESH_EVERY
 	  L'écran change environ une fois par minute : 15 = toutes les
 	  ~15 min. Moins souvent = un peu plus d'autonomie, plus de traces.
 
+config APP_CHARGING_SCREEN
+	bool "Écran \"En charge\" pendant la recharge de la batterie"
+	default y
+	help
+	  Pendant la charge (sortie CHG du chargeur à l'état bas), tout l'écran
+	  affiche "En charge". À la fin de la charge, la batterie est mesurée.
+	  Sans batterie branchée, l'état du chargeur peut être incohérent :
+	  désactiver pour travailler sur USB seul si besoin.
+
+config APP_NIGHT_START
+	int "Début de la nuit (HHMM, 0 = 00:00)"
+	default 0
+	range 0 2359
+	help
+	  La nuit, l'écran affiche "Bonne nuit" et n'est plus rafraîchi, et le
+	  serveur n'envoie rien (il reprend une minute avant la fin de la
+	  nuit). Un appui sur un bouton affiche les horaires pendant 1 min.
+	  Même valeur que APP_NIGHT_END : pas de mode nuit.
+
+config APP_NIGHT_END
+	int "Fin de la nuit (HHMM, 600 = 06:00)"
+	default 600
+	range 0 2359
+
 config APP_DISMISS_NOTIFICATIONS
 	bool "Effacer de l'iPhone les notifications d'horaires une fois lues"
 	default y

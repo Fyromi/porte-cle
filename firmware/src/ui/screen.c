@@ -1,8 +1,10 @@
 #include "screen.h"
 #include "draw.h"
+#include "gauge.h"
 #include "icons.h"
 #include "layout.h"
 #include "logo.h"
+#include "notice.h"
 
 #include <stdio.h>
 
@@ -84,23 +86,28 @@ static void draw_footer(const struct ui_view *view, int16_t width)
 	draw_text(FONT_SMALL, cut, LAYOUT_MARGIN, LAYOUT_FOOTER_Y);
 }
 
-/* Les 2 passages, séparés par un trait */
+/* Les 2 passages, séparés par la jauge de batterie */
 static void draw_departures(const struct ui_view *view, int16_t width)
 {
 	draw_departure(view->next_min[0], 0, width / 2);
 	draw_departure(view->next_min[1], width / 2, width / 2);
-	draw_line(width / 2, HEADER_LINE_Y + 12, width / 2, LAYOUT_FOOTER_Y - 12);
+	gauge_draw_battery(view->battery, width / 2, HEADER_LINE_Y + 12, LAYOUT_FOOTER_Y - 12);
 }
 
-/* Pas encore d'horaires : "En attente des horaires...", Bluetooth barré si l'iPhone est absent */
-static void draw_waiting(const struct ui_view *view, int16_t width)
+/* Écrans sans horaires (recharge, attente, nuit). Renvoie true si l'un est dessiné. */
+static bool draw_notice(const struct ui_view *view, int16_t width)
 {
-	draw_text(FONT_SMALL, "En attente", 2 * LAYOUT_MARGIN, 30);
-	draw_text(FONT_SMALL, "des horaires...", 2 * LAYOUT_MARGIN, 50);
-
-	if (!view->connected) {
-		icon_no_bluetooth(width - LAYOUT_MARGIN - ICON_NO_BT_WIDTH, LAYOUT_FOOTER_Y);
+	if (view->charging) {
+		notice_charging(width);
+	} else if (view->fav == NULL) {
+		notice_waiting(view->connected, width);
+	} else if (view->night) {
+		notice_night(width);
+	} else {
+		return false;
 	}
+
+	return true;
 }
 
 void screen_draw(const struct ui_view *view)
@@ -109,8 +116,7 @@ void screen_draw(const struct ui_view *view)
 
 	cfb_framebuffer_clear(display, false);
 
-	if (view->fav == NULL) {
-		draw_waiting(view, width);
+	if (draw_notice(view, width)) {
 		return;
 	}
 
