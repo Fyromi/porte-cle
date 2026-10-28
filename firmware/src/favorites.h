@@ -1,6 +1,9 @@
 /*
- * Favoris reçus du serveur et favori affiché. Chaque message remplace toute
- * la liste (format PC2, voir transit.h).
+ * Favoris reçus du serveur et favori affiché.
+ *
+ * Le serveur envoie une notification par favori ("i/n", voir transit.h) : la
+ * liste est une suite de cases numérotées. Le message "i/n" remplit la case i
+ * et fixe la liste à n favoris (les cases en trop sont vidées).
  * À utiliser depuis un seul thread (main).
  */
 
@@ -12,8 +15,9 @@
 #include "transit/transit.h"
 
 /*
- * Remplace la liste. Renvoie false si le message est ignoré : plus ancien que
- * le dernier reçu (notification restée sur l'iPhone pendant une absence).
+ * Range un favori reçu. Renvoie false s'il est ignoré : plus ancien que celui
+ * déjà dans sa case, ou reste d'une ancienne liste (notification restée sur
+ * l'iPhone pendant une absence).
  */
 bool favorites_apply(const struct transit_update *update);
 

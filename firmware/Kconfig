@@ -4,10 +4,11 @@ menu "Application"
 
 config APP_PAYLOAD_MAX_LEN
 	int "Taille max d'un message reçu de l'iPhone (octets)"
-	default 768
+	default 256
 	range 64 2048
 	help
-	  Un message PC2 contient toute la liste des favoris (10 au plus).
+	  iOS coupe le texte d'une notification vers 256 caractères. Un
+	  message PC3 (un favori, 6 passages) fait environ 80 octets.
 
 config APP_FULL_REFRESH_EVERY
 	int "Rafraîchissement complet de l'écran toutes les N mises à jour"

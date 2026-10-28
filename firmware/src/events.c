@@ -4,7 +4,11 @@
 
 LOG_MODULE_REGISTER(events, CONFIG_APP_LOG_LEVEL);
 
-K_MSGQ_DEFINE(event_q, sizeof(enum app_event), 8, 4);
+/*
+ * Assez de place pour une liste complète de favoris arrivée d'un coup
+ * (TRANSIT_MAX_FAVS = 25, un événement par favori), plus les boutons.
+ */
+K_MSGQ_DEFINE(event_q, sizeof(enum app_event), 32, 4);
 
 void events_post(enum app_event evt)
 {

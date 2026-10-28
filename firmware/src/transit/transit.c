@@ -85,9 +85,43 @@ static bool next_segment(const char **p, size_t *len)
 	return true;
 }
 
+/* "2/4" : favori 2 d'une liste de 4 */
+static int parse_position(const char *s, size_t len, struct transit_update *out)
+{
+	size_t k = 0;
+	unsigned int i;
+	unsigned int n;
+
+	if (!text_read_number(s, len, &k, &i) || k >= len || s[k++] != '/' ||
+	    !text_read_number(s, len, &k, &n) || k != len) {
+		return -EINVAL;
+	}
+
+	if (i < 1 || i > n || n > TRANSIT_MAX_FAVS) {
+		return -EINVAL;
+	}
+
+	out->index = (uint8_t)(i - 1);
+	out->count = (uint8_t)n;
+	return 0;
+}
+
 bool transit_is_payload(const char *msg)
 {
 	return strncmp(msg, TRANSIT_PREFIX, strlen(TRANSIT_PREFIX)) == 0;
+}
+
+/* "HH:MM:SS;i/n" à partir de *p : heure d'envoi et place du favori */
+static int parse_header(const char **p, size_t *len, struct transit_update *out)
+{
+	*len = segment_len(*p);
+
+	if (text_parse_time(*p, *len, &out->clock_sec) || !next_segment(p, len) ||
+	    parse_position(*p, *len, out)) {
+		return -EINVAL;
+	}
+
+	return 0;
 }
 
 int transit_parse(const char *msg, struct transit_update *out)
@@ -101,19 +135,11 @@ int transit_parse(const char *msg, struct transit_update *out)
 
 	memset(out, 0, sizeof(*out));
 	p = msg + strlen(TRANSIT_PREFIX);
-	len = segment_len(p);
-	if (text_parse_time(p, len, &out->clock_sec)) {
+	if (parse_header(&p, &len, out)) {
 		return -EINVAL;
 	}
 
-	/* Un favori par segment, jusqu'à la fin du message */
-	while (next_segment(&p, &len) && out->count < TRANSIT_MAX_FAVS) {
-		if (parse_fav(p, len, &out->favs[out->count]) == 0) {
-			out->count++;
-		}
-	}
-
-	return out->count > 0 ? 0 : -EINVAL;
+	return next_segment(&p, &len) ? parse_fav(p, len, &out->fav) : -EINVAL;
 }
 
 bool transit_same_fav(const struct transit_fav *a, const struct transit_fav *b)

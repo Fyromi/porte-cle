@@ -12,13 +12,10 @@
 LOG_MODULE_REGISTER(inputs, CONFIG_APP_LOG_LEVEL);
 
 /*
- * Dernière liste reçue (thread Bluetooth), rangée par main sur EVT_DATA.
- * Lue dans un tampon à part : un message illisible ne touche pas aux horaires.
+ * Horaires reçus (thread Bluetooth), rangés par main sur EVT_DATA. Une liste
+ * complète arrive d'un coup, une notification par favori : on les garde tous.
  */
-static struct transit_update received;
-static struct transit_update pending;
-static bool has_pending;
-static K_MUTEX_DEFINE(pending_lock);
+K_MSGQ_DEFINE(updates, sizeof(struct transit_update), TRANSIT_MAX_FAVS + 2, 4);
 
 static atomic_t link_ready;
 static atomic_t phone_time; /* secondes depuis minuit */
@@ -26,15 +23,17 @@ static atomic_t phone_time; /* secondes depuis minuit */
 /* Thread Bluetooth */
 static void on_message(const char *msg)
 {
-	if (transit_parse(msg, &received)) {
+	struct transit_update update;
+
+	if (transit_parse(msg, &update)) {
 		LOG_WRN("Message illisible");
 		return;
 	}
 
-	k_mutex_lock(&pending_lock, K_FOREVER);
-	pending = received;
-	has_pending = true;
-	k_mutex_unlock(&pending_lock);
+	if (k_msgq_put(&updates, &update, K_NO_WAIT)) {
+		LOG_WRN("Trop d'horaires d'un coup : message perdu");
+		return;
+	}
 
 	events_post(EVT_DATA);
 }
@@ -86,26 +85,19 @@ int inputs_init(void)
 
 bool inputs_take_data(void)
 {
-	static struct transit_update update;
-	bool taken;
+	struct transit_update update;
+	bool applied = false;
 
-	k_mutex_lock(&pending_lock, K_FOREVER);
-	taken = has_pending;
-	update = pending;
-	has_pending = false;
-	k_mutex_unlock(&pending_lock);
-
-	if (!taken) {
-		return false;
+	while (k_msgq_get(&updates, &update, K_NO_WAIT) == 0) {
+		if (favorites_apply(&update)) {
+			clock_sync(update.clock_sec);
+			applied = true;
+		} else {
+			LOG_INF("Horaires plus anciens que ceux déjà reçus : ignorés");
+		}
 	}
 
-	if (!favorites_apply(&update)) {
-		LOG_INF("Horaires plus anciens que ceux déjà reçus : ignorés");
-		return false;
-	}
-
-	clock_sync(update.clock_sec);
-	return true;
+	return applied;
 }
 
 void inputs_take_time(void)

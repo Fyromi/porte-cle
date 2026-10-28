@@ -1,15 +1,18 @@
 /*
- * Horaires reçus du serveur, toute la liste des favoris dans un message :
+ * Horaires reçus du serveur : une notification par favori.
  *
- *   PC2;HH:MM:SS;ligne|arret|direction|HH:MM,HH:MM,...;ligne|...
+ *   PC3;HH:MM:SS;i/n;ligne|arret|direction|HH:MM,HH:MM,...
  *
- *   - "PC2;"     : marqueur + version du format
+ *   - "PC3;"     : marqueur + version du format
  *   - HH:MM:SS   : heure du serveur à l'envoi (recale l'horloge et permet
  *                  d'ignorer un message plus ancien que le dernier reçu)
- *   - un favori  : 4 champs séparés par '|', les favoris séparés par ';'
+ *   - i/n        : favori i (1 à n) d'une liste de n favoris (25 au plus)
+ *   - un favori  : 4 champs séparés par '|'
  *   - HH:MM,...  : prochains passages, dans l'ordre (6 au plus, "-" si aucun)
  *
- * Le porte-clé calcule lui-même "dans N min" à partir de son horloge.
+ * Une notification par favori : iOS coupe le texte d'une notification vers
+ * 256 caractères, une liste complète n'y tiendrait pas. Le porte-clé calcule
+ * lui-même "dans N min" à partir de son horloge.
  */
 
 #ifndef TRANSIT_H_
@@ -18,9 +21,9 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define TRANSIT_PREFIX "PC2;"
+#define TRANSIT_PREFIX "PC3;"
 
-#define TRANSIT_MAX_FAVS       10
+#define TRANSIT_MAX_FAVS       25
 #define TRANSIT_MAX_DEPARTURES 6
 #define TRANSIT_LINE_LEN       7
 #define TRANSIT_STOP_LEN       25
@@ -37,11 +40,12 @@ struct transit_fav {
 	uint8_t departure_count;
 };
 
-/* Un message : toute la liste des favoris */
+/* Un message : un favori et sa place dans la liste */
 struct transit_update {
 	int32_t clock_sec; /* heure du serveur à l'envoi, secondes depuis minuit */
-	uint8_t count;     /* nombre de favoris */
-	struct transit_fav favs[TRANSIT_MAX_FAVS];
+	uint8_t index;     /* place du favori, à partir de 0 */
+	uint8_t count;     /* nombre de favoris de la liste */
+	struct transit_fav fav;
 };
 
 /* Le message vient-il de notre serveur ? */
