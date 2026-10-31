@@ -15,7 +15,7 @@ type Ligne struct {
 	Ref          string // au format du temps réel : STIF:Line::C01742:
 	Mode         string // "Metro", "RapidTransit", "LocalTrain", "Bus"…
 	Code         string // "1", "A", "P", "T3a", "TER"…
-	Nom          string // "TER Grand-Est", "RATP Bus 21"…
+	Nom          string // "TER Grand-Est", "21"…
 	Couleur      string // "EB2132"
 	CouleurTexte string
 }
@@ -55,7 +55,6 @@ func (c *Client) LignesDuMode(ctx context.Context, mode string) ([]Ligne, error)
 func (c *Client) ChercherLignes(ctx context.Context, mode, q string) ([]Ligne, error) {
 	var rep struct {
 		PtObjects []struct {
-			Name string       `json:"name"`
 			Line ligneNavitia `json:"line"`
 		} `json:"pt_objects"`
 	}
@@ -66,7 +65,6 @@ func (c *Client) ChercherLignes(ctx context.Context, mode, q string) ([]Ligne, e
 	var lignes []Ligne
 	for _, o := range rep.PtObjects {
 		if ligne, ok := o.Line.ligne(); ok && ligne.Mode == mode {
-			ligne.Nom = o.Name // "RATP Bus 21" : distingue les réseaux de bus
 			lignes = append(lignes, ligne)
 		}
 	}

@@ -9,7 +9,7 @@ const lignesMetro = `{"lines":[{"id":"line:IDFM:C01371","code":"1","name":"1","c
  "text_color":"000000","commercial_mode":{"id":"commercial_mode:Metro"}}]}`
 
 const rechercheBus = `{"pt_objects":[
- {"name":"RATP Bus 21","line":{"id":"line:IDFM:C01073","code":"21","commercial_mode":{"id":"commercial_mode:Bus"}}},
+ {"name":"RATP Bus 21","line":{"id":"line:IDFM:C01073","code":"21","name":"21","commercial_mode":{"id":"commercial_mode:Bus"}}},
  {"name":"Tram T2","line":{"id":"line:IDFM:C01390","code":"T2","commercial_mode":{"id":"commercial_mode:Tramway"}}}]}`
 
 const arretsRERA = `{"stop_areas":[{"id":"stop_area:IDFM:68266","name":"Val d'Europe",
@@ -26,7 +26,7 @@ func TestLignesDuMode(t *testing.T) {
 func TestChercherLignes(t *testing.T) {
 	c := clientTest(t, map[string]string{"/v2/navitia/pt_objects": rechercheBus})
 	lignes, err := c.ChercherLignes(context.Background(), "Bus", "2")
-	if err != nil || len(lignes) != 1 || lignes[0].Nom != "RATP Bus 21" {
+	if err != nil || len(lignes) != 1 || lignes[0].Nom != "21" {
 		t.Errorf("seul le bus attendu : %+v, %v", lignes, err)
 	}
 }

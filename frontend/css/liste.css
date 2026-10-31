@@ -22,7 +22,7 @@
 
 .vide { color: var(--discret); text-align: center; padding: 16px; border: 1px dashed var(--bord); border-radius: var(--rayon); }
 
-/* Logos, comme sur l'écran du porte-clé */
+/* Logos, de la même forme que sur l'écran du porte-clé */
 .logo {
   display: inline-grid;
   place-items: center;
@@ -37,3 +37,6 @@
 }
 .logo.metro, .logo.rer { width: 34px; padding: 0; border-radius: 50%; }
 .logo.metro { background: var(--texte); color: var(--carte); }
+/* Aux couleurs de la ligne si elles sont connues (--ligne, --ligne-texte
+   posés par logo.js) ; après les formes, pour l'emporter sur le rond noir */
+.logo[style] { background: var(--ligne); color: var(--ligne-texte); border-color: var(--ligne); }

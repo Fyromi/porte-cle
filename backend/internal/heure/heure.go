@@ -17,12 +17,14 @@ func charger() *time.Location {
 	return loc
 }
 
-// Minute arrondit à la minute la plus proche, en heure de Paris
+// Minute coupe l'heure à la minute (16:42:40 → 16:42), en heure de Paris.
+// Couper plutôt qu'arrondir : le porte-clé affiche alors les minutes pleines
+// restantes, comme IDFM, et n'annonce jamais un bus plus tard qu'il ne passe.
 func Minute(t time.Time) time.Time {
-	return t.Round(time.Minute).In(Paris)
+	return t.Truncate(time.Minute).In(Paris)
 }
 
-// AVenir : un passage (déjà arrondi à la minute) n'est parti qu'une fois sa
+// AVenir : un passage (déjà coupé à la minute) n'est parti qu'une fois sa
 // minute écoulée. La même règle sert pour les passages reçus de l'API et
 // pour ceux déjà envoyés.
 func AVenir(passage, maintenant time.Time) bool {

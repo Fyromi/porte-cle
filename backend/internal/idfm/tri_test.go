@@ -13,9 +13,9 @@ func utc(hh, mm, ss int) time.Time {
 
 func TestFiltrer(t *testing.T) {
 	passages := []Passage{
-		{LigneRef: "L", DestinationRef: "D", Heure: utc(14, 20, 40)}, // → 14:21
-		{LigneRef: "L", DestinationRef: "D", Heure: utc(14, 9, 50)},  // → 14:10, sa minute est en cours
-		{LigneRef: "L", DestinationRef: "D", Heure: utc(14, 8, 0)},   // parti
+		{LigneRef: "L", DestinationRef: "D", Heure: utc(14, 21, 40)}, // → 14:21
+		{LigneRef: "L", DestinationRef: "D", Heure: utc(14, 10, 50)}, // → 14:10, sa minute est en cours
+		{LigneRef: "L", DestinationRef: "D", Heure: utc(14, 9, 50)},  // → 14:09 : parti
 		{LigneRef: "L", DestinationRef: "D", Heure: utc(14, 21, 10)}, // → 14:21 : doublon
 		{LigneRef: "L", DestinationRef: "autre", Heure: utc(14, 15, 0)},
 		{LigneRef: "autre", DestinationRef: "D", Heure: utc(14, 15, 0)},

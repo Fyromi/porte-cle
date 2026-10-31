@@ -53,6 +53,8 @@ function ajouterTrajet(d) {
     arret: choix.arret.arret,
     direction: d.direction,
     source: choix.region.id,
+    couleur: choix.ligne.couleur,
+    couleur_texte: choix.ligne.couleur_texte,
     arret_ref: choix.arret.arret_ref,
     ligne_ref: choix.ligne.ligne_ref,
     destination_ref: d.destination_ref,

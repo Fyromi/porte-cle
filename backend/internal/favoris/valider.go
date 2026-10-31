@@ -44,6 +44,9 @@ func (f Favori) valider() error {
 	if f.ArretRef == "" || f.LigneRef == "" || f.DestinationRef == "" {
 		return errors.New("arrêt, ligne ou direction manquant")
 	}
+	if !estCouleur(f.Couleur) || !estCouleur(f.CouleurTexte) {
+		return errors.New("couleur de ligne invalide")
+	}
 	return errors.Join(
 		validerAffiche("ligne", f.Ligne, MaxLigne),
 		validerAffiche("arrêt", f.Arret, MaxArret),
@@ -65,4 +68,21 @@ func validerAffiche(nom, valeur string, max int) error {
 		return fmt.Errorf("%s « %s » : caractères spéciaux interdits", nom, valeur)
 	}
 	return nil
+}
+
+// estCouleur : vide, ou six chiffres hexadécimaux ("EB2132"), comme Navitia.
+// Le frontend la met dans un style CSS : rien d'autre n'y entre.
+func estCouleur(c string) bool {
+	if c == "" {
+		return true
+	}
+	if len(c) != 6 {
+		return false
+	}
+	for _, r := range c {
+		if !strings.ContainsRune("0123456789abcdefABCDEF", r) {
+			return false
+		}
+	}
+	return true
 }

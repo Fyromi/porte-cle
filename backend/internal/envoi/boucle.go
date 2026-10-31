@@ -5,8 +5,8 @@ import (
 	"time"
 )
 
-// Lancer la boucle jusqu'à l'arrêt du programme : un cycle par minute, et
-// tout de suite quand l'API le demande
+// Lancer la boucle jusqu'à l'arrêt du programme : un cycle toutes les 30 s,
+// et tout de suite quand l'API le demande
 func (s *Service) Lancer(ctx context.Context) {
 	s.cycle(ctx)
 	s.verifierBark(ctx)

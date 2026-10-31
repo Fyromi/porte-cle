@@ -14,7 +14,7 @@ import (
 // Ligne proposée au frontend
 type Ligne struct {
 	Ligne        string `json:"ligne"`     // nom qui donne le bon logo : M1, RER B, P
-	Precision    string `json:"precision"` // seulement si le nom ne suffit pas : "TER Grand-Est", "RATP Bus 21"
+	Precision    string `json:"precision"` // seulement si le nom ne suffit pas : "TER Grand-Est"
 	LigneRef     string `json:"ligne_ref"`
 	Couleur      string `json:"couleur"`
 	CouleurTexte string `json:"couleur_texte"`
@@ -80,7 +80,8 @@ func presenterLignes(trouvees []idfm.Ligne) []Ligne {
 }
 
 // precision : le nom complet, quand le code ne suffit pas à distinguer la
-// ligne (dix lignes TER, des bus "21" sur plusieurs réseaux)
+// ligne (dix lignes "TER" : "TER Grand-Est"…). Les bus n'en ont pas : leur
+// nom est leur numéro.
 func precision(l idfm.Ligne) string {
 	if l.Nom == l.Code {
 		return ""

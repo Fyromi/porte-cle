@@ -8,6 +8,7 @@ import (
 func favoriValide() Favori {
 	return Favori{
 		Ville: "Serris", Ligne: "RER A", Arret: "Val d'Europe", Direction: "Saint-Germain-en-Laye",
+		Couleur: "EB2132", CouleurTexte: "FFFFFF",
 		Source: SourceIDFM, ArretRef: "STIF:StopArea:SP:68266:", LigneRef: "STIF:Line::C01742:",
 		DestinationRef: "STIF:StopArea:SP:43198:",
 	}
@@ -22,6 +23,7 @@ var favorisInvalides = map[string]func(*Favori){
 	"accent":            func(f *Favori) { f.Arret = "Châtelet" },
 	"réseau":            func(f *Favori) { f.Source = "sncf" },
 	"sans terminus":     func(f *Favori) { f.DestinationRef = "" },
+	"couleur":           func(f *Favori) { f.Couleur = "red;x" },
 }
 
 func TestValider(t *testing.T) {

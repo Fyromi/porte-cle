@@ -8,8 +8,8 @@ import (
 	"porte-cle/backend/internal/heure"
 )
 
-// Filtrer : les passages d'un favori (une ligne vers un terminus), arrondis à
-// la minute la plus proche, à venir, triés et sans doublon (deux sources
+// Filtrer : les passages d'un favori (une ligne vers un terminus), coupés à
+// la minute (heure.Minute), à venir, triés et sans doublon (deux sources
 // annoncent parfois le même train).
 func Filtrer(passages []Passage, ligneRef, destinationRef string, maintenant time.Time) []time.Time {
 	var heures []time.Time

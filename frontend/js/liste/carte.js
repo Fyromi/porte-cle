@@ -6,7 +6,7 @@ import { retirer } from "../favoris.js";
 export function carte(f, i) {
   return el("li", { class: "favori" },
     el("span", { class: "poignee", "aria-hidden": "true" }, "☰"),
-    logo(f.ligne),
+    logo(f),
     el("div", { class: "infos" },
       el("div", { class: "direction" }, f.direction),
       el("div", { class: "arret" }, f.arret)),

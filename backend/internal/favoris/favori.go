@@ -16,9 +16,12 @@ const SourceIDFM = "idfm"
 
 // Favori : une ligne, à un arrêt, vers un vrai terminus. Ligne, Arret et
 // Direction sont affichés par le porte-clé ; les *_ref servent à trier la
-// réponse temps réel.
+// réponse temps réel ; Ville et les couleurs ne servent qu'à la page.
 type Favori struct {
-	Ville     string `json:"ville"`
+	Ville        string `json:"ville"`
+	Couleur      string `json:"couleur,omitempty"`       // couleur de la ligne : "EB2132"
+	CouleurTexte string `json:"couleur_texte,omitempty"` // couleur du texte sur cette couleur
+
 	Ligne     string `json:"ligne"`
 	Arret     string `json:"arret"`
 	Direction string `json:"direction"`
