@@ -1,0 +1,53 @@
+package envoi
+
+import (
+	"errors"
+	"testing"
+)
+
+func TestPanneBark(t *testing.T) {
+	b := nouveauBanc(paris(8, 0))
+	b.trains("SGL", 810, 820, 830)
+	b.trains("Cergy", 815)
+	b.bark.panne = errors.New("500")
+	attendre(t, "bark en panne", b.cycle(8, 0), 0)
+	if b.service.Etat().Bark.Depuis == nil {
+		t.Error("panne de bark-server absente de l'état")
+	}
+	b.bark.panne = nil
+	attendre(t, "bark revenu", b.cycle(8, 1), 2)
+}
+
+func TestPanneIDFM(t *testing.T) {
+	b := nouveauBanc(paris(8, 0))
+	b.trains("SGL", 810, 820, 830)
+	b.cycle(8, 0)
+	b.source.panne = errors.New("PRIM 500")
+	b.cycle(8, 11)
+	etat := b.service.Etat()
+	// Heures connues gardées, sans le train parti à 08:10
+	if etat.IDFM.Depuis == nil || len(etat.Favoris[0].Passages) != 2 || etat.Favoris[0].Passages[0] != "08:20" {
+		t.Errorf("panne IDFM : %+v", etat)
+	}
+}
+
+func TestStatut(t *testing.T) {
+	b := nouveauBanc(paris(8, 0))
+	b.source.panne = errors.New("PRIM 500")
+	b.cycle(8, 0)
+	if s := b.service.Etat().Statut; s != StatutOK {
+		t.Errorf("panne passagère : %q", s)
+	}
+	b.cycle(8, 5)
+	if s := b.service.Etat().Statut; s != StatutProbleme {
+		t.Errorf("panne de 5 min : %q", s)
+	}
+}
+
+func TestStatutNuit(t *testing.T) {
+	b := nouveauBanc(paris(2, 0))
+	b.cycle(2, 0)
+	if s := b.service.Etat().Statut; s != StatutNuit {
+		t.Errorf("nuit : %q", s)
+	}
+}

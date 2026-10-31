@@ -1,0 +1,20 @@
+{"Siri":{"ServiceDelivery":{"StopMonitoringDelivery":[{"MonitoredStopVisit":[
+ {"MonitoringRef":{"value":"STIF:StopArea:SP:43213:"},"MonitoredVehicleJourney":{"LineRef":{"value":"STIF:Line::C01742:"},
+  "DestinationRef":{"value":"STIF:StopArea:SP:43198:"},"DestinationName":[{"value":"Saint-Germain-en-Laye"}],
+  "MonitoredCall":{"ExpectedDepartureTime":"2026-10-31T13:54:00.000Z","ExpectedArrivalTime":"2026-10-31T13:53:40.000Z","DepartureStatus":"onTime"}}},
+ {"MonitoringRef":{"value":"STIF:StopArea:SP:43213:"},"MonitoredVehicleJourney":{"LineRef":{"value":"STIF:Line::C01742:"},
+  "DestinationRef":{"value":"STIF:StopArea:SP:43198:"},"DestinationName":[{"value":"Saint-Germain-en-Laye"}],
+  "MonitoredCall":{"ExpectedDepartureTime":"2026-10-31T14:06:00.000Z","DepartureStatus":"onTime"}}},
+ {"MonitoringRef":{"value":"STIF:StopArea:SP:43213:"},"MonitoredVehicleJourney":{"LineRef":{"value":"STIF:Line::C01742:"},
+  "DestinationRef":{"value":"STIF:StopArea:SP:43198:"},"DestinationName":[{"value":"Saint-Germain-en-Laye"}],
+  "MonitoredCall":{"ExpectedDepartureTime":"2026-10-31T14:14:00.000Z","DepartureStatus":"cancelled"}}},
+ {"MonitoringRef":{"value":"STIF:StopArea:SP:43213:"},"MonitoredVehicleJourney":{"LineRef":{"value":"STIF:Line::C01742:"},
+  "DestinationRef":{"value":"STIF:StopArea:SP:43104:"},"DestinationName":[{"value":"Cergy le Haut"}],
+  "MonitoredCall":{"ExpectedArrivalTime":"2026-10-31T14:16:37.000Z","DepartureStatus":"onTime"}}},
+ {"MonitoringRef":{"value":"STIF:StopArea:SP:43213:"},"MonitoredVehicleJourney":{"LineRef":{"value":"STIF:Line::C01742:"},
+  "DestinationRef":{"value":"STIF:StopArea:SP:43213:"},"DestinationName":[{"value":"Val d'Europe"}],
+  "MonitoredCall":{"ExpectedArrivalTime":"2026-10-31T14:20:00.000Z"}}},
+ {"MonitoringRef":{"value":"STIF:StopArea:SP:43213:"},"MonitoredVehicleJourney":{"LineRef":{"value":"STIF:Line::C01742:"},
+  "DestinationName":[{"value":"Paris Gare du Nord"}],
+  "MonitoredCall":{"ExpectedArrivalTime":"2026-10-31T14:21:00.000Z"}}}
+]}]}}}

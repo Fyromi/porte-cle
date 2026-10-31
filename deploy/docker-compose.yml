@@ -1,0 +1,22 @@
+# Compose générique : le backend seul (il sert aussi le frontend).
+# Il lui faut :
+#   - un bark-server joignable (BARK_URL dans .env) ;
+#   - un dossier pour favoris.json (./data ici).
+# Copier env.example en .env à côté de ce fichier, le remplir, puis :
+#   docker compose up -d --build
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: porte-cle-backend
+    user: "1000:1000"
+    env_file: .env
+    environment:
+      - TZ=Europe/Paris
+    volumes:
+      - ./data:/data
+    ports:
+      # Publié en local seulement ; un reverse proxy l'expose s'il le faut
+      - "127.0.0.1:8091:3000"
+    restart: unless-stopped

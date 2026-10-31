@@ -1,0 +1,11 @@
+# Secrets : jamais dans Git
+.env
+
+# Caches de compilation Go (tests lancés dans un conteneur)
+.cache/
+
+# favoris.json des essais locaux
+data/
+
+# Réglages personnels de l'éditeur
+.vscode/

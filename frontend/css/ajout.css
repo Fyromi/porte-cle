@@ -1,0 +1,40 @@
+/* Le parcours d'ajout : étapes empilées (région, type de ligne, ligne,
+   arrêt, direction) et le choix marqué dans chacune */
+
+.etape { margin-top: 16px; }
+.etape h3 { margin: 0 0 8px; }
+.etape button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+.etape input[type="search"] { margin-bottom: 8px; }
+
+.onglets, .lignes { display: flex; flex-wrap: wrap; gap: 8px; }
+.onglets button {
+  padding: 10px 16px;
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+}
+.lignes button {
+  display: grid;
+  justify-items: center;
+  min-width: 48px;
+  padding: 10px 12px;
+  font-weight: 700;
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+}
+.lignes small { font-weight: 400; font-size: .75rem; }
+
+.liste-choix { display: grid; gap: 6px; }
+button.choix {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+}
+button.choix .detail { margin-left: auto; color: var(--discret); font-size: .85rem; white-space: nowrap; }

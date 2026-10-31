@@ -1,0 +1,107 @@
+/* Mon porte-clé : couleurs, mise en page, boutons et champs communs.
+   Mobile d'abord, thème clair et sombre. */
+
+:root {
+  color-scheme: light; /* contrôles et fond de fenêtre du navigateur assortis */
+  --fond: #f4f4f1;
+  --carte: #ffffff;
+  --texte: #1b1b1b;
+  --discret: #6b6b66;
+  --bord: #deded8;
+  --accent: #1f5fd1;
+  --ok: #1e8a4c;
+  --nuit: #5b55c9;
+  --erreur: #c62828;
+  --rayon: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fond: #121212;
+    --carte: #1e1e1e;
+    --texte: #ececec;
+    --discret: #9a9a94;
+    --bord: #333330;
+    --accent: #6e9dff;
+    --ok: #4cc27f;
+    --nuit: #a49ff0;
+    --erreur: #ef6461;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* sinon un display: flex l'emporte */
+
+/* Le fond est posé sur html : il couvre toute la fenêtre, quelle que soit la
+   hauteur de la page, sans laisser voir la couleur par défaut du navigateur */
+html { background: var(--fond); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texte);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 0 16px 96px; }
+section { margin-top: 24px; }
+h1, h2, h3 { margin: 0; }
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 1rem; margin: 16px 0 8px; }
+.discret { color: var(--discret); font-size: .9rem; margin: 4px 0 12px; }
+.erreur { color: var(--erreur); }
+.titre-section { display: flex; align-items: baseline; justify-content: space-between; }
+
+/* En-tête et pastille d'état */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  background: var(--fond);
+  border-bottom: 1px solid var(--bord);
+}
+.pastille { font-size: .85rem; padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; color: var(--discret); }
+.pastille.ok { color: var(--ok); }
+.pastille.nuit, .pastille.test { color: var(--nuit); }
+.pastille.probleme { color: var(--erreur); }
+
+/* Message en bas de l'écran */
+.message {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 3;
+  max-width: 608px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  border-radius: var(--rayon);
+  background: var(--texte);
+  color: var(--fond);
+  box-shadow: 0 4px 16px rgb(0 0 0 / .2);
+}
+.message.erreur { background: var(--erreur); color: #fff; }
+
+/* Boutons et champs */
+button { font: inherit; color: var(--texte); cursor: pointer; }
+.icone { width: 40px; height: 40px; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; }
+.icone.danger { color: var(--erreur); }
+
+input[type="search"], input[type="text"] {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  color: var(--texte);
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

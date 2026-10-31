@@ -1,0 +1,41 @@
+// Package favoris gère la liste des favoris (favoris.json) : le modèle, sa
+// validation, la conversion des noms en ASCII et l'écriture sur le disque.
+package favoris
+
+// Limites imposées par le porte-clé (mémoire réservée à l'avance, polices de
+// l'écran, format PC3).
+const (
+	MaxFavoris   = 25
+	MaxLigne     = 6
+	MaxArret     = 24
+	MaxDirection = 24
+)
+
+// SourceIDFM : temps réel d'Île-de-France Mobilités (PRIM)
+const SourceIDFM = "idfm"
+
+// Favori : une ligne, à un arrêt, vers un vrai terminus. Ligne, Arret et
+// Direction sont affichés par le porte-clé ; les *_ref servent à trier la
+// réponse temps réel.
+type Favori struct {
+	Ville     string `json:"ville"`
+	Ligne     string `json:"ligne"`
+	Arret     string `json:"arret"`
+	Direction string `json:"direction"`
+	Source    string `json:"source"`
+
+	ArretRef       string `json:"arret_ref"`
+	LigneRef       string `json:"ligne_ref"`
+	DestinationRef string `json:"destination_ref"`
+}
+
+// Liste : le contenu de favoris.json. L'ordre est celui des boutons du porte-clé.
+type Liste struct {
+	Favoris []Favori `json:"favoris"`
+}
+
+// Cle identifie un favori comme le fait le porte-clé (ligne, arrêt,
+// direction) : deux favoris de même clé seraient confondus.
+func (f Favori) Cle() string {
+	return f.Ligne + "|" + f.Arret + "|" + f.Direction
+}

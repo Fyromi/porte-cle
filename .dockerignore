@@ -1,0 +1,5 @@
+# L'image n'a besoin que de go.mod, backend/ et frontend/
+*
+!go.mod
+!backend
+!frontend
