@@ -15,6 +15,7 @@ enum app_event {
 	EVT_LINK,   /* iPhone connecté / déconnecté */
 	EVT_TIME,   /* heure reçue de l'iPhone */
 	EVT_CHARGE, /* début ou fin de la recharge */
+	EVT_FORGET, /* les deux boutons tenus 5 s : oublier l'iPhone */
 };
 
 void events_post(enum app_event evt);

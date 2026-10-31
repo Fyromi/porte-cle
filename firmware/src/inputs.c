@@ -58,6 +58,34 @@ static const struct ancs_link_cb link_cb = {
 	.time = on_phone_time,
 };
 
+/* Les deux boutons tenus ensemble pendant ce temps : oublier l'iPhone */
+#define FORGET_HOLD K_SECONDS(5)
+
+static void forget_handler(struct k_work *work)
+{
+	events_post(EVT_FORGET);
+}
+static K_WORK_DELAYABLE_DEFINE(forget_work, forget_handler);
+
+/* Thread input : suit l'état des deux boutons, lance ou annule l'attente */
+static void track_both_buttons(uint16_t code, bool down)
+{
+	static bool next_down;
+	static bool prev_down;
+
+	if (code == INPUT_KEY_RIGHT) {
+		next_down = down;
+	} else if (code == INPUT_KEY_LEFT) {
+		prev_down = down;
+	}
+
+	if (next_down && prev_down) {
+		k_work_reschedule(&forget_work, FORGET_HOLD);
+	} else {
+		k_work_cancel_delayable(&forget_work);
+	}
+}
+
 /* Thread input (boutons, anti-rebond fait par le driver gpio-keys) */
 static void on_input(struct input_event *evt, void *user_data)
 {
@@ -66,6 +94,7 @@ static void on_input(struct input_event *evt, void *user_data)
 	}
 
 	/* value == 1 : bouton enfoncé (0 : relâché) */
+	track_both_buttons(evt->code, evt->value == 1);
 	if (evt->value != 1) {
 		return;
 	}
@@ -103,6 +132,11 @@ bool inputs_take_data(void)
 void inputs_take_time(void)
 {
 	clock_set_exact(atomic_get(&phone_time));
+}
+
+void inputs_forget_phone(void)
+{
+	(void)ancs_link_forget();
 }
 
 bool inputs_link_ready(void)

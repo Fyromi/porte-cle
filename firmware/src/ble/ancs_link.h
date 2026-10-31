@@ -28,4 +28,10 @@ struct ancs_link_cb {
 
 int ancs_link_init(const struct ancs_link_cb *cb);
 
+/*
+ * Oublie l'iPhone appairé (pour en appairer un autre, ou repartir de zéro) :
+ * coupe la connexion et efface les clés. L'annonce reprend d'elle-même.
+ */
+int ancs_link_forget(void);
+
 #endif /* ANCS_LINK_H_ */

@@ -27,4 +27,7 @@ void ancs_queue_push(const struct bt_ancs_evt_notif *notif);
 /* Retire la plus récente. Renvoie false si la pile est vide. */
 bool ancs_queue_pop(struct bt_ancs_evt_notif *notif);
 
+/* Cette notification attend-elle d'être lue ? */
+bool ancs_queue_contains(uint32_t uid);
+
 #endif /* ANCS_QUEUE_H_ */

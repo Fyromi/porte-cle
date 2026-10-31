@@ -23,7 +23,11 @@ void ancs_cmd_enable(bool enable);
 /* Demande le texte de la notification (les plus récentes sont lues d'abord) */
 void ancs_cmd_read(const struct bt_ancs_evt_notif *notif);
 
-/* Efface la notification de l'iPhone */
+/*
+ * Efface la notification de l'iPhone. Reporté si elle a été remplacée (même
+ * id Bark) pendant sa lecture : elle attend alors d'être relue, et c'est
+ * cette nouvelle lecture qui l'effacera.
+ */
 void ancs_cmd_dismiss(uint32_t uid);
 
 /* Réponse complète reçue (texte de la notification) : commande suivante */

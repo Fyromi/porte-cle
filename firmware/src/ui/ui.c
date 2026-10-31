@@ -29,13 +29,13 @@ static void frame_key(const struct ui_view *view, char *buf, size_t size)
 {
 	const struct transit_fav *fav = view->fav;
 
-	if (view->charging) {
-		snprintf(buf, size, "charging");
+	if (view->charging || view->forgotten) {
+		snprintf(buf, size, view->charging ? "charging" : "forgotten");
 		return;
 	}
 
 	if (fav == NULL) {
-		snprintf(buf, size, "waiting|%d", view->connected);
+		snprintf(buf, size, "empty|%d|%d", view->empty_list, view->connected);
 		return;
 	}
 

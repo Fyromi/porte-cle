@@ -94,13 +94,15 @@ static void draw_departures(const struct ui_view *view, int16_t width)
 	gauge_draw_battery(view->battery, width / 2, HEADER_LINE_Y + 12, LAYOUT_FOOTER_Y - 12);
 }
 
-/* Écrans sans horaires (recharge, attente, nuit). Renvoie true si l'un est dessiné. */
+/* Écrans sans horaires (recharge, iPhone oublié, attente, nuit). Renvoie true si l'un est dessiné. */
 static bool draw_notice(const struct ui_view *view, int16_t width)
 {
 	if (view->charging) {
 		notice_charging(width);
+	} else if (view->forgotten) {
+		notice_forgotten(width);
 	} else if (view->fav == NULL) {
-		notice_waiting(view->connected, width);
+		notice_waiting(view->empty_list, view->connected, width);
 	} else if (view->night) {
 		notice_night(width);
 	} else {

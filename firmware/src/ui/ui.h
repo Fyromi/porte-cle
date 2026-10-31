@@ -15,12 +15,14 @@
 /* Tout ce qu'il faut pour dessiner un écran */
 struct ui_view {
 	const struct transit_fav *fav; /* NULL : rien à afficher */
+	bool empty_list;               /* fav NULL car la liste du serveur est vide */
 	int16_t next_min[2];           /* minutes avant les 2 prochains passages */
 	char time[6];                  /* heure actuelle "HH:MM" */
 	bool connected;                /* iPhone connecté, notifications actives */
 	bool stale;                    /* dernier message trop ancien */
 	bool night;                    /* nuit : "Bonne nuit", écran figé */
 	bool charging;                 /* recharge : "En charge" sur tout l'écran */
+	bool forgotten;                /* iPhone oublié : confirmation sur tout l'écran */
 	int8_t battery;                /* batterie en %, négatif si inconnue */
 };
 

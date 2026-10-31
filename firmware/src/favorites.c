@@ -59,9 +59,11 @@ bool favorites_apply(const struct transit_update *u)
 	}
 
 	resize(u->count);
-	favs[u->index] = u->fav;
-	sent_at[u->index] = u->clock_sec;
-	filled[u->index] = true;
+	if (u->count > 0) {
+		favs[u->index] = u->fav;
+		sent_at[u->index] = u->clock_sec;
+		filled[u->index] = true;
+	}
 
 	if (!has_latest || !sent_before(u->clock_sec, latest_sec)) {
 		latest_sec = u->clock_sec;
@@ -118,6 +120,11 @@ void favorites_next(void)
 void favorites_prev(void)
 {
 	move(-1);
+}
+
+bool favorites_list_empty(void)
+{
+	return has_latest && count == 0;
 }
 
 const struct transit_fav *favorites_current(void)

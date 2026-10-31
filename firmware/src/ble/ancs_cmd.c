@@ -128,6 +128,14 @@ void ancs_cmd_enable(bool enable)
 void ancs_cmd_read(const struct bt_ancs_evt_notif *notif)
 {
 	K_SPINLOCK(&lock) {
+		/*
+		 * Notification remplacée (même id Bark) alors que son effacement
+		 * attendait : l'effacer maintenant supprimerait le nouveau texte
+		 * sans l'avoir lu. On la relit d'abord ; cette lecture l'effacera.
+		 */
+		if (dismiss_pending && to_dismiss == notif->notif_uid) {
+			dismiss_pending = false;
+		}
 		ancs_queue_push(notif);
 	}
 
@@ -137,8 +145,11 @@ void ancs_cmd_read(const struct bt_ancs_evt_notif *notif)
 void ancs_cmd_dismiss(uint32_t uid)
 {
 	K_SPINLOCK(&lock) {
-		to_dismiss = uid;
-		dismiss_pending = true;
+		/* Remplacée pendant sa lecture : la prochaine lecture l'effacera */
+		if (!ancs_queue_contains(uid)) {
+			to_dismiss = uid;
+			dismiss_pending = true;
+		}
 	}
 
 	k_work_submit(&cmd_work);

@@ -5,7 +5,7 @@
 static struct bt_ancs_evt_notif items[ANCS_QUEUE_SIZE];
 static size_t count;
 
-static bool contains(uint32_t uid)
+bool ancs_queue_contains(uint32_t uid)
 {
 	for (size_t i = 0; i < count; i++) {
 		if (items[i].notif_uid == uid) {
@@ -23,7 +23,7 @@ void ancs_queue_clear(void)
 
 void ancs_queue_push(const struct bt_ancs_evt_notif *notif)
 {
-	if (contains(notif->notif_uid)) {
+	if (ancs_queue_contains(notif->notif_uid)) {
 		return;
 	}
 

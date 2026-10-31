@@ -118,6 +118,19 @@ static int clients_init(const struct ancs_link_cb *cb)
 	return err;
 }
 
+int ancs_link_forget(void)
+{
+	int err = bt_unpair(BT_ID_DEFAULT, BT_ADDR_LE_ANY);
+
+	if (err) {
+		LOG_ERR("Effacement de l'appairage impossible (err %d)", err);
+	} else {
+		LOG_INF("Appairage effacé : iPhone oublié");
+	}
+
+	return err;
+}
+
 int ancs_link_init(const struct ancs_link_cb *cb)
 {
 	int err;

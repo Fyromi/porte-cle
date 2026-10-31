@@ -33,6 +33,13 @@ static void on_button(enum app_event evt)
 	}
 }
 
+/* Les deux boutons tenus 10 s : oublier l'iPhone et le confirmer à l'écran */
+static void on_forget(void)
+{
+	inputs_forget_phone();
+	view_phone_forgotten();
+}
+
 static void on_data(void)
 {
 	if (inputs_take_data()) {
@@ -55,6 +62,9 @@ static void handle_event(enum app_event evt)
 		break;
 	case EVT_CHARGE:
 		battery_set_charging(charger_is_charging());
+		break;
+	case EVT_FORGET:
+		on_forget();
 		break;
 	case EVT_LINK: /* rien à faire : view_build() lit l'état de la liaison */
 		break;

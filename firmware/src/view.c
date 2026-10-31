@@ -11,9 +11,13 @@
 /* La nuit, un appui sur un bouton affiche les horaires pendant ce temps */
 #define NIGHT_PEEK_MS (60 * 1000)
 
+/* Durée de la confirmation « Appairage efface » */
+#define FORGOTTEN_SHOW_MS (15 * 1000)
+
 static int64_t last_data_ms;
 static bool has_live_data;
 static int64_t night_peek_until_ms;
+static int64_t forgotten_until_ms;
 
 void view_data_received(void)
 {
@@ -24,6 +28,11 @@ void view_data_received(void)
 void view_button_pressed(void)
 {
 	night_peek_until_ms = k_uptime_get() + NIGHT_PEEK_MS;
+}
+
+void view_phone_forgotten(void)
+{
+	forgotten_until_ms = k_uptime_get() + FORGOTTEN_SHOW_MS;
 }
 
 /* Plus de message du serveur depuis CONFIG_APP_STALE_TIMEOUT_SEC ? */
@@ -43,9 +52,11 @@ void view_build(struct ui_view *view)
 {
 	*view = (struct ui_view){
 		.fav = favorites_current(),
+		.empty_list = favorites_list_empty(),
 		.connected = inputs_link_ready(),
 		.stale = is_stale(),
 		.night = is_night(),
+		.forgotten = k_uptime_get() < forgotten_until_ms,
 		.battery = battery_percent(),
 		.charging = IS_ENABLED(CONFIG_APP_CHARGING_SCREEN) && charger_is_charging(),
 	};

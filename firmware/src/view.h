@@ -16,6 +16,9 @@ void view_data_received(void);
 /* Un bouton vient d'être appuyé (la nuit : horaires affichés un moment) */
 void view_button_pressed(void);
 
+/* L'iPhone vient d'être oublié : confirmation à l'écran un moment */
+void view_phone_forgotten(void);
+
 void view_build(struct ui_view *view);
 
 #endif /* VIEW_H_ */

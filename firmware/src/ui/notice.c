@@ -14,10 +14,12 @@ static void draw_centered(enum draw_font font, const char *text, int16_t width, 
 	draw_text(font, text, (width - draw_text_width(font, text)) / 2, y);
 }
 
-void notice_waiting(bool connected, int16_t width)
+void notice_waiting(bool empty_list, bool connected, int16_t width)
 {
-	draw_text(FONT_SMALL, "En attente", 2 * LAYOUT_MARGIN, TITLE_Y);
-	draw_text(FONT_SMALL, "des horaires...", 2 * LAYOUT_MARGIN, TITLE_Y + 20);
+	draw_text(FONT_SMALL, empty_list ? "Aucun panneau" : "En attente", 2 * LAYOUT_MARGIN,
+		  TITLE_Y);
+	draw_text(FONT_SMALL, empty_list ? "a afficher" : "des horaires...", 2 * LAYOUT_MARGIN,
+		  TITLE_Y + 20);
 
 	if (!connected) {
 		icon_no_bluetooth(width - LAYOUT_MARGIN - ICON_NO_BT_WIDTH, LAYOUT_FOOTER_Y);
@@ -27,6 +29,13 @@ void notice_waiting(bool connected, int16_t width)
 void notice_charging(int16_t width)
 {
 	draw_centered(FONT_BIG, "En charge", width, ALONE_Y);
+}
+
+void notice_forgotten(int16_t width)
+{
+	draw_centered(FONT_BIG, "Appairage", width, TITLE_Y - 10);
+	draw_centered(FONT_SMALL, "efface. Sur l'iPhone :", width, SUBTITLE_Y - 18);
+	draw_centered(FONT_SMALL, "oublier PorteCle", width, SUBTITLE_Y);
 }
 
 /* Nuit : rien ne change jusqu'au matin, donc ni heure ni minutes */

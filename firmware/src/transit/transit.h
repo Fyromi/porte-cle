@@ -6,7 +6,9 @@
  *   - "PC3;"     : marqueur + version du format
  *   - HH:MM:SS   : heure du serveur à l'envoi (recale l'horloge et permet
  *                  d'ignorer un message plus ancien que le dernier reçu)
- *   - i/n        : favori i (1 à n) d'une liste de n favoris (25 au plus)
+ *   - i/n        : favori i (1 à n) d'une liste de n favoris (25 au plus) ;
+ *                  "0/0" : la liste est vide, le message s'arrête là
+ *                  (PC3;HH:MM:SS;0/0)
  *   - un favori  : 4 champs séparés par '|'
  *   - HH:MM,...  : prochains passages, dans l'ordre (6 au plus, "-" si aucun)
  *
@@ -44,7 +46,7 @@ struct transit_fav {
 struct transit_update {
 	int32_t clock_sec; /* heure du serveur à l'envoi, secondes depuis minuit */
 	uint8_t index;     /* place du favori, à partir de 0 */
-	uint8_t count;     /* nombre de favoris de la liste */
+	uint8_t count;     /* nombre de favoris de la liste (0 : liste vide, pas de fav) */
 	struct transit_fav fav;
 };
 

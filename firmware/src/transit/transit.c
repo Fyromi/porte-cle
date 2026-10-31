@@ -85,23 +85,25 @@ static bool next_segment(const char **p, size_t *len)
 	return true;
 }
 
-/* "2/4" : favori 2 d'une liste de 4 */
+/* "2/4" : favori 2 d'une liste de 4 ; "0/0" : liste vide */
 static int parse_position(const char *s, size_t len, struct transit_update *out)
 {
 	size_t k = 0;
 	unsigned int i;
 	unsigned int n;
+	bool empty;
 
 	if (!text_read_number(s, len, &k, &i) || k >= len || s[k++] != '/' ||
 	    !text_read_number(s, len, &k, &n) || k != len) {
 		return -EINVAL;
 	}
 
-	if (i < 1 || i > n || n > TRANSIT_MAX_FAVS) {
+	empty = (i == 0 && n == 0);
+	if (!empty && (i < 1 || i > n || n > TRANSIT_MAX_FAVS)) {
 		return -EINVAL;
 	}
 
-	out->index = (uint8_t)(i - 1);
+	out->index = empty ? 0 : (uint8_t)(i - 1);
 	out->count = (uint8_t)n;
 	return 0;
 }
@@ -137,6 +139,11 @@ int transit_parse(const char *msg, struct transit_update *out)
 	p = msg + strlen(TRANSIT_PREFIX);
 	if (parse_header(&p, &len, out)) {
 		return -EINVAL;
+	}
+
+	/* Liste vide : pas de favori après "0/0" */
+	if (out->count == 0) {
+		return 0;
 	}
 
 	return next_segment(&p, &len) ? parse_fav(p, len, &out->fav) : -EINVAL;
