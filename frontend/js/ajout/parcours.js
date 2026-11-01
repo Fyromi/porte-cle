@@ -1,7 +1,7 @@
-// Le parcours d'ajout d'un trajet, en étapes empilées : Région, puis Type
+// Le parcours d'ajout d'un panneau, en étapes empilées : Région, puis Type
 // de ligne, Ligne, Arrêt et Direction. Chaque étape apparaît sous la
 // précédente une fois celle-ci choisie ; changer un choix efface les
-// étapes suivantes. Toucher une direction ajoute le trajet.
+// étapes suivantes. Toucher une direction ajoute le panneau.
 import { $, el } from "../dom.js";
 import { ajouter } from "../favoris.js";
 import { etapeRegions, etapeTypes } from "./region.js";
@@ -16,7 +16,7 @@ const ETAPES = [
   { cle: "type", titre: "Type de ligne", contenu: (choisir) => etapeTypes(choix.region, choisir) },
   { cle: "ligne", titre: "Ligne", contenu: (choisir) => etapeLignes(choix, choisir) },
   { cle: "arret", titre: "Arrêt de départ", contenu: (choisir) => etapeArrets(choix.ligne, choisir) },
-  { cle: "direction", titre: "Direction : touchez pour ajouter", contenu: () => etapeDirections(choix, ajouterTrajet) },
+  { cle: "direction", titre: "Direction : touchez pour ajouter", contenu: () => etapeDirections(choix, ajouterPanneau) },
 ];
 
 export function commencerAjout() {
@@ -46,7 +46,7 @@ function marquer(e) {
   for (const b of e.currentTarget.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === bouton));
 }
 
-function ajouterTrajet(d) {
+function ajouterPanneau(d) {
   ajouter({
     ville: choix.arret.ville,
     ligne: choix.ligne.ligne,

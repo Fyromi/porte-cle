@@ -7,7 +7,7 @@ reçus de l'iPhone en Bluetooth. Ce dépôt contient le **backend**, le
 ```
 API IDFM (temps réel) ─> backend ─> bark-server (existant) ─> Apple ─> iPhone ─> porte-clé
                             ▲
-                        frontend (choix des trajets)
+                        frontend (choix des panneaux)
 ```
 
 ## Organisation
@@ -33,11 +33,11 @@ backend/
 frontend/
 ├── frontend.go             inclut les pages dans le binaire (go:embed)
 ├── index.html
-├── css/                    base, liste des trajets, parcours d'ajout
+├── css/                    base, liste des panneaux, parcours d'ajout
 ├── js/                     modules ES, sans framework ni compilation
 │   ├── main.js             démarrage
 │   ├── api.js, statut.js, favoris.js, message.js, dom.js, logo.js
-│   ├── liste/              liste des trajets : affichage, carte d'un trajet
+│   ├── liste/              liste des panneaux : affichage, carte d'un panneau, synchronisation
 │   └── ajout/              parcours en étapes : région → type de ligne → ligne → arrêt → direction
 └── lib/sortable.min.js     SortableJS 1.15.6 (glisser-déposer), servi localement
 deploy/

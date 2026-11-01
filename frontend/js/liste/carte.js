@@ -1,4 +1,4 @@
-// Un trajet de la liste : logo, direction, arrêt, et le bouton retirer
+// Un panneau de la liste : logo, direction, arrêt, et le bouton retirer
 import { el } from "../dom.js";
 import { logo } from "../logo.js";
 import { retirer } from "../favoris.js";
@@ -14,5 +14,5 @@ export function carte(f, i) {
 }
 
 function confirmerRetrait(f, i) {
-  if (confirm(`Retirer le trajet « ${f.arret} → ${f.direction} » ?`)) retirer(i);
+  if (confirm(`Retirer le panneau « ${f.arret} → ${f.direction} » ?`)) retirer(i);
 }

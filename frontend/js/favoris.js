@@ -1,4 +1,4 @@
-// La liste des trajets. Chaque modification est enregistrée aussitôt, et le
+// La liste des panneaux. Chaque modification est enregistrée aussitôt, et le
 // serveur l'envoie au porte-clé. Refusée, la liste revient à la dernière
 // enregistrée.
 import { appel } from "./api.js";
@@ -42,8 +42,8 @@ async function enregistrer(nouvelle) {
 const meme = (a, b) => a.ligne === b.ligne && a.arret === b.arret && a.direction === b.direction;
 
 export function ajouter(f) {
-  if (liste.some((g) => meme(g, f))) return annoncer("Ce trajet est déjà dans la liste.", true);
-  if (liste.length >= MAX_FAVORIS) return annoncer(`${MAX_FAVORIS} trajets au plus.`, true);
+  if (liste.some((g) => meme(g, f))) return annoncer("Ce panneau est déjà dans la liste.", true);
+  if (liste.length >= MAX_FAVORIS) return annoncer(`${MAX_FAVORIS} panneaux au plus.`, true);
   return enregistrer([...liste, f]);
 }
 

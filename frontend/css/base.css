@@ -92,6 +92,8 @@ h3 { font-size: 1rem; margin: 16px 0 8px; }
 
 /* Boutons et champs */
 button { font: inherit; color: var(--texte); cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.bouton { padding: 10px 16px; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; }
 .icone { width: 40px; height: 40px; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; }
 .icone.danger { color: var(--erreur); }
 

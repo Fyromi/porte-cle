@@ -1,5 +1,5 @@
 // Étape 5 : la direction. Ce sont les terminus annoncés en ce moment pour
-// cette ligne à cet arrêt ; toucher l'un d'eux ajoute le trajet.
+// cette ligne à cet arrêt ; toucher l'un d'eux ajoute le panneau.
 import { el } from "../dom.js";
 import { lire } from "../api.js";
 import { zoneChargee, choixSimple } from "./zone.js";

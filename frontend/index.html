@@ -18,16 +18,20 @@
   <main>
     <section aria-labelledby="titre-liste">
       <div class="titre-section">
-        <h2 id="titre-liste">Mes trajets</h2>
+        <h2 id="titre-liste">Mes panneaux</h2>
         <span id="compteur" class="discret"></span>
       </div>
       <p id="aide-ordre" class="discret" hidden>Dans l'ordre des boutons du porte-clé. Faites glisser ☰ pour changer l'ordre.</p>
       <ol id="favoris" class="favoris"></ol>
-      <p id="vide" class="vide" hidden>Aucun trajet pour l'instant : ajoutez-en un ci-dessous.</p>
+      <p id="vide" class="vide" hidden>Aucun panneau pour l'instant : ajoutez-en un ci-dessous.</p>
+      <div id="synchro" class="synchro" hidden>
+        <button id="synchroniser" class="bouton" type="button">Synchroniser le porte-clé</button>
+        <p class="discret">Après un redémarrage du porte-clé : lui renvoie tous ses panneaux d'un coup.</p>
+      </div>
     </section>
 
     <section aria-labelledby="titre-ajout">
-      <h2 id="titre-ajout">Ajouter un trajet</h2>
+      <h2 id="titre-ajout">Ajouter un panneau</h2>
       <div id="etapes"></div>
     </section>
   </main>

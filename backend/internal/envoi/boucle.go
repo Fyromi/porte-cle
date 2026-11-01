@@ -7,16 +7,17 @@ import (
 	"porte-cle/backend/internal/favoris"
 )
 
-// delaiRegroupement : une nouvelle liste n'est appliquée que 5 s après la
-// dernière modification. Retirer 3 trajets d'affilée donne un seul envoi,
-// avec la liste finale. Variable : les tests la raccourcissent.
+// delaiRegroupement : une nouvelle liste (ou une synchronisation demandée)
+// n'est appliquée que 5 s après la dernière demande. Retirer 3 panneaux
+// d'affilée donne un seul envoi, avec la liste finale. Variable : les tests la raccourcissent.
 var delaiRegroupement = 5 * time.Second
 
-// minuteries de la boucle, et la liste qui attend la fin du regroupement
+// minuteries de la boucle, et les demandes qui attendent la fin du regroupement
 type minuteries struct {
 	cycles, pings *time.Ticker
 	regroupement  *time.Timer
-	enAttente     favoris.Liste
+	liste         *favoris.Liste // nouvelle liste, nil si aucune
+	synchroniser  bool           // tout renvoyer (bouton Synchroniser)
 }
 
 // Lancer la boucle jusqu'à l'arrêt du programme : un cycle toutes les 30 s,
@@ -35,20 +36,32 @@ func (s *Service) Lancer(ctx context.Context) {
 func (s *Service) attendre(ctx context.Context, m *minuteries) {
 	select {
 	case <-ctx.Done():
-	case m.enAttente = <-s.listes:
-		m.regroupement.Reset(delaiRegroupement) // chaque modification relance l'attente
-	case <-m.regroupement.C:
-		s.changerListe(m.enAttente, "liste modifiée")
-		s.cycle(ctx)
-		m.cycles.Reset(s.intervalle())
+	case l := <-s.listes:
+		m.liste = &l
+		m.regroupement.Reset(delaiRegroupement) // chaque demande relance l'attente
 	case <-s.forcer:
-		s.toutRenvoyer("envoi demandé", true)
-		s.cycle(ctx)
+		m.synchroniser = true
+		m.regroupement.Reset(delaiRegroupement)
+	case <-m.regroupement.C:
+		s.appliquer(ctx, m)
 	case <-m.cycles.C:
 		s.cycle(ctx)
 	case <-m.pings.C:
 		s.verifierBark(ctx)
 	}
+}
+
+// appliquer les demandes regroupées puis envoyer. Une nouvelle liste renvoie
+// déjà tous les panneaux : la synchronisation n'ajoute rien dans ce cas.
+func (s *Service) appliquer(ctx context.Context, m *minuteries) {
+	if m.liste != nil {
+		s.changerListe(*m.liste, "liste modifiée")
+	} else if m.synchroniser {
+		s.toutRenvoyer("synchronisation demandée", true)
+	}
+	m.liste, m.synchroniser = nil, false
+	s.cycle(ctx)
+	m.cycles.Reset(s.intervalle())
 }
 
 func nouvellesMinuteries(intervalle time.Duration) *minuteries {

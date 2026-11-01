@@ -30,6 +30,27 @@ func TestRegroupement(t *testing.T) {
 	}
 }
 
+// Trois clics sur Synchroniser : tous les favoris repartent une seule fois
+func TestSynchroniser(t *testing.T) {
+	delaiRegroupement = 50 * time.Millisecond
+	b := nouveauBanc(paris(8, 0))
+	b.trains("SGL", 810)
+	b.trains("Cergy", 815)
+	arreter := lancerBoucle(b)
+	time.Sleep(10 * time.Millisecond) // démarrage : les 2 favoris partent
+	for range 3 {
+		b.service.ToutEnvoyer()
+		time.Sleep(10 * time.Millisecond)
+	}
+	time.Sleep(200 * time.Millisecond)
+	arreter()
+
+	attendre(t, "démarrage puis synchronisation", b.bark.recues, 4)
+	if !strings.Contains(b.bark.recues[3], ";2/2;RER A|VdE|Cergy|") {
+		t.Errorf("synchronisation : %q", b.bark.recues)
+	}
+}
+
 // lancerBoucle : la vraie boucle en fond ; la fonction rendue l'arrête et
 // attend sa fin (les notifications reçues se lisent ensuite sans concurrence)
 func lancerBoucle(b *banc) func() {
