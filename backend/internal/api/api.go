@@ -1,5 +1,5 @@
-// Package api : les routes HTTP du frontend. Le mot de
-// passe est géré par le reverse proxy : pas d'authentification ici.
+// Package api : les routes HTTP du frontend. Pas d'authentification ici :
+// un mot de passe se met dans le reverse proxy, sans toucher au code.
 package api
 
 import (
