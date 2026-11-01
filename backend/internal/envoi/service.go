@@ -6,6 +6,7 @@ import (
 
 	"porte-cle/backend/internal/favoris"
 	"porte-cle/backend/internal/idfm"
+	"porte-cle/backend/internal/pc3"
 )
 
 // Source : les prochains passages à un arrêt (idfm.Client)
@@ -45,10 +46,11 @@ type Service struct {
 
 	// Propre à la boucle
 	suivis           []*suivi
-	listeLue         bool      // favoris.json lu au moins une fois
-	aReprendre       string    // tout renvoyer au prochain cycle de jour : pourquoi
-	dernierEnvoi     time.Time // dernier envoi réussi, tous favoris confondus
-	prochainControle int       // favori du prochain message de contrôle
+	listeLue         bool                    // favoris.json lu au moins une fois
+	aReprendre       string                  // tout renvoyer au prochain cycle de jour : pourquoi
+	dernierEnvoi     time.Time               // dernier envoi réussi, tous favoris confondus
+	envoiPlace       [pc3.MaxTotal]time.Time // dernier envoi réussi sur chaque place (id Bark)
+	prochainControle int                     // favori du prochain message de contrôle
 	pannes           pannes
 
 	etat instantane // copie publiée pour l'API

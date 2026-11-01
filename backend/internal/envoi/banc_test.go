@@ -2,6 +2,7 @@ package envoi
 
 import (
 	"context"
+	"sync"
 	"testing"
 	"time"
 
@@ -49,17 +50,32 @@ func favori(dest string) favoris.Favori {
 // banc : un service avec 2 favoris au même arrêt (SGL puis Cergy), une
 // horloge réglée par le test, un faux temps réel et un faux bark-server
 type banc struct {
-	service    *Service
-	source     *fausseSource
-	bark       *fauxBark
+	service *Service
+	source  *fausseSource
+	bark    *fauxBark
+
+	mu         sync.Mutex // la boucle lit l'horloge en fond (boucle_test.go)
 	maintenant time.Time
+}
+
+func (b *banc) heure() time.Time {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.maintenant
+}
+
+// regler l'horloge du service
+func (b *banc) regler(t time.Time) {
+	b.mu.Lock()
+	b.maintenant = t
+	b.mu.Unlock()
 }
 
 func nouveauBanc(debut time.Time) *banc {
 	b := &banc{source: &fausseSource{passages: map[string][]idfm.Passage{}}, bark: &fauxBark{}, maintenant: debut}
 	liste := favoris.Liste{Favoris: []favoris.Favori{favori("SGL"), favori("Cergy")}}
 	b.service = Nouveau(Config{Source: b.source, Envoyeur: b.bark, Lecteur: fauxFichier{liste}, QuotaJour: 1000000})
-	b.service.horloge = func() time.Time { return b.maintenant }
+	b.service.horloge = b.heure
 	return b
 }
 
@@ -83,7 +99,7 @@ func (b *banc) cycle(hh, mm int) []string {
 }
 
 func (b *banc) cycleLe(t time.Time) []string {
-	b.maintenant = t
+	b.regler(t)
 	avant := len(b.bark.recues)
 	b.service.cycle(context.Background())
 	return b.bark.recues[avant:]

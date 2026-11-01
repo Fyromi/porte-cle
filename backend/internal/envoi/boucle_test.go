@@ -16,7 +16,8 @@ func TestRegroupement(t *testing.T) {
 	b.trains("SGL", 810)
 	b.trains("Cergy", 815)
 	arreter := lancerBoucle(b)
-	time.Sleep(10 * time.Millisecond) // démarrage : les 2 favoris partent
+	time.Sleep(10 * time.Millisecond)      // démarrage : les 2 favoris partent
+	b.regler(paris(8, 0).Add(time.Minute)) // places de nouveau libres
 	for _, dest := range []string{"SGL", "Cergy", "SGL"} {
 		b.service.NouvelleListe(favoris.Liste{Favoris: []favoris.Favori{favori(dest)}})
 		time.Sleep(10 * time.Millisecond)
@@ -37,7 +38,8 @@ func TestSynchroniser(t *testing.T) {
 	b.trains("SGL", 810)
 	b.trains("Cergy", 815)
 	arreter := lancerBoucle(b)
-	time.Sleep(10 * time.Millisecond) // démarrage : les 2 favoris partent
+	time.Sleep(10 * time.Millisecond)      // démarrage : les 2 favoris partent
+	b.regler(paris(8, 0).Add(time.Minute)) // places de nouveau libres
 	for range 3 {
 		b.service.ToutEnvoyer()
 		time.Sleep(10 * time.Millisecond)

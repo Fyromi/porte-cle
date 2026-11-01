@@ -12,6 +12,11 @@ import (
 const (
 	// ecartMin : au plus un envoi par minute et par favori
 	ecartMin = time.Minute
+	// ecartPlace : au moins 30 s entre deux messages sur une même place (même
+	// id Bark "horaires-i"), même pour une nouvelle liste ou une
+	// synchronisation : le porte-clé doit avoir lu une notification
+	// avant qu'iOS la remplace
+	ecartPlace = 30 * time.Second
 	// delaiControle : rien envoyé depuis 5 min → message de contrôle. Le
 	// porte-clé affiche un nuage barré après 7 min sans message.
 	delaiControle = 5 * time.Minute

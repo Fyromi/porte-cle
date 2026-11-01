@@ -7,14 +7,20 @@ import (
 	"time"
 )
 
-// envoyer les favoris en attente, l'un après l'autre. Si bark-server échoue,
-// les suivants attendent le cycle suivant.
+// envoyer les favoris en attente, l'un après l'autre. Une place servie il y
+// a moins de 30 s attend le cycle suivant. Si bark-server échoue, les
+// suivants attendent aussi.
 func (s *Service) envoyer(ctx context.Context, cycle time.Time) {
 	for i, sv := range s.suivis {
-		if sv.pret(cycle) && !s.envoyerUn(ctx, i, cycle) {
+		if sv.pret(cycle) && s.placeLibre(i, cycle) && !s.envoyerUn(ctx, i, cycle) {
 			return
 		}
 	}
+}
+
+// placeLibre : aucun message sur la place i (id Bark) depuis 30 s
+func (s *Service) placeLibre(i int, cycle time.Time) bool {
+	return cycle.Sub(s.envoiPlace[i]) >= ecartPlace
 }
 
 // envoyerUn : le favori i ; faux si bark-server a échoué (il reste en attente)
@@ -35,6 +41,7 @@ func (s *Service) envoyerUn(ctx context.Context, i int, cycle time.Time) bool {
 	log.Printf("%s (%s) : %s", s.verbe(), sv.attente, texte)
 	sv.envoye(cycle, texte)
 	s.dernierEnvoi = cycle
+	s.envoiPlace[i] = cycle
 	return true
 }
 
