@@ -15,9 +15,13 @@ let statut = "ok";
 // enNuit : le porte-clé dort, il sera mis à jour à 6 h
 export const enNuit = () => statut === "nuit";
 
+// suivreStatut : toutes les 20 s, et dès que l'on revient sur l'onglet
 export function suivreStatut() {
   actualiser();
-  setInterval(actualiser, 60000);
+  setInterval(actualiser, 20000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) actualiser();
+  });
 }
 
 async function actualiser() {

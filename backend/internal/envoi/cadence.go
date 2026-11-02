@@ -5,7 +5,7 @@ import "time"
 const (
 	dureeCycle   = 30 * time.Second // prévisions plus fraîches
 	dureeJournee = 18 * time.Hour   // appels de 05:59 à minuit, rien la nuit
-	delaiPing    = 5 * time.Minute  // surveillance de bark-server (5.8)
+	delaiPing    = 30 * time.Second // surveillance de bark-server : appel local, sans coût
 )
 
 // intervalle entre deux cycles : 30 s, allongé si le quota PRIM l'exige,

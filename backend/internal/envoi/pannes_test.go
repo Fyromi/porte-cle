@@ -3,6 +3,7 @@ package envoi
 import (
 	"errors"
 	"testing"
+	"time"
 )
 
 func TestPanneBark(t *testing.T) {
@@ -38,9 +39,13 @@ func TestStatut(t *testing.T) {
 	if s := b.service.Etat().Statut; s != StatutOK {
 		t.Errorf("panne passagère : %q", s)
 	}
-	b.cycle(8, 5)
+	b.cycleLe(paris(8, 0).Add(30 * time.Second))
+	if s := b.service.Etat().Statut; s != StatutOK {
+		t.Errorf("panne de 30 s : %q", s)
+	}
+	b.cycle(8, 1)
 	if s := b.service.Etat().Statut; s != StatutProbleme {
-		t.Errorf("panne de 5 min : %q", s)
+		t.Errorf("panne d'1 min : %q", s)
 	}
 }
 
