@@ -19,6 +19,6 @@ function dessiner(liste) {
   $("favoris").replaceChildren(...liste.map(carte));
   $("vide").hidden = liste.length > 0;
   $("aide-ordre").hidden = liste.length < 2; // rien à réordonner avec un seul panneau
-  $("synchro").hidden = liste.length === 0;
+  $("synchroniser").hidden = liste.length === 0;
   $("compteur").textContent = `${liste.length} / ${favoris.MAX_FAVORIS}`;
 }

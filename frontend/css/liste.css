@@ -20,11 +20,6 @@
 .infos .direction { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .infos .arret { color: var(--discret); font-size: .9rem; }
 
-.synchro { margin-top: 12px; }
-/* Résultat affiché 5 s dans le bouton : inactif, mais pas grisé */
-.synchro .bouton.resultat:disabled { opacity: 1; }
-.synchro .discret { margin-bottom: 0; }
-
 .vide { color: var(--discret); text-align: center; padding: 16px; border: 1px dashed var(--bord); border-radius: var(--rayon); }
 
 /* Logos, de la même forme que sur l'écran du porte-clé */

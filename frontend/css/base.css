@@ -53,7 +53,9 @@ h2 { font-size: 1.15rem; }
 h3 { font-size: 1rem; margin: 16px 0 8px; }
 .discret { color: var(--discret); font-size: .9rem; margin: 4px 0 12px; }
 .erreur { color: var(--erreur); }
-.titre-section { display: flex; align-items: baseline; justify-content: space-between; }
+.titre-section { display: flex; align-items: center; gap: 10px; }
+.titre-section h2 { margin-right: auto; }
+.titre-section > * { white-space: nowrap; }
 
 /* En-tête et pastille d'état */
 .entete {
@@ -94,6 +96,9 @@ h3 { font-size: 1rem; margin: 16px 0 8px; }
 button { font: inherit; color: var(--texte); cursor: pointer; }
 button:disabled { opacity: .5; cursor: default; }
 .bouton { padding: 10px 16px; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; }
+.bouton.petit { padding: 6px 12px; font-size: .9rem; white-space: nowrap; }
+/* Résultat affiché quelques secondes dans un bouton : inactif, mais pas grisé */
+.bouton.resultat:disabled { opacity: 1; }
 .icone { width: 40px; height: 40px; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; }
 .icone.danger { color: var(--erreur); }
 

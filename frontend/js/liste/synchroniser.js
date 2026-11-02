@@ -1,9 +1,11 @@
 // Bouton « Synchroniser » : renvoie tous les panneaux au porte-clé d'un coup,
 // par exemple après son redémarrage.
-// Le bouton lui-même suit l'envoi : grisé « Envoi en cours… », puis
-// « Envoyé à 14:32 » pendant 5 s, puis il redevient normal.
+// Le bouton lui-même suit l'envoi : grisé « Envoi… », puis « Envoyé à 14:32 »
+// pendant 5 s, puis il redevient normal. En cas d'échec : « Échec »
+// dans le bouton, le détail en message.
 import { $ } from "../dom.js";
 import { appel, lire, PROBLEME } from "../api.js";
+import { annoncer } from "../message.js";
 import { enNuit } from "../statut.js";
 
 const DUREE_RESULTAT = 5000; // ms
@@ -19,28 +21,30 @@ export function initialiserSynchro() {
 }
 
 async function synchroniser() {
-  afficher("Envoi en cours…", false);
+  afficher("Envoi…", false);
   let resultat;
   try {
     const avant = await dernierEnvoi();
     await appel("POST", "/api/envoyer");
     resultat = await suivre(avant);
   } catch (e) {
-    resultat = e.message;
+    annoncer(e.message, true);
+    resultat = "Échec";
   }
   afficher(resultat, true);
   setTimeout(() => afficher(texteOrigine, null), DUREE_RESULTAT);
 }
 
-// suivre : le texte du résultat, dès que le serveur a envoyé quelque chose de neuf
+// suivre : le texte du résultat, dès que le serveur a envoyé quelque chose de
+// neuf ; une erreur si rien n'est parti
 async function suivre(avant) {
-  if (enNuit()) return "Envoi prévu à 6 h";
+  if (enNuit()) return "Prévu à 6 h";
   for (const attente of ATTENTES) {
     await new Promise((fin) => setTimeout(fin, attente));
     const envoi = await dernierEnvoi().catch(() => avant);
     if (envoi && envoi !== avant) return `Envoyé à ${heureCourte(envoi)}`;
   }
-  return PROBLEME;
+  throw new Error(PROBLEME);
 }
 
 // afficher un texte dans le bouton. resultat : false = en cours (grisé),
