@@ -41,8 +41,13 @@ func (s *Service) changerListe(l favoris.Liste, pourquoi string) {
 	log.Printf("liste : %d favoris (%s)", len(l.Favoris), pourquoi)
 }
 
-// toutRenvoyer met tous les favoris en attente d'envoi
+// toutRenvoyer met tous les favoris en attente d'envoi ; liste vide : le
+// message 0/0 (vide.go)
 func (s *Service) toutRenvoyer(pourquoi string, immediat bool) {
+	s.videEnAttente = ""
+	if len(s.suivis) == 0 {
+		s.videEnAttente = pourquoi
+	}
 	for _, sv := range s.suivis {
 		sv.attente = pourquoi
 		sv.immediat = immediat

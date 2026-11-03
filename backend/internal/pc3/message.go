@@ -57,3 +57,9 @@ func (m Message) passages() string {
 	}
 	return strings.Join(heures, ",")
 }
+
+// TexteVide : "PC3;HH:MM:SS;0/0", rien après. La liste est vide : le
+// porte-clé efface tous ses favoris (« Aucun panneau a afficher »).
+func TexteVide(envoi time.Time) string {
+	return fmt.Sprintf("PC3;%s;0/0", envoi.In(heure.Paris).Format("15:04:05"))
+}

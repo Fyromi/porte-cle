@@ -46,11 +46,12 @@ type Service struct {
 
 	// Propre à la boucle
 	suivis           []*suivi
-	listeLue         bool                    // favoris.json lu au moins une fois
-	aReprendre       string                  // tout renvoyer au prochain cycle de jour : pourquoi
-	dernierEnvoi     time.Time               // dernier envoi réussi, tous favoris confondus
-	envoiPlace       [pc3.MaxTotal]time.Time // dernier envoi réussi sur chaque place (id Bark)
-	prochainControle int                     // favori du prochain message de contrôle
+	listeLue         bool                        // favoris.json lu au moins une fois
+	aReprendre       string                      // tout renvoyer au prochain cycle de jour : pourquoi
+	dernierEnvoi     time.Time                   // dernier envoi réussi, tous favoris confondus
+	envoiPlace       [pc3.MaxTotal + 1]time.Time // dernier envoi réussi par place : id Bark horaires-<place>
+	videEnAttente    string                      // raison d'un envoi 0/0 à faire (liste vide, vide.go)
+	prochainControle int                         // favori du prochain message de contrôle
 	pannes           pannes
 
 	etat instantane // copie publiée pour l'API

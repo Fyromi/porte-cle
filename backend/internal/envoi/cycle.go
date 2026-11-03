@@ -36,9 +36,14 @@ func (s *Service) reperer(maintenant time.Time) {
 	}
 }
 
-// controler : rien envoyé depuis 5 min → un favori, chacun son tour
+// controler : rien envoyé depuis 5 min → un favori, chacun son tour ;
+// liste vide : le message 0/0 (vide.go)
 func (s *Service) controler(maintenant time.Time) {
-	if len(s.suivis) == 0 || maintenant.Sub(s.dernierEnvoi) < delaiControle {
+	if len(s.suivis) == 0 {
+		s.controlerVide(maintenant)
+		return
+	}
+	if maintenant.Sub(s.dernierEnvoi) < delaiControle {
 		return
 	}
 	for _, sv := range s.suivis {

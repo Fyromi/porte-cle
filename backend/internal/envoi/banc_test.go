@@ -37,9 +37,13 @@ func (f *fauxBark) Envoyer(_ context.Context, corps, id string) error {
 
 func (f *fauxBark) Ping(context.Context) error { return f.panne }
 
-type fauxFichier struct{ liste favoris.Liste }
+// fauxFichier : favoris.json ; err simule un NAS injoignable
+type fauxFichier struct {
+	liste favoris.Liste
+	err   error
+}
 
-func (f fauxFichier) Lire() (favoris.Liste, error) { return f.liste, nil }
+func (f fauxFichier) Lire() (favoris.Liste, error) { return f.liste, f.err }
 
 // favori de la ligne "A" à l'arrêt "VdE", vers dest
 func favori(dest string) favoris.Favori {
@@ -72,9 +76,14 @@ func (b *banc) regler(t time.Time) {
 }
 
 func nouveauBanc(debut time.Time) *banc {
-	b := &banc{source: &fausseSource{passages: map[string][]idfm.Passage{}}, bark: &fauxBark{}, maintenant: debut}
 	liste := favoris.Liste{Favoris: []favoris.Favori{favori("SGL"), favori("Cergy")}}
-	b.service = Nouveau(Config{Source: b.source, Envoyeur: b.bark, Lecteur: fauxFichier{liste}, QuotaJour: 1000000})
+	return nouveauBancAvec(debut, fauxFichier{liste: liste})
+}
+
+// nouveauBancAvec : le banc, avec son propre favoris.json
+func nouveauBancAvec(debut time.Time, fichier fauxFichier) *banc {
+	b := &banc{source: &fausseSource{passages: map[string][]idfm.Passage{}}, bark: &fauxBark{}, maintenant: debut}
+	b.service = Nouveau(Config{Source: b.source, Envoyeur: b.bark, Lecteur: fichier, QuotaJour: 1000000})
 	b.service.horloge = b.heure
 	return b
 }

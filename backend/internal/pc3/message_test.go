@@ -65,3 +65,9 @@ func TestTextePlaceInvalide(t *testing.T) {
 		}
 	}
 }
+
+func TestTexteVide(t *testing.T) {
+	if texte := TexteVide(paris(18, 5, 9)); texte != "PC3;18:05:09;0/0" {
+		t.Errorf("reçu %s", texte)
+	}
+}
