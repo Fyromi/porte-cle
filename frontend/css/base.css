@@ -53,9 +53,13 @@ h2 { font-size: 1.15rem; }
 h3 { font-size: 1rem; margin: 16px 0 8px; }
 .discret { color: var(--discret); font-size: .9rem; margin: 4px 0 12px; }
 .erreur { color: var(--erreur); }
-.titre-section { display: flex; align-items: center; gap: 10px; }
+/* Ligne de titre d'une section : titre à gauche, compteur et bouton à droite,
+   tous centrés verticalement ; l'écart du bas sépare du premier panneau */
+.titre-section { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .titre-section h2 { margin-right: auto; }
 .titre-section > * { white-space: nowrap; }
+.titre-section .discret { margin: 0; } /* sans la marge asymétrique de .discret */
+.titre-section + .discret { margin-top: 0; } /* texte d'aide juste sous le titre */
 
 /* En-tête et pastille d'état */
 .entete {
