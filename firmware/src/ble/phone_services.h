@@ -6,14 +6,14 @@
  * trouvé (ou pas), on cherche le service heure (phone_time.c).
  */
 
-#ifndef ANCS_DISCOVERY_H_
-#define ANCS_DISCOVERY_H_
+#ifndef PHONE_SERVICES_H_
+#define PHONE_SERVICES_H_
 
 #include <zephyr/bluetooth/conn.h>
 
-int ancs_discovery_init(void);
+int phone_services_init(void);
 
 /* Lance la recherche (liaison chiffrée établie) */
-void ancs_discovery_start(struct bt_conn *conn);
+void phone_services_discover(struct bt_conn *conn);
 
-#endif /* ANCS_DISCOVERY_H_ */
+#endif /* PHONE_SERVICES_H_ */

@@ -7,7 +7,7 @@
 
 LOG_MODULE_REGISTER(ancs_notif, CONFIG_APP_LOG_LEVEL);
 
-static const struct ancs_link_cb *app_cb;
+static const struct phone_link_cb *app_cb;
 static struct bt_ancs_client ancs_c;
 static uint8_t attr_message[CONFIG_APP_PAYLOAD_MAX_LEN];
 
@@ -64,7 +64,7 @@ static void data_source_handler(struct bt_ancs_client *client,
 	ancs_cmd_done();
 }
 
-int ancs_notif_init(const struct ancs_link_cb *cb)
+int ancs_notif_init(const struct phone_link_cb *cb)
 {
 	int err;
 

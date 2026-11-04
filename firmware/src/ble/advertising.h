@@ -6,15 +6,15 @@
  * lente (~1 s) pour économiser la batterie.
  */
 
-#ifndef ANCS_ADV_H_
-#define ANCS_ADV_H_
+#ifndef ADVERTISING_H_
+#define ADVERTISING_H_
 
-void ancs_adv_init(void);
+void advertising_init(void);
 
 /* Démarre l'annonce, en rapide (démarrage, déconnexion) */
-void ancs_adv_start(void);
+void advertising_start(void);
 
 /* Connecté : l'annonce s'arrête d'elle-même, on annule les relances */
-void ancs_adv_connected(void);
+void advertising_connected(void);
 
-#endif /* ANCS_ADV_H_ */
+#endif /* ADVERTISING_H_ */

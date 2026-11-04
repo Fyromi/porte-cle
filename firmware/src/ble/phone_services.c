@@ -2,7 +2,7 @@
  * Repris de l'exemple nRF Connect SDK samples/bluetooth/peripheral_ancs_client.
  */
 
-#include "ancs_discovery.h"
+#include "phone_services.h"
 #include "ancs_notif.h"
 #include "phone_time.h"
 
@@ -11,7 +11,7 @@
 #include <bluetooth/gatt_dm.h>
 #include <bluetooth/services/gattp.h>
 
-LOG_MODULE_REGISTER(ancs_discovery, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_REGISTER(phone_services, CONFIG_APP_LOG_LEVEL);
 
 enum {
 	DISCOVERY_ONGOING,
@@ -129,12 +129,12 @@ static const struct bt_gatt_dm_cb gattp_cb = {
 	.error_found = gattp_error,
 };
 
-int ancs_discovery_init(void)
+int phone_services_init(void)
 {
 	return bt_gattp_init(&gattp);
 }
 
-void ancs_discovery_start(struct bt_conn *conn)
+void phone_services_discover(struct bt_conn *conn)
 {
 	atomic_clear(&flags);
 

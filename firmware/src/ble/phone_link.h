@@ -1,8 +1,8 @@
 /*
  * Lien Bluetooth avec l'iPhone : tout ce que l'application voit du dossier ble/.
  *
- * Le porte-clé s'annonce (ancs_adv.c) ; une fois connecté et appairé, il
- * cherche les services de l'iPhone (ancs_discovery.c) :
+ * Le porte-clé s'annonce (advertising.c) ; une fois connecté et appairé, il
+ * cherche les services de l'iPhone (phone_services.c) :
  *   - ANCS (Apple Notification Center Service) : l'iPhone signale chaque
  *     notification, on en lit le texte (ancs_notif.c) et on le transmet à
  *     l'application s'il commence par TRANSIT_PREFIX ;
@@ -11,13 +11,13 @@
  * (power/battery.c), que l'iPhone lit de lui-même.
  */
 
-#ifndef ANCS_LINK_H_
-#define ANCS_LINK_H_
+#ifndef PHONE_LINK_H_
+#define PHONE_LINK_H_
 
 #include <stdbool.h>
 #include <stdint.h>
 
-struct ancs_link_cb {
+struct phone_link_cb {
 	/* Texte d'une notification de notre serveur (appelé depuis le thread Bluetooth) */
 	void (*message)(const char *msg);
 	/* L'iPhone est connecté et les notifications sont activées (ou plus) */
@@ -26,12 +26,12 @@ struct ancs_link_cb {
 	void (*time)(int32_t sec_of_day);
 };
 
-int ancs_link_init(const struct ancs_link_cb *cb);
+int phone_link_init(const struct phone_link_cb *cb);
 
 /*
  * Oublie l'iPhone appairé (pour en appairer un autre, ou repartir de zéro) :
  * coupe la connexion et efface les clés. L'annonce reprend d'elle-même.
  */
-int ancs_link_forget(void);
+int phone_link_forget(void);
 
-#endif /* ANCS_LINK_H_ */
+#endif /* PHONE_LINK_H_ */

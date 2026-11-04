@@ -1,5 +1,5 @@
 #include "inputs.h"
-#include "ble/ancs_link.h"
+#include "ble/phone_link.h"
 #include "clock.h"
 #include "events.h"
 #include "favorites.h"
@@ -52,7 +52,7 @@ static void on_phone_time(int32_t sec_of_day)
 	events_post(EVT_TIME);
 }
 
-static const struct ancs_link_cb link_cb = {
+static const struct phone_link_cb link_cb = {
 	.message = on_message,
 	.ready = on_link_ready,
 	.time = on_phone_time,
@@ -109,7 +109,7 @@ INPUT_CALLBACK_DEFINE(NULL, on_input, NULL);
 
 int inputs_init(void)
 {
-	return ancs_link_init(&link_cb);
+	return phone_link_init(&link_cb);
 }
 
 bool inputs_take_data(void)
@@ -136,7 +136,7 @@ void inputs_take_time(void)
 
 void inputs_forget_phone(void)
 {
-	(void)ancs_link_forget();
+	(void)phone_link_forget();
 }
 
 bool inputs_link_ready(void)

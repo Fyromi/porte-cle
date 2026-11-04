@@ -42,9 +42,9 @@ target_sources(app PRIVATE
 
 # Bluetooth : lien avec l'iPhone, annonce, notifications (ANCS), heure
 target_sources(app PRIVATE
-	src/ble/ancs_link.c
-	src/ble/ancs_adv.c
-	src/ble/ancs_discovery.c
+	src/ble/phone_link.c
+	src/ble/advertising.c
+	src/ble/phone_services.c
 	src/ble/ancs_notif.c
 	src/ble/ancs_cmd.c
 	src/ble/ancs_queue.c

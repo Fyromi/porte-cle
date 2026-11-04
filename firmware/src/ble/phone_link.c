@@ -1,8 +1,8 @@
-/* Connexion avec l'iPhone : connexion, appairage (suite : ancs_discovery.c) */
+/* Connexion avec l'iPhone : connexion, appairage (suite : phone_services.c) */
 
-#include "ancs_link.h"
-#include "ancs_adv.h"
-#include "ancs_discovery.h"
+#include "phone_link.h"
+#include "advertising.h"
+#include "phone_services.h"
 #include "ancs_notif.h"
 #include "phone_time.h"
 
@@ -13,7 +13,7 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/settings/settings.h>
 
-LOG_MODULE_REGISTER(ancs_link, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_REGISTER(phone_link, CONFIG_APP_LOG_LEVEL);
 
 static void connected(struct bt_conn *conn, uint8_t err)
 {
@@ -23,7 +23,7 @@ static void connected(struct bt_conn *conn, uint8_t err)
 	}
 
 	LOG_INF("iPhone connecté");
-	ancs_adv_connected();
+	advertising_connected();
 
 	/* ANCS exige une liaison chiffrée : déclenche l'appairage */
 	err = bt_conn_set_security(conn, BT_SECURITY_L2);
@@ -37,7 +37,7 @@ static void disconnected(struct bt_conn *conn, uint8_t reason)
 	LOG_INF("iPhone déconnecté (0x%02x)", reason);
 	ancs_notif_stop();
 	phone_time_stop();
-	ancs_adv_start();
+	advertising_start();
 }
 
 static void security_changed(struct bt_conn *conn, bt_security_t level,
@@ -49,7 +49,7 @@ static void security_changed(struct bt_conn *conn, bt_security_t level,
 	}
 
 	if (level >= BT_SECURITY_L2) {
-		ancs_discovery_start(conn);
+		phone_services_discover(conn);
 	}
 }
 
@@ -64,7 +64,7 @@ static void le_param_updated(struct bt_conn *conn, uint16_t interval, uint16_t l
 /* L'objet connexion est libéré : on peut se ré-annoncer */
 static void recycled(void)
 {
-	ancs_adv_start();
+	advertising_start();
 }
 
 BT_CONN_CB_DEFINE(conn_callbacks) = {
@@ -104,12 +104,12 @@ static int bt_start(void)
 }
 
 /* Services lus sur l'iPhone : notifications (ANCS) et heure */
-static int clients_init(const struct ancs_link_cb *cb)
+static int clients_init(const struct phone_link_cb *cb)
 {
 	int err = ancs_notif_init(cb);
 
 	if (!err) {
-		err = ancs_discovery_init();
+		err = phone_services_init();
 	}
 	if (!err) {
 		err = phone_time_init(cb->time);
@@ -118,7 +118,7 @@ static int clients_init(const struct ancs_link_cb *cb)
 	return err;
 }
 
-int ancs_link_forget(void)
+int phone_link_forget(void)
 {
 	int err = bt_unpair(BT_ID_DEFAULT, BT_ADDR_LE_ANY);
 
@@ -131,11 +131,11 @@ int ancs_link_forget(void)
 	return err;
 }
 
-int ancs_link_init(const struct ancs_link_cb *cb)
+int phone_link_init(const struct phone_link_cb *cb)
 {
 	int err;
 
-	ancs_adv_init();
+	advertising_init();
 
 	err = clients_init(cb);
 	if (!err) {
@@ -145,7 +145,7 @@ int ancs_link_init(const struct ancs_link_cb *cb)
 		err = bt_conn_auth_info_cb_register(&auth_info_cb);
 	}
 	if (!err) {
-		ancs_adv_start();
+		advertising_start();
 	}
 
 	return err;

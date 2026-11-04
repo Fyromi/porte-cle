@@ -1,11 +1,11 @@
-#include "ancs_adv.h"
+#include "advertising.h"
 #include "ancs_client.h"
 
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
-LOG_MODULE_REGISTER(ancs_adv, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_REGISTER(advertising, CONFIG_APP_LOG_LEVEL);
 
 #define DEVICE_NAME     CONFIG_BT_DEVICE_NAME
 #define DEVICE_NAME_LEN (sizeof(DEVICE_NAME) - 1)
@@ -69,20 +69,20 @@ static void slow_handler(struct k_work *work)
 	k_work_reschedule(&start_work, K_NO_WAIT);
 }
 
-void ancs_adv_init(void)
+void advertising_init(void)
 {
 	k_work_init_delayable(&start_work, start_handler);
 	k_work_init_delayable(&slow_work, slow_handler);
 }
 
-void ancs_adv_start(void)
+void advertising_start(void)
 {
 	atomic_set(&connected, false);
 	atomic_set(&fast, true);
 	k_work_reschedule(&start_work, K_NO_WAIT);
 }
 
-void ancs_adv_connected(void)
+void advertising_connected(void)
 {
 	atomic_set(&connected, true);
 	k_work_cancel_delayable(&start_work);

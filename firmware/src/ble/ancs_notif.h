@@ -10,9 +10,9 @@
 #define ANCS_NOTIF_H_
 
 #include "ancs_client.h"
-#include "ancs_link.h"
+#include "phone_link.h"
 
-int ancs_notif_init(const struct ancs_link_cb *cb);
+int ancs_notif_init(const struct phone_link_cb *cb);
 
 /* Client ANCS, à relier au service trouvé sur l'iPhone */
 struct bt_ancs_client *ancs_notif_client(void);
