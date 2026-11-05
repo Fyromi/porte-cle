@@ -15,8 +15,9 @@ target_sources(app PRIVATE
 	src/view.c
 )
 
-# Alimentation : batterie, chargeur
+# Alimentation : veille des composants inutilisés, batterie, chargeur
 target_sources(app PRIVATE
+	src/power/sleep.c
 	src/power/battery.c
 	src/power/charger.c
 )

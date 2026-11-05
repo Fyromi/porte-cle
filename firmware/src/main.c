@@ -17,6 +17,7 @@
 #include "inputs.h"
 #include "power/battery.h"
 #include "power/charger.h"
+#include "power/sleep.h"
 #include "ui/ui.h"
 #include "view.h"
 
@@ -82,6 +83,8 @@ static void render(void)
 static void start(void)
 {
 	int err;
+
+	sleep_unused_parts();
 
 	err = ui_init();
 	if (err) {
