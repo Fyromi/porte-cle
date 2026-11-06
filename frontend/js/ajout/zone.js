@@ -16,3 +16,9 @@ export function choixSimple(texte, detail, onclick) {
   return el("button", { type: "button", class: "choix", onclick },
     el("span", {}, texte), detail ? el("span", { class: "detail" }, detail) : null);
 }
+
+// marquer le bouton choisi parmi ceux du conteneur (encadré, aria-pressed)
+export function marquer(conteneur, bouton) {
+  if (!bouton) return;
+  for (const b of conteneur.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === bouton));
+}

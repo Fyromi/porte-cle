@@ -1,8 +1,12 @@
-/* Le parcours d'ajout : étapes empilées (région, type de ligne, ligne,
-   arrêt, direction) et le choix marqué dans chacune */
+/* Le parcours d'ajout : étapes empilées (région, type de ligne, ligne, puis
+   arrêt et direction dans un même bloc) et le choix marqué dans chacune */
 
 .etape { margin-top: 16px; }
-.etape h3 { margin: 0 0 8px; }
+/* scroll-margin : le titre ne passe pas sous l'en-tête collant en défilant */
+.etape h3 { margin: 0 0 8px; scroll-margin-top: 72px; }
+
+/* Fil d'Ariane « Arrêt › Direction » : « Arrêt » ramène au choix de l'arrêt */
+.fil button { padding: 0; border: 0; background: none; color: var(--accent); font-weight: inherit; text-decoration: underline; }
 .etape button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
 .etape input[type="search"] { margin-bottom: 8px; }
 

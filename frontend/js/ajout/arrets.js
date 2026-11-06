@@ -1,9 +1,8 @@
-// Étape 4 : l'arrêt, parmi ceux de la ligne, avec un filtre (le RER A en
-// compte 46). L'arrêt choisi reste encadré dans la liste entière : on en
-// choisit un autre d'un simple toucher.
+// Les arrêts d'une ligne, avec une barre de recherche (le RER A en compte 46).
+// L'arrêt choisi reste encadré : en revenant à la liste, on le retrouve.
 import { el, sansAccents } from "../dom.js";
 import { lire } from "../api.js";
-import { zoneChargee, choixSimple } from "./zone.js";
+import { zoneChargee, choixSimple, marquer } from "./zone.js";
 
 export function etapeArrets(ligne, choisir) {
   const filtre = el("input", {
@@ -13,7 +12,7 @@ export function etapeArrets(ligne, choisir) {
   const liste = zoneChargee("liste-choix", async () => {
     const arrets = await lire("/api/arrets", { ligne_ref: ligne.ligne_ref });
     return arrets.map((a) => {
-      const bouton = choixSimple(a.nom, a.ville, () => choisir(a));
+      const bouton = choixSimple(a.nom, a.ville, () => { marquer(liste, bouton); choisir(a); });
       bouton.dataset.cherche = sansAccents(`${a.nom} ${a.ville}`);
       return bouton;
     });

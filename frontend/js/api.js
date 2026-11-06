@@ -4,7 +4,7 @@
 
 export const PROBLEME = "Problème interne : réessayez dans quelques minutes.";
 
-export class SaisieRefusee extends Error {}
+class SaisieRefusee extends Error {}
 
 export async function appel(methode, chemin, corps) {
   const options = { method: methode };

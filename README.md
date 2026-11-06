@@ -38,7 +38,8 @@ frontend/
 │   ├── main.js             démarrage
 │   ├── api.js, statut.js, favoris.js, message.js, dom.js, logo.js
 │   ├── liste/              liste des panneaux : affichage, carte d'un panneau, synchronisation
-│   └── ajout/              parcours en étapes : région → type de ligne → ligne → arrêt → direction
+│   └── ajout/              parcours en étapes : région → type de ligne → ligne, puis
+│                           arrêt et direction dans un même bloc (fil d'Ariane)
 └── lib/sortable.min.js     SortableJS 1.15.6 (glisser-déposer), servi localement
 deploy/
 ├── docker-compose.yml      compose générique (backend seul)
