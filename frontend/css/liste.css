@@ -20,6 +20,22 @@
 .infos .direction { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .infos .arret { color: var(--discret); font-size: .9rem; }
 
+/* Croix de retrait : deux traits dessinés en CSS, toujours au centre de la
+   zone cliquable */
+.retirer { position: relative; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--erreur); }
+.retirer::before, .retirer::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.retirer::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
 .vide { color: var(--discret); text-align: center; padding: 16px; border: 1px dashed var(--bord); border-radius: var(--rayon); }
 
 /* Logos, de la même forme que sur l'écran du porte-clé */

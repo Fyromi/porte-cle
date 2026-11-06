@@ -14,9 +14,6 @@ export function etapeDirections(choix, ajouter) {
       ligne_ref: choix.ligne.ligne_ref,
     });
     if (!directions.length) return [el("p", { class: "discret" }, AUCUNE)];
-    return [
-      el("p", { class: "discret" }, "Directions des trains annoncés pour les prochaines heures : si l'une manque, réessayez plus tard."),
-      ...directions.map((d) => choixSimple(`→ ${d.nom}`, "Ajouter", () => ajouter(d))),
-    ];
+    return directions.map((d) => choixSimple(`→ ${d.nom}`, null, () => ajouter(d)));
   });
 }

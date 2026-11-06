@@ -15,8 +15,8 @@ const ETAPES = [
   { cle: "region", titre: "Région", contenu: (choisir) => etapeRegions(choisir) },
   { cle: "type", titre: "Type de ligne", contenu: (choisir) => etapeTypes(choix.region, choisir) },
   { cle: "ligne", titre: "Ligne", contenu: (choisir) => etapeLignes(choix, choisir) },
-  { cle: "arret", titre: "Arrêt de départ", contenu: (choisir) => etapeArrets(choix.ligne, choisir) },
-  { cle: "direction", titre: "Direction : touchez pour ajouter", contenu: () => etapeDirections(choix, ajouterPanneau) },
+  { cle: "arret", titre: "Arrêt", contenu: (choisir) => etapeArrets(choix.ligne, choisir) },
+  { cle: "direction", titre: "Direction", contenu: () => etapeDirections(choix, ajouterPanneau) },
 ];
 
 export function commencerAjout() {
@@ -37,6 +37,7 @@ function afficher(i) {
   }));
   if (i < ETAPES.length - 1) bloc.addEventListener("click", marquer);
   blocs.append(bloc);
+  if (i > 0) bloc.scrollIntoView({ behavior: "smooth", block: "nearest" }); // la voir apparaître
 }
 
 // marquer le bouton choisi dans son étape

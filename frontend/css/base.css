@@ -59,7 +59,6 @@ h3 { font-size: 1rem; margin: 16px 0 8px; }
 .titre-section h2 { margin-right: auto; }
 .titre-section > * { white-space: nowrap; }
 .titre-section .discret { margin: 0; } /* sans la marge asymétrique de .discret */
-.titre-section + .discret { margin-top: 0; } /* texte d'aide juste sous le titre */
 
 /* En-tête et pastille d'état */
 .entete {
@@ -103,8 +102,12 @@ button:disabled { opacity: .5; cursor: default; }
 .bouton.petit { padding: 6px 12px; font-size: .9rem; white-space: nowrap; }
 /* Résultat affiché quelques secondes dans un bouton : inactif, mais pas grisé */
 .bouton.resultat:disabled { opacity: 1; }
-.icone { width: 40px; height: 40px; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; }
-.icone.danger { color: var(--erreur); }
+/* Bouton avec une icône SVG : icône et texte centrés sur la même ligne */
+.avec-icone { display: inline-flex; align-items: center; gap: 6px; }
+.avec-icone svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.avec-icone.en-cours svg { animation: tourner 1s linear infinite; }
+.avec-icone.resultat svg { display: none; }
+@keyframes tourner { to { transform: rotate(360deg); } }
 
 input[type="search"], input[type="text"] {
   width: 100%;

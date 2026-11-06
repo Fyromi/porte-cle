@@ -16,7 +16,7 @@ const ATTENTES = [7000, 15000, 30000];
 let texteOrigine;
 
 export function initialiserSynchro() {
-  texteOrigine = $("synchroniser").textContent;
+  texteOrigine = texteBouton().textContent;
   $("synchroniser").addEventListener("click", synchroniser);
 }
 
@@ -47,12 +47,14 @@ async function suivre(avant) {
   throw new Error(PROBLEME);
 }
 
-// afficher un texte dans le bouton. resultat : false = en cours (grisé),
-// true = résultat (inactif, pas grisé), null = bouton normal
+// afficher un texte dans le bouton (l'icône reste). resultat : false = en
+// cours (grisé, icône qui tourne), true = résultat (inactif, pas grisé, sans
+// icône), null = bouton normal
 function afficher(texte, resultat) {
   const bouton = $("synchroniser");
-  bouton.textContent = texte;
+  texteBouton().textContent = texte;
   bouton.disabled = resultat !== null;
+  bouton.classList.toggle("en-cours", resultat === false);
   bouton.classList.toggle("resultat", resultat === true);
 }
 
@@ -61,3 +63,5 @@ const dernierEnvoi = async () => (await lire("/api/etat")).dernier_envoi;
 
 const heureCourte = (iso) =>
   new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
+
+const texteBouton = () => $("synchroniser").querySelector("span");

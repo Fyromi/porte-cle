@@ -1,6 +1,6 @@
-// Étape 4 : l'arrêt de départ, parmi ceux de la ligne, avec un filtre (le
-// RER A en compte 46). Une fois l'arrêt choisi, le filtre ne montre plus que
-// lui ; l'effacer permet d'en choisir un autre.
+// Étape 4 : l'arrêt, parmi ceux de la ligne, avec un filtre (le RER A en
+// compte 46). L'arrêt choisi reste encadré dans la liste entière : on en
+// choisit un autre d'un simple toucher.
 import { el, sansAccents } from "../dom.js";
 import { lire } from "../api.js";
 import { zoneChargee, choixSimple } from "./zone.js";
@@ -10,15 +10,10 @@ export function etapeArrets(ligne, choisir) {
     type: "search", placeholder: "Filtrer (ex. Chatelet)",
     oninput: () => filtrer(liste, sansAccents(filtre.value)),
   });
-  const retenir = (a) => {
-    filtre.value = a.nom;
-    filtrer(liste, sansAccents(a.nom));
-    choisir(a);
-  };
   const liste = zoneChargee("liste-choix", async () => {
     const arrets = await lire("/api/arrets", { ligne_ref: ligne.ligne_ref });
     return arrets.map((a) => {
-      const bouton = choixSimple(a.nom, a.ville, () => retenir(a));
+      const bouton = choixSimple(a.nom, a.ville, () => choisir(a));
       bouton.dataset.cherche = sansAccents(`${a.nom} ${a.ville}`);
       return bouton;
     });

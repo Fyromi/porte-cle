@@ -10,7 +10,7 @@ export function carte(f, i) {
     el("div", { class: "infos" },
       el("div", { class: "direction" }, f.direction),
       el("div", { class: "arret" }, f.arret)),
-    el("button", { class: "icone danger", type: "button", "aria-label": "Retirer", onclick: () => confirmerRetrait(f, i) }, "✕"));
+    el("button", { class: "retirer", type: "button", "aria-label": "Retirer", title: "Retirer", onclick: () => confirmerRetrait(f, i) }));
 }
 
 function confirmerRetrait(f, i) {
