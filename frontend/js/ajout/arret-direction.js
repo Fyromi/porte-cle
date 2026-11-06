@@ -27,5 +27,4 @@ function montrerDirections(vue, ligne, arret, ajouter) {
   vue.directions.replaceChildren(etapeDirections(ligne, arret, (d) => ajouter(arret, d)));
   vue.arrets.hidden = true;
   vue.directions.hidden = false;
-  vue.titre.scrollIntoView({ behavior: "smooth", block: "nearest" }); // la liste a raccourci
 }

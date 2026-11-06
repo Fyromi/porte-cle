@@ -2,8 +2,7 @@
    arrêt et direction dans un même bloc) et le choix marqué dans chacune */
 
 .etape { margin-top: 16px; }
-/* scroll-margin : le titre ne passe pas sous l'en-tête collant en défilant */
-.etape h3 { margin: 0 0 8px; scroll-margin-top: 72px; }
+.etape h3 { margin: 0 0 8px; }
 
 /* Fil d'Ariane « Arrêt › Direction » : « Arrêt » ramène au choix de l'arrêt */
 .fil button { padding: 0; border: 0; background: none; color: var(--accent); font-weight: inherit; text-decoration: underline; }

@@ -38,7 +38,6 @@ function afficher(i) {
   }));
   if (i < ETAPES.length - 1) bloc.addEventListener("click", (e) => marquer(bloc, e.target.closest("button")));
   blocs.append(bloc);
-  if (i > 0) bloc.scrollIntoView({ behavior: "smooth", block: "nearest" }); // la voir apparaître
 }
 
 function ajouterPanneau(arret, d) {
