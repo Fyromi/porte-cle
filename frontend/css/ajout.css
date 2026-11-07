@@ -4,8 +4,10 @@
 .etape { margin-top: 16px; }
 .etape h3 { margin: 0 0 8px; }
 
-/* Fil d'Ariane « Arrêt › Direction » : « Arrêt » ramène au choix de l'arrêt */
-.fil button { padding: 0; border: 0; background: none; color: var(--accent); font-weight: inherit; text-decoration: underline; }
+/* Fil d'Ariane « Arrêt › Direction » : l'étape passée en gris (elle ramène
+   au choix de l'arrêt), l'étape en cours dans la couleur du texte */
+.fil button { padding: 0; border: 0; background: none; color: var(--discret); font-weight: inherit; }
+@media (hover: hover) { .fil button:hover { color: var(--texte); } }
 .etape button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
 .etape input[type="search"] { margin-bottom: 8px; }
 
