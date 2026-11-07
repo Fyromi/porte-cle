@@ -9,15 +9,17 @@
 .fil button { padding: 0; border: 0; background: none; color: var(--discret); font-weight: inherit; }
 @media (hover: hover) { .fil button:hover { color: var(--texte); } }
 .etape button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
-.etape input[type="search"] { margin-bottom: 8px; }
+/* Hauteur fixe de la recherche : la vue Direction, qui n'en a pas, reprend
+   exactement sa place (voir .cadre) */
+.etape { --liste: 17.5rem; --recherche: 3.25rem; }
+.etape input[type="search"] { height: 2.75rem; margin-bottom: .5rem; }
 
-/* Cadre de l'étape Arrêt / Direction : hauteur fixe, la liste défile dedans
-   (barre de recherche collée en haut), et la page garde sa hauteur quand les
-   arrêts laissent place aux directions. padding : l'encadré du choix n'est
-   pas rogné par les bords (la marge négative garde l'alignement). */
-.cadre { height: 55vh; height: 55dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 4px; margin: 0 -4px; }
-.cadre::-webkit-scrollbar { display: none; }
-.cadre input[type="search"] { position: sticky; top: 0; z-index: 1; }
+/* Cadre gris d'une liste qui défile (arrêts, directions) : environ 5
+   éléments visibles, sous la barre de recherche et jamais dessous. Sans
+   recherche, il prend sa place : le bloc garde la même hauteur et la page ne
+   saute pas. padding : l'encadré du choix n'est pas rogné par les bords. */
+.cadre { height: var(--liste); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border: 1px solid var(--bord); border-radius: var(--rayon); }
+.cadre.sans-recherche { height: calc(var(--liste) + var(--recherche)); }
 
 .onglets, .lignes { display: flex; flex-wrap: wrap; gap: 8px; }
 .onglets button {
@@ -38,7 +40,7 @@
 }
 .lignes small { font-weight: 400; font-size: .75rem; }
 
-.liste-choix { display: grid; gap: 6px; }
+.liste-choix { display: grid; gap: 6px; align-content: start; } /* dans un cadre fixe : pas étirés */
 button.choix {
   display: flex;
   align-items: center;

@@ -7,7 +7,7 @@ import { zoneChargee, choixSimple } from "./zone.js";
 const AUCUNE = "Aucun train annoncé en ce moment à cet arrêt.";
 
 export function etapeDirections(ligne, arret, ajouter) {
-  return zoneChargee("liste-choix", async () => {
+  return zoneChargee("liste-choix cadre sans-recherche", async () => {
     const directions = await lire("/api/directions", {
       arret_ref: arret.arret_ref,
       ligne_ref: ligne.ligne_ref,

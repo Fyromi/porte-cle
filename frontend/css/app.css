@@ -1,17 +1,19 @@
 /* Comportement d'application (page ajoutée à l'écran d'accueil de l'iPhone) :
    pas de zoom, pas de rebond de toute la page, pas de sélection de texte ni de
    menu d'appui long (sauf dans les champs de saisie), pas de surbrillance
-   grise au toucher, pas de barre de défilement visible. */
+   grise au toucher, pas de barre de défilement pour la page. */
 
 html {
   touch-action: pan-x pan-y; /* défiler oui ; zoomer (double toucher, deux doigts) non */
   overscroll-behavior: none;
-  scrollbar-width: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
-html::-webkit-scrollbar { display: none; }
 
 input { -webkit-user-select: text; user-select: text; }
+
+/* La zone qui défile sous l'en-tête (base.css), sans barre visible */
+.defilement { overscroll-behavior: contain; scrollbar-width: none; }
+.defilement::-webkit-scrollbar { display: none; }

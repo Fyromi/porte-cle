@@ -31,18 +31,25 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; } /* sinon un display: flex l'emporte */
 
-/* Le fond est posé sur html : il couvre toute la fenêtre, quelle que soit la
-   hauteur de la page, sans laisser voir la couleur par défaut du navigateur */
-html { background: var(--fond); }
+/* Le fond est posé sur html : il couvre toute la fenêtre, sans laisser voir
+   la couleur par défaut du navigateur. La page ne défile pas elle-même : sous
+   l'en-tête, c'est la zone .defilement qui défile (Safari sur iPhone ne
+   permet pas de masquer la barre de défilement de la page, mais bien celle
+   d'une zone). */
+html { background: var(--fond); height: 100%; }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   color: var(--texte);
   font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 
+.defilement { flex: 1; overflow-y: auto; }
 main { max-width: 640px; margin: 0 auto; padding: 0 16px 96px; }
 section { margin-top: 24px; }
 h1, h2, h3 { margin: 0; }
@@ -57,12 +64,11 @@ h3 { font-size: 1rem; margin: 16px 0 8px; }
 .titre-section h2 { margin-right: auto; }
 .titre-section > * { white-space: nowrap; }
 .titre-section .discret { margin: 0; } /* sans la marge asymétrique de .discret */
+.titre-section .bouton { flex: none; } /* garde sa largeur : c'est le titre qui cède */
 
-/* En-tête */
+/* En-tête : fixe, puisque seule la zone en dessous défile */
 .entete {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -100,11 +106,13 @@ button:disabled { opacity: .5; cursor: default; }
 .bouton.petit { padding: 6px 12px; font-size: .9rem; white-space: nowrap; }
 /* Résultat affiché quelques secondes dans un bouton : inactif, mais pas grisé */
 .bouton.resultat:disabled { opacity: 1; }
-/* Bouton avec une icône SVG : icône et texte centrés sur la même ligne */
-.avec-icone { display: inline-flex; align-items: center; gap: 6px; }
+/* Bouton avec une icône SVG : icône et texte centrés sur la même ligne ; le
+   texte, aligné à gauche, peut changer sans déplacer l'icône */
+.avec-icone { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.avec-icone span { display: inline-block; white-space: nowrap; text-align: left; }
 .avec-icone svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .avec-icone.en-cours svg { animation: tourner 1s linear infinite; }
-.avec-icone.resultat svg { display: none; }
+.avec-icone.resultat svg { visibility: hidden; } /* masquée, mais garde sa place */
 @keyframes tourner { to { transform: rotate(360deg); } }
 
 input[type="search"], input[type="text"] {

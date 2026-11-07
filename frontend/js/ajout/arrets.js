@@ -9,7 +9,7 @@ export function etapeArrets(ligne, choisir) {
     type: "search", placeholder: "Filtrer (ex. Chatelet)",
     oninput: () => filtrer(liste, sansAccents(filtre.value)),
   });
-  const liste = zoneChargee("liste-choix", async () => {
+  const liste = zoneChargee("liste-choix cadre", async () => {
     const arrets = await lire("/api/arrets", { ligne_ref: ligne.ligne_ref });
     return arrets.map((a) => {
       const bouton = choixSimple(a.nom, a.ville, () => { marquer(liste, bouton); choisir(a); });
