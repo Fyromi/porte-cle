@@ -57,8 +57,11 @@ podman run --rm -v "$PWD":/src:Z -w /src -e GOCACHE=/src/.cache/go \
   docker.io/library/golang:1.25-alpine go test ./...
 ```
 
-Tester en local, en **simulation** : vraies données IDFM, mais rien n'est
-envoyé au porte-clé ; les messages PC3 s'affichent dans les journaux.
+Tester la page en local : vraies données IDFM, mais **jamais la vraie clé
+Bark** si un autre backend tourne déjà (le porte-clé recevrait deux listes
+différentes). Bark pointe donc vers une adresse qui n'existe pas : les envois
+échouent (journaux : `échec de l'envoi`), et au bout d'1 min la page affiche
+« Oups, un souci de mon côté… » ; tout le reste se teste normalement.
 
 Une seule fois, un `.env` à la racine (ignoré par Git) et le dossier de
 `favoris.json` :
@@ -66,7 +69,8 @@ Une seule fois, un `.env` à la racine (ignoré par Git) et le dossier de
 tee .env > /dev/null <<'EOF'
 IDFM_API_KEY=<jeton PRIM>
 IDFM_QUOTA_JOUR=1000000
-SIMULATION=1
+BARK_URL=http://127.0.0.1:1
+BARK_DEVICE_KEY=factice
 EOF
 chmod 600 .env
 mkdir -p data
@@ -88,8 +92,7 @@ conteneur écrit `data/favoris.json` avec ton utilisateur (podman sans root).
 |---|---|---|
 | `IDFM_API_KEY` | (obligatoire) | Jeton PRIM, secret |
 | `IDFM_QUOTA_JOUR` | `1000` | Quota de la requête unitaire ; allonge le cycle s'il le faut |
-| `BARK_DEVICE_KEY` | (obligatoire hors simulation) | Clé d'appareil Bark de l'iPhone, secret |
+| `BARK_DEVICE_KEY` | (obligatoire) | Clé d'appareil Bark de l'iPhone, secret |
 | `BARK_URL` | `http://bark:8080` | bark-server |
 | `DATA_DIR` | `/data` | Dossier de `favoris.json` |
 | `ADRESSE` | `:3000` | Écoute HTTP dans le conteneur |
-| `SIMULATION` | | `1` : afficher les messages au lieu de les envoyer |

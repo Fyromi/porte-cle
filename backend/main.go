@@ -39,18 +39,9 @@ func assembler(ctx context.Context, cfg config) http.Handler {
 	prim := idfm.Nouveau(cfg.jetonIDFM)
 	fichier := favoris.Fichier{Chemin: filepath.Join(cfg.dossier, "favoris.json")}
 	service := envoi.Nouveau(envoi.Config{
-		Source: prim, Envoyeur: envoyeur(cfg), Lecteur: fichier,
-		QuotaJour: cfg.quotaIDFM, Simulation: cfg.simulation,
+		Source: prim, Envoyeur: bark.Nouveau(cfg.urlBark, cfg.cleBark), Lecteur: fichier,
+		QuotaJour: cfg.quotaIDFM,
 	})
 	go service.Lancer(ctx)
 	return api.Nouvelle(fichier, service, prim).Routes(frontend.Fichiers)
-}
-
-// envoyeur : bark-server, ou rien du tout en simulation
-func envoyeur(cfg config) envoi.Envoyeur {
-	if cfg.simulation {
-		log.Print("SIMULATION : les messages sont affichés ici, rien n'est envoyé")
-		return envoi.Journal{}
-	}
-	return bark.Nouveau(cfg.urlBark, cfg.cleBark)
 }

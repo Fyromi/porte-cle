@@ -18,6 +18,7 @@ type Etat struct {
 	Quota        int          `json:"quota_jour"`
 	NAS          EtatPanne    `json:"nas"`
 	IDFM         EtatPanne    `json:"idfm"`
+	AccesIDFM    EtatPanne    `json:"acces_idfm"` // jeton refusé, quota dépassé
 	Bark         EtatPanne    `json:"bark"`
 	Favoris      []EtatFavori `json:"favoris"`
 }
@@ -53,6 +54,7 @@ func (s *Service) publier(maintenant time.Time) {
 		Quota:        s.QuotaJour,
 		NAS:          s.pannes.nas.etat(),
 		IDFM:         s.pannes.idfm.etat(),
+		AccesIDFM:    s.pannes.accesIDFM.etat(),
 		Bark:         s.pannes.bark.etat(),
 		Favoris:      s.etatsFavoris(),
 	}

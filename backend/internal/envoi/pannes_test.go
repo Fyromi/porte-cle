@@ -4,6 +4,8 @@ import (
 	"errors"
 	"testing"
 	"time"
+
+	"porte-cle/backend/internal/idfm"
 )
 
 func TestPanneBark(t *testing.T) {
@@ -44,8 +46,19 @@ func TestStatut(t *testing.T) {
 		t.Errorf("panne de 30 s : %q", s)
 	}
 	b.cycle(8, 1)
-	if s := b.service.Etat().Statut; s != StatutProbleme {
-		t.Errorf("panne d'1 min : %q", s)
+	if s := b.service.Etat().Statut; s != StatutPanneIDFM {
+		t.Errorf("panne d'IDFM d'1 min : %q", s)
+	}
+}
+
+// Jeton refusé : c'est notre accès, pas IDFM, qui est en cause
+func TestStatutAccesIDFM(t *testing.T) {
+	b := nouveauBanc(paris(8, 0))
+	b.source.panne = idfm.ErreurHTTP{Code: 401}
+	b.cycle(8, 0)
+	b.cycle(8, 1)
+	if s := b.service.Etat().Statut; s != StatutPanneInterne {
+		t.Errorf("jeton refusé : %q", s)
 	}
 }
 

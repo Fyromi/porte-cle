@@ -2,15 +2,17 @@ package envoi
 
 import "time"
 
-// panne : suivi d'une panne (NAS, IDFM, bark-server)
+// panne : suivi d'une panne (NAS, IDFM, accès à IDFM, bark-server)
 type panne struct {
 	depuis   time.Time // début de la panne en cours, zéro si tout va bien
 	derniere *Erreur   // dernière erreur vue, gardée pour l'historique
 }
 
-// pannes des trois services dont dépend le backend
+// pannes des services dont dépend le backend. idfm : le service d'IDFM est
+// en panne ; accesIDFM : notre accès est refusé (jeton, quota), à corriger
+// de notre côté.
 type pannes struct {
-	nas, idfm, bark panne
+	nas, idfm, accesIDFM, bark panne
 }
 
 // Erreur datée
@@ -35,7 +37,8 @@ func (p panne) dure(maintenant time.Time, d time.Duration) bool {
 	return !p.depuis.IsZero() && maintenant.Sub(p.depuis) >= d
 }
 
-// une panne dure depuis au moins d
-func (p pannes) durent(maintenant time.Time, d time.Duration) bool {
-	return p.nas.dure(maintenant, d) || p.idfm.dure(maintenant, d) || p.bark.dure(maintenant, d)
+// internes : une panne de notre côté (NAS, bark-server, accès à IDFM) dure
+// depuis au moins d
+func (p pannes) internes(maintenant time.Time, d time.Duration) bool {
+	return p.nas.dure(maintenant, d) || p.accesIDFM.dure(maintenant, d) || p.bark.dure(maintenant, d)
 }

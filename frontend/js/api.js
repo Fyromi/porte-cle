@@ -1,8 +1,8 @@
 // Appels au backend. Le message d'une saisie refusée (400) s'affiche tel
-// quel ; toute autre erreur devient « Problème interne » : la personne qui
-// utilise la page n'a pas à connaître la mécanique derrière.
+// quel ; toute autre erreur devient un message général (PROBLEME) : la
+// personne qui utilise la page n'a pas à connaître la mécanique derrière.
 
-export const PROBLEME = "Problème interne : réessayez dans quelques minutes.";
+export const PROBLEME = "Un souci est survenu : réessayez dans quelques minutes.";
 
 class SaisieRefusee extends Error {}
 

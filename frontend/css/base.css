@@ -9,7 +9,6 @@
   --discret: #6b6b66;
   --bord: #deded8;
   --accent: #1f5fd1;
-  --ok: #1e8a4c;
   --nuit: #5b55c9;
   --erreur: #c62828;
   --rayon: 12px;
@@ -24,7 +23,6 @@
     --discret: #9a9a94;
     --bord: #333330;
     --accent: #6e9dff;
-    --ok: #4cc27f;
     --nuit: #a49ff0;
     --erreur: #ef6461;
   }
@@ -60,7 +58,7 @@ h3 { font-size: 1rem; margin: 16px 0 8px; }
 .titre-section > * { white-space: nowrap; }
 .titre-section .discret { margin: 0; } /* sans la marge asymétrique de .discret */
 
-/* En-tête et pastille d'état */
+/* En-tête */
 .entete {
   position: sticky;
   top: 0;
@@ -73,10 +71,10 @@ h3 { font-size: 1rem; margin: 16px 0 8px; }
   background: var(--fond);
   border-bottom: 1px solid var(--bord);
 }
-.pastille { font-size: .85rem; padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; color: var(--discret); }
-.pastille.ok { color: var(--ok); }
-.pastille.nuit, .pastille.test { color: var(--nuit); }
-.pastille.probleme { color: var(--erreur); }
+/* Panneau d'information (nuit, pannes), seulement quand il y a quelque chose à dire */
+.bandeau { margin: 16px 0 0; padding: 12px 14px; background: var(--carte); border: 1px solid var(--bord); border-left-width: 4px; border-radius: var(--rayon); }
+.bandeau.info { border-left-color: var(--nuit); }
+.bandeau.alerte { border-left-color: var(--erreur); }
 
 /* Message en bas de l'écran */
 .message {

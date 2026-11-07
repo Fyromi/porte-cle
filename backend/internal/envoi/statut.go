@@ -2,12 +2,13 @@ package envoi
 
 import "time"
 
-// Statut résumé pour le frontend, qui ne montre qu'une pastille
+// Statut résumé pour le frontend : il n'affiche un panneau d'information que
+// si le statut n'est pas « ok »
 const (
-	StatutOK       = "ok"
-	StatutNuit     = "nuit"
-	StatutProbleme = "probleme"
-	StatutTest     = "test" // simulation : rien n'est envoyé
+	StatutOK           = "ok"
+	StatutNuit         = "nuit"          // en pause jusqu'à 05:59
+	StatutPanneIDFM    = "panne_idfm"    // le service d'IDFM est en panne
+	StatutPanneInterne = "panne_interne" // NAS, bark-server, accès à IDFM : à nous de corriger
 )
 
 // delaiAlerte : une panne passagère (une réponse IDFM ratée, un 500 de
@@ -16,14 +17,16 @@ const (
 // IDFM) se voit donc en moins de 2 min.
 const delaiAlerte = time.Minute
 
+// statut : une panne interne d'abord (à corriger, même la nuit), puis la
+// nuit (plus aucun appel à IDFM : sa panne n'évolue plus), puis IDFM
 func (s *Service) statut(maintenant time.Time) string {
 	switch {
-	case s.pannes.durent(maintenant, delaiAlerte):
-		return StatutProbleme
+	case s.pannes.internes(maintenant, delaiAlerte):
+		return StatutPanneInterne
 	case EstLaNuit(maintenant):
 		return StatutNuit
-	case s.Simulation:
-		return StatutTest
+	case s.pannes.idfm.dure(maintenant, delaiAlerte):
+		return StatutPanneIDFM
 	}
 	return StatutOK
 }

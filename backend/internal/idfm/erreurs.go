@@ -1,6 +1,9 @@
 package idfm
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
 // ErreurHTTP : PRIM a répondu autre chose que 200
 type ErreurHTTP struct {
@@ -26,4 +29,16 @@ type ErreurRef string
 
 func (e ErreurRef) Error() string {
 	return "identifiant inconnu : " + string(e)
+}
+
+// Indisponible : l'erreur vient d'IDFM (service en panne, injoignable, trop
+// lent, réponse illisible), et non de notre accès (jeton refusé, quota
+// dépassé, requête ou identifiant inconnus), qui est à corriger de notre côté
+func Indisponible(err error) bool {
+	var e ErreurHTTP
+	if errors.As(err, &e) {
+		return e.Code >= 500
+	}
+	var ref ErreurRef
+	return !errors.As(err, &ref)
 }

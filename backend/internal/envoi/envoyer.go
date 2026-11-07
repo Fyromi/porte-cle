@@ -53,16 +53,8 @@ func (s *Service) pousser(ctx context.Context, cycle time.Time, place int, texte
 		return false
 	}
 	s.pannes.bark.effacer()
-	log.Printf("%s (%s) : %s", s.verbe(), pourquoi, texte)
+	log.Printf("envoyé (%s) : %s", pourquoi, texte)
 	s.dernierEnvoi = cycle
 	s.envoiPlace[place] = cycle
 	return true
-}
-
-// verbe des journaux : en simulation, rien ne part vraiment
-func (s *Service) verbe() string {
-	if s.Simulation {
-		return "simulé"
-	}
-	return "envoyé"
 }

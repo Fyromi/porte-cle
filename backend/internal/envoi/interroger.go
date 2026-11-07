@@ -31,14 +31,24 @@ func (s *Service) reponses(ctx context.Context, maintenant time.Time) map[string
 	for _, ref := range s.arrets() {
 		passages, err := s.Source.Passages(ctx, ref)
 		if err != nil {
-			s.pannes.idfm.noter(maintenant, fmt.Errorf("arrêt %s : %w", ref, err))
-			log.Printf("IDFM, arrêt %s : %v", ref, err)
+			s.noterIDFM(maintenant, fmt.Errorf("arrêt %s : %w", ref, err))
 			continue
 		}
 		reponses[ref] = passages
 	}
 	if len(reponses) == len(s.arrets()) {
 		s.pannes.idfm.effacer()
+		s.pannes.accesIDFM.effacer()
 	}
 	return reponses
+}
+
+// noterIDFM : panne chez IDFM, ou de notre accès (jeton, quota)
+func (s *Service) noterIDFM(maintenant time.Time, err error) {
+	log.Printf("IDFM, %v", err)
+	if idfm.Indisponible(err) {
+		s.pannes.idfm.noter(maintenant, err)
+	} else {
+		s.pannes.accesIDFM.noter(maintenant, err)
+	}
 }

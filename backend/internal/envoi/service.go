@@ -14,7 +14,7 @@ type Source interface {
 	Passages(ctx context.Context, arretRef string) ([]idfm.Passage, error)
 }
 
-// Envoyeur : bark-server, ou le Journal en simulation
+// Envoyeur : bark-server
 type Envoyeur interface {
 	Envoyer(ctx context.Context, corps, id string) error
 	Ping(ctx context.Context) error
@@ -27,11 +27,10 @@ type Lecteur interface {
 
 // Config du service
 type Config struct {
-	Source     Source
-	Envoyeur   Envoyeur
-	Lecteur    Lecteur
-	QuotaJour  int  // quota quotidien de la requête unitaire PRIM
-	Simulation bool // rien ne part : les messages sont seulement affichés
+	Source    Source
+	Envoyeur  Envoyeur
+	Lecteur   Lecteur
+	QuotaJour int // quota quotidien de la requête unitaire PRIM
 }
 
 // Service : la boucle d'envoi. Une seule goroutine (Lancer) possède l'état
