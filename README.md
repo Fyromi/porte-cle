@@ -33,7 +33,9 @@ backend/
 frontend/
 ├── frontend.go             inclut les pages dans le binaire (go:embed)
 ├── index.html
-├── css/                    base, liste des panneaux, parcours d'ajout
+├── manifest.json           web app : nom, icônes, plein écran (écran d'accueil)
+├── icones/                 icône de l'app (180 px pour l'iPhone, 192 et 512 px)
+├── css/                    base, comportement d'app, liste des panneaux, parcours d'ajout
 ├── js/                     modules ES, sans framework ni compilation
 │   ├── main.js             démarrage
 │   ├── api.js, statut.js, favoris.js, message.js, dom.js, logo.js
@@ -85,6 +87,15 @@ podman run --rm -p 127.0.0.1:3000:3000 -v "$PWD/data":/data:Z \
 ```
 puis ouvrir http://localhost:3000. `--userns=keep-id --user …` : le
 conteneur écrit `data/favoris.json` avec ton utilisateur (podman sans root).
+
+## Sur l'iPhone
+
+La page s'utilise comme une application : dans Safari, ouvrir
+`https://horaires.example.fr`, puis **Partager → Sur l'écran d'accueil**.
+Elle s'ouvre alors en plein écran, avec son icône et le nom « Porte-clé »
+(`manifest.json` et balises `apple-*` de `index.html`). Après un changement
+d'icône ou de nom, supprimer l'icône de l'écran d'accueil et la rajouter :
+l'iPhone ne lit ces informations qu'à l'ajout.
 
 ## Variables d'environnement
 

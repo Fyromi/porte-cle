@@ -2,7 +2,8 @@
 // remplace la liste des arrêts (et sa barre de recherche) par celle de ses
 // directions ; le titre devient le fil d'Ariane « Arrêt › Direction », et
 // toucher « Arrêt » y revient, liste et filtre tels qu'on les avait laissés.
-import { el } from "../dom.js";
+// Chaque passage se fait en fondu léger.
+import { el, apparaitre } from "../dom.js";
 import { etapeArrets } from "./arrets.js";
 import { etapeDirections } from "./directions.js";
 
@@ -22,9 +23,18 @@ function montrerArrets(vue) {
 
 // montrerDirections : fil « Arrêt › Direction », directions de l'arrêt choisi
 function montrerDirections(vue, ligne, arret, ajouter) {
-  const retour = el("button", { type: "button", onclick: () => montrerArrets(vue) }, "Arrêt");
+  const retour = el("button", { type: "button", onclick: () => revenirAuxArrets(vue) }, "Arrêt");
   vue.titre.replaceChildren(retour, " › Direction");
   vue.directions.replaceChildren(etapeDirections(ligne, arret, (d) => ajouter(arret, d)));
   vue.arrets.hidden = true;
   vue.directions.hidden = false;
+  apparaitre(vue.titre);
+  apparaitre(vue.directions);
+}
+
+// revenirAuxArrets : depuis le fil d'Ariane, en fondu
+function revenirAuxArrets(vue) {
+  montrerArrets(vue);
+  apparaitre(vue.titre);
+  apparaitre(vue.arrets);
 }

@@ -19,3 +19,10 @@ export function el(balise, attributs = {}, ...enfants) {
 
 // sansAccents : pour comparer "chatelet" et "Châtelet"
 export const sansAccents = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+// apparaitre : fondu léger (0,2 s) d'un élément qui vient d'être montré, sauf
+// si l'iPhone demande de réduire les animations (réglages d'accessibilité)
+export function apparaitre(e) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+}

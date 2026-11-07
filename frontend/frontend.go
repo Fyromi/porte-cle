@@ -7,5 +7,5 @@ import "embed"
 
 // Fichiers servis sur "/"
 //
-//go:embed index.html css js lib
+//go:embed index.html manifest.json css js lib icones
 var Fichiers embed.FS
