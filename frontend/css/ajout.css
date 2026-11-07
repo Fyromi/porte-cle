@@ -11,6 +11,14 @@
 .etape button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
 .etape input[type="search"] { margin-bottom: 8px; }
 
+/* Cadre de l'étape Arrêt / Direction : hauteur fixe, la liste défile dedans
+   (barre de recherche collée en haut), et la page garde sa hauteur quand les
+   arrêts laissent place aux directions. padding : l'encadré du choix n'est
+   pas rogné par les bords (la marge négative garde l'alignement). */
+.cadre { height: 55vh; height: 55dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 4px; margin: 0 -4px; }
+.cadre::-webkit-scrollbar { display: none; }
+.cadre input[type="search"] { position: sticky; top: 0; z-index: 1; }
+
 .onglets, .lignes { display: flex; flex-wrap: wrap; gap: 8px; }
 .onglets button {
   padding: 10px 16px;

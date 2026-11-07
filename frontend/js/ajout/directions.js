@@ -4,8 +4,7 @@ import { el } from "../dom.js";
 import { lire } from "../api.js";
 import { zoneChargee, choixSimple } from "./zone.js";
 
-const AUCUNE = "Aucun train annoncé en ce moment à cet arrêt. "
-  + "La nuit, réessayez dans la journée.";
+const AUCUNE = "Aucun train annoncé en ce moment à cet arrêt.";
 
 export function etapeDirections(ligne, arret, ajouter) {
   return zoneChargee("liste-choix", async () => {

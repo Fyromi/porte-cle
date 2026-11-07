@@ -1,14 +1,17 @@
 /* Comportement d'application (page ajoutée à l'écran d'accueil de l'iPhone) :
-   pas de zoom au double toucher (le zoom à deux doigts reste possible), pas
-   de rebond de toute la page en tirant au-delà du haut ou du bas, et ni
-   surbrillance grise, ni sélection de texte, ni menu d'appui long sur ce
-   qu'on touche. */
+   pas de zoom, pas de rebond de toute la page, pas de sélection de texte ni de
+   menu d'appui long (sauf dans les champs de saisie), pas de surbrillance
+   grise au toucher, pas de barre de défilement visible. */
 
-html { touch-action: manipulation; overscroll-behavior: none; }
-
-button, .favori {
+html {
+  touch-action: pan-x pan-y; /* défiler oui ; zoomer (double toucher, deux doigts) non */
+  overscroll-behavior: none;
+  scrollbar-width: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
+html::-webkit-scrollbar { display: none; }
+
+input { -webkit-user-select: text; user-select: text; }
