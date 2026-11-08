@@ -58,7 +58,7 @@ func (s *Service) appliquerListe(ctx context.Context, m *minuteries) {
 	s.relancer(ctx, m)
 }
 
-// synchroniser : tout renvoyer, tout de suite , en gardant les 30 s par place. Si une nouvelle liste attend, elle renverra tout
+// synchroniser : tout renvoyer, tout de suite, en gardant les 10 s par place. Si une nouvelle liste attend, elle renverra tout
 // elle-même à la fin du regroupement.
 func (s *Service) synchroniser(ctx context.Context, m *minuteries) {
 	if m.liste != nil {

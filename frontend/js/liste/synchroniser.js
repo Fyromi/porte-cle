@@ -9,7 +9,7 @@ import { surClic, montrerEnvoi, montrerResultat, retablir } from "./bouton-synch
 
 const DUREE_RESULTAT = 5000; // ms
 // L'envoi est vérifié chaque seconde, 45 s au plus : il part en 1 à 2 s, ou
-// jusqu'à 30 s plus tard si une place vient de servir
+// jusqu'à 10 s plus tard si une place vient de servir
 const INTERVALLE = 1000; // ms
 const DUREE_MAX = 45000; // ms
 

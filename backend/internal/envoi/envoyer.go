@@ -8,9 +8,9 @@ import (
 )
 
 // envoyer les favoris en attente, l'un après l'autre (liste vide : le
-// message 0/0, vide.go). Une place servie il y a moins de 30 s attend le
-// cycle suivant. Si bark-server échoue, les suivants attendent aussi :
-//.
+// message 0/0, vide.go). Une place servie il y a moins de 10 s attend le
+// cycle suivant. Si bark-server échoue, les suivants attendent aussi le
+// cycle suivant.
 func (s *Service) envoyer(ctx context.Context, cycle time.Time) {
 	if len(s.suivis) == 0 {
 		s.envoyerVide(ctx, cycle)
@@ -23,7 +23,7 @@ func (s *Service) envoyer(ctx context.Context, cycle time.Time) {
 	}
 }
 
-// placeLibre : aucun message sur la place (id Bark horaires-<place>) depuis 30 s
+// placeLibre : aucun message sur la place (id Bark horaires-<place>) depuis 10 s
 func (s *Service) placeLibre(place int, cycle time.Time) bool {
 	return cycle.Sub(s.envoiPlace[place]) >= ecartPlace
 }

@@ -32,7 +32,7 @@ func TestRegroupement(t *testing.T) {
 }
 
 // Trois clics sur Synchroniser : tous les favoris repartent tout de suite,
-// une seule fois (les places viennent de servir : 30 s d'écart)
+// une seule fois (les places viennent de servir : 10 s d'écart)
 func TestSynchroniser(t *testing.T) {
 	delaiRegroupement = 50 * time.Millisecond
 	b := nouveauBanc(paris(8, 0))
