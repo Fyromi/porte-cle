@@ -7,9 +7,10 @@ import { enNuit } from "../statut.js";
 import { surClic, montrerEnvoi, montrerResultat, retablir } from "./bouton-synchro.js";
 
 const DUREE_RESULTAT = 5000; // ms
-// Vérifications successives de l'envoi (ms) : il part 5 s après le clic, ou
+// L'envoi est vérifié chaque seconde, 45 s au plus : il part en 1 à 2 s, ou
 // jusqu'à 30 s plus tard si une place vient de servir
-const ATTENTES = [7000, 15000, 30000];
+const INTERVALLE = 1000; // ms
+const DUREE_MAX = 45000; // ms
 
 export function initialiserSynchro() {
   surClic(synchroniser);
@@ -34,8 +35,8 @@ async function synchroniser() {
 // neuf ; une erreur si rien n'est parti
 async function suivre(avant) {
   if (enNuit()) return "Prévu à 6 h";
-  for (const attente of ATTENTES) {
-    await new Promise((fin) => setTimeout(fin, attente));
+  for (let t = 0; t < DUREE_MAX; t += INTERVALLE) {
+    await new Promise((fin) => setTimeout(fin, INTERVALLE));
     const envoi = await dernierEnvoi().catch(() => avant);
     if (envoi && envoi !== avant) return `Envoyé ${heureCourte(envoi)}`;
   }

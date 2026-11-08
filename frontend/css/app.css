@@ -15,5 +15,5 @@ html {
 input { -webkit-user-select: text; user-select: text; }
 
 /* La zone qui défile sous l'en-tête (base.css), sans barre visible */
-.defilement { overscroll-behavior: contain; scrollbar-width: none; }
+.defilement { overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; }
 .defilement::-webkit-scrollbar { display: none; }

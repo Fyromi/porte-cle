@@ -13,9 +13,8 @@ func (s *Service) NouvelleListe(l favoris.Liste) {
 	s.listes <- l
 }
 
-// ToutEnvoyer : renvoyer tous les favoris (bouton Synchroniser de la page,
-// après un redémarrage du porte-clé), 5 s après la dernière demande comme une
-// nouvelle liste (boucle.go). Ne bloque pas.
+// ToutEnvoyer : renvoyer tous les favoris tout de suite (bouton Synchroniser
+// de la page, après un redémarrage du porte-clé ; boucle.go). Ne bloque pas.
 func (s *Service) ToutEnvoyer() {
 	select {
 	case s.forcer <- struct{}{}:

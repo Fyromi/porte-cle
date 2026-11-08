@@ -50,7 +50,7 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-.defilement { flex: 1; overflow-y: auto; }
+.defilement { flex: 1; overflow: hidden auto; } /* vertical seulement */
 main { max-width: 640px; margin: 0 auto; padding: 0 16px 96px; }
 section { margin-top: 24px; }
 h1, h2, h3 { margin: 0; }

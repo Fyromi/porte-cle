@@ -17,8 +17,9 @@
 /* Cadre gris d'une liste qui défile (arrêts, directions) : environ 5
    éléments visibles, sous la barre de recherche et jamais dessous. Sans
    recherche, il prend sa place : le bloc garde la même hauteur et la page ne
-   saute pas. padding : l'encadré du choix n'est pas rogné par les bords. */
-.cadre { height: var(--liste); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border: 1px solid var(--bord); border-radius: var(--rayon); }
+   saute pas. Défilement vertical seulement (pas de glissement élastique sur
+   le côté). padding : l'encadré du choix n'est pas rogné par les bords. */
+.cadre { height: var(--liste); overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; padding: 6px; border: 1px solid var(--bord); border-radius: var(--rayon); }
 .cadre.sans-recherche { height: calc(var(--liste) + var(--recherche)); }
 
 .onglets, .lignes { display: flex; flex-wrap: wrap; gap: 8px; }
