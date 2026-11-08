@@ -36,7 +36,8 @@ frontend/
 ├── manifest.json           web app : nom, icônes, plein écran (écran d'accueil)
 ├── icones/                 icône de l'app (180, 192, 512 px) et écrans de démarrage de
 │                           l'iPhone (demarrage/)
-├── css/                    base, comportement d'app, liste des panneaux, parcours d'ajout
+├── css/                    base (page), composants, comportement d'app, liste des panneaux,
+│                           parcours d'ajout
 ├── js/                     modules ES, sans framework ni compilation
 │   ├── main.js             démarrage
 │   ├── api.js, statut.js, favoris.js, message.js, dom.js, logo.js

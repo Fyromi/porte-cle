@@ -1,0 +1,51 @@
+/* Composants réutilisables : panneau d'information, message en bas de
+   l'écran, boutons et champs */
+
+/* Panneau d'information (nuit, pannes), seulement quand il y a quelque chose à dire */
+.bandeau { margin: 16px 0 0; padding: 12px 14px; background: var(--carte); border: 1px solid var(--bord); border-left-width: 4px; border-radius: var(--rayon); }
+.bandeau.info { border-left-color: var(--nuit); }
+.bandeau.alerte { border-left-color: var(--erreur); }
+
+/* Message en bas de l'écran */
+.message {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 3;
+  max-width: 608px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  border-radius: var(--rayon);
+  background: var(--texte);
+  color: var(--fond);
+  box-shadow: 0 4px 16px rgb(0 0 0 / .2);
+}
+.message.erreur { background: var(--erreur); color: #fff; }
+
+/* Boutons et champs */
+button { font: inherit; color: var(--texte); cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.bouton { padding: 10px 16px; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; }
+.bouton.petit { padding: 6px 12px; font-size: .9rem; white-space: nowrap; }
+/* Résultat affiché quelques secondes dans un bouton : inactif, mais pas grisé */
+.bouton.resultat:disabled { opacity: 1; }
+/* Bouton avec une icône SVG : icône et texte centrés sur la même ligne ; le
+   texte, aligné à gauche, peut changer sans déplacer l'icône */
+.avec-icone { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.avec-icone span { display: inline-block; white-space: nowrap; text-align: left; }
+.avec-icone svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.avec-icone.en-cours svg { animation: tourner 1s linear infinite; }
+.avec-icone.resultat svg { visibility: hidden; } /* masquée, mais garde sa place */
+@keyframes tourner { to { transform: rotate(360deg); } }
+
+input[type="search"], input[type="text"] {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  color: var(--texte);
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
