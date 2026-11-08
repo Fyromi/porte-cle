@@ -1,7 +1,7 @@
-// Le bouton « Synchroniser » à l'écran. Seul son texte change : le bouton
-// garde sa taille, l'icône sa place, et chaque texte part du « S » de
-// « Synchroniser ». Les autres textes (« Envoi… », « Envoyé 18:10 »,
-// « Prévu à 6 h », « Échec ») sont choisis pour tenir dans sa largeur.
+// Le bouton « Synchroniser » à l'écran. Il garde sa taille. Pendant l'envoi,
+// l'icône tourne à sa place et « Envoi… » part du « S » de « Synchroniser » ;
+// le résultat (« Envoyé à 18:10 », « Prévu à 6 h », « Échec ») prend tout le
+// bouton, centré, sans icône.
 import { $ } from "../dom.js";
 
 const bouton = () => $("synchroniser");
@@ -20,7 +20,7 @@ export function montrerEnvoi() {
   afficher("Envoi…", "en-cours");
 }
 
-// montrerResultat : inactif mais pas grisé, sans icône (sa place reste)
+// montrerResultat : inactif mais pas grisé, centré, sans icône
 export const montrerResultat = (t) => afficher(t, "resultat");
 
 // retablir : le bouton normal
@@ -35,9 +35,9 @@ function afficher(t, etat) {
 
 // figer la taille du bouton et celle de son texte telles qu'avec
 // « Synchroniser », au premier envoi (caché au chargement, le bouton n'a pas
-// encore de taille). Un texte un peu plus long mord sur la marge intérieure.
+// encore de taille). --largeur-texte : le CSS l'ignore pour le résultat.
 function figer() {
   if (bouton().style.width) return;
-  texte().style.width = `${texte().scrollWidth}px`;
+  bouton().style.setProperty("--largeur-texte", `${texte().scrollWidth}px`);
   bouton().style.width = `${bouton().offsetWidth}px`;
 }

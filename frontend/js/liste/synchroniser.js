@@ -1,6 +1,7 @@
 // Synchroniser : renvoie tous les panneaux au porte-clé d'un coup, par exemple
-// après son redémarrage. Le bouton suit l'envoi
-// (bouton-synchro.js) : « Envoi… », puis « Envoyé 14:32 » pendant 5 s, ou « Échec » avec le détail en message.
+// après son redémarrage. Le bouton suit l'envoi (bouton-synchro.js) :
+// « Envoi… », puis « Envoyé à 14:32 » pendant 5 s, ou « Échec » avec le
+// détail en message.
 import { appel, lire, PROBLEME } from "../api.js";
 import { annoncer } from "../message.js";
 import { enNuit } from "../statut.js";
@@ -38,7 +39,7 @@ async function suivre(avant) {
   for (let t = 0; t < DUREE_MAX; t += INTERVALLE) {
     await new Promise((fin) => setTimeout(fin, INTERVALLE));
     const envoi = await dernierEnvoi().catch(() => avant);
-    if (envoi && envoi !== avant) return `Envoyé ${heureCourte(envoi)}`;
+    if (envoi && envoi !== avant) return `Envoyé à ${heureCourte(envoi)}`;
   }
   throw new Error(PROBLEME);
 }
