@@ -7,10 +7,11 @@ import (
 	"porte-cle/backend/internal/favoris"
 )
 
-// delaiRegroupement : une nouvelle liste n'est appliquée que 5 s après la
-// dernière modification. Retirer 3 panneaux d'affilée donne un seul envoi,
-// avec la liste finale. Variable : les tests la raccourcissent.
-var delaiRegroupement = 5 * time.Second
+// delaiRegroupement : une nouvelle liste n'est appliquée que 3,5 s après la
+// dernière modification (chaque modification relance l'attente) : des
+// modifications rapprochées donnent un seul envoi, avec la liste finale.
+// Variable : les tests la raccourcissent.
+var delaiRegroupement = 3500 * time.Millisecond
 
 // minuteries de la boucle, et la liste qui attend la fin du regroupement
 type minuteries struct {
