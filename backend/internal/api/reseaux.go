@@ -28,7 +28,8 @@ var reseaux = []Reseau{{
 	Onglets: []Onglet{
 		{ID: "metro", Nom: "Métro", modes: []string{"Metro"}},
 		{ID: "rer", Nom: "RER", modes: []string{"RapidTransit"}},
-		{ID: "train", Nom: "Train", modes: []string{"LocalTrain", "regionalRail"}},
+		{ID: "train", Nom: "Train", modes: []string{"LocalTrain"}}, // Transilien
+		{ID: "ter", Nom: "TER", modes: []string{"regionalRail"}},   // à part : une dizaine de lignes « TER », longues à parcourir
 		{ID: "tram", Nom: "Tram", modes: []string{"Tramway"}},
 		{ID: "bus", Nom: "Bus", Recherche: true, modes: []string{"Bus"}},
 	},

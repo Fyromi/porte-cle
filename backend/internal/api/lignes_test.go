@@ -26,3 +26,12 @@ func TestLignesRefusees(t *testing.T) {
 		t.Errorf("bus sans numéro : %s", rep.Body)
 	}
 }
+
+// Train : le Transilien seulement ; les TER ont leur propre onglet
+func TestOngletsTrain(t *testing.T) {
+	train, _ := onglet("idfm", "train")
+	ter, ok := onglet("idfm", "ter")
+	if len(train.modes) != 1 || train.modes[0] != "LocalTrain" || !ok || ter.modes[0] != "regionalRail" {
+		t.Errorf("train %v, ter %v", train.modes, ter.modes)
+	}
+}
