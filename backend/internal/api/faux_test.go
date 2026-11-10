@@ -48,8 +48,10 @@ func (fauxCatalogue) LignesDuMode(_ context.Context, mode string) ([]idfm.Ligne,
 func (fauxCatalogue) ChercherLignes(context.Context, string, string) ([]idfm.Ligne, error) {
 	return nil, errors.New("PRIM 500")
 }
-func (fauxCatalogue) ArretsDeLigne(context.Context, string) ([]idfm.Arret, error) { return nil, nil }
-func (fauxCatalogue) Passages(context.Context, string) ([]idfm.Passage, error)    { return nil, nil }
+func (fauxCatalogue) ArretsDeLigne(_ context.Context, ligne string) ([]idfm.Arret, error) {
+	return []idfm.Arret{{Nom: "Commun", Ref: "STIF:StopArea:SP:1:"}, {Nom: "Seulement " + ligne, Ref: "STIF:StopArea:SP:" + ligne + ":"}}, nil
+}
+func (fauxCatalogue) Passages(context.Context, string) ([]idfm.Passage, error) { return nil, nil }
 
 // banc : l'API complète sur ses faux, et une requête à lui faire
 type banc struct {

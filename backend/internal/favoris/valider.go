@@ -3,11 +3,13 @@ package favoris
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 )
 
-// Normaliser convertit en ASCII les champs affichés, avant la validation :
-// les noms des référentiels ont des accents.
+// Normaliser convertit en ASCII les champs affichés, avant la validation
+// (les noms des référentiels ont des accents), et l'ancien format d'une
+// seule ligne en liste de lignes.
 func (l *Liste) Normaliser() {
 	for i := range l.Favoris {
 		f := &l.Favoris[i]
@@ -15,6 +17,10 @@ func (l *Liste) Normaliser() {
 		f.Ligne = ASCII(f.Ligne)
 		f.Arret = ASCII(f.Arret)
 		f.Direction = ASCII(f.Direction)
+		if f.AncienneLigneRef != "" && len(f.LigneRefs) == 0 {
+			f.LigneRefs = []string{f.AncienneLigneRef}
+		}
+		f.AncienneLigneRef = ""
 	}
 }
 
@@ -41,7 +47,7 @@ func (f Favori) valider() error {
 	if f.Source != SourceIDFM {
 		return fmt.Errorf("réseau %q inconnu", f.Source)
 	}
-	if f.ArretRef == "" || f.LigneRef == "" || f.DestinationRef == "" {
+	if f.ArretRef == "" || len(f.LigneRefs) == 0 || slices.Contains(f.LigneRefs, "") || f.DestinationRef == "" {
 		return errors.New("arrêt, ligne ou direction manquant")
 	}
 	if !estCouleur(f.Couleur) || !estCouleur(f.CouleurTexte) {

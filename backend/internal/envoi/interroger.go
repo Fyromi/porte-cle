@@ -20,7 +20,7 @@ func (s *Service) interroger(ctx context.Context, maintenant time.Time) {
 			sv.actuels = aVenir(sv.actuels, maintenant)
 			continue
 		}
-		sv.actuels = idfm.Filtrer(passages, sv.favori.LigneRef, sv.favori.DestinationRef, maintenant)
+		sv.actuels = idfm.Filtrer(passages, sv.favori.LigneRefs, sv.favori.DestinationRef, maintenant)
 		sv.majA = maintenant
 	}
 }

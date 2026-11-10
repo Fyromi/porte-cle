@@ -16,8 +16,8 @@ type Direction struct {
 	Passages       int    `json:"passages"` // trains annoncés dans les prochaines heures
 }
 
-// GET /api/directions?arret_ref=...&ligne_ref=... : les terminus réellement
-// annoncés par le temps réel pour cette ligne à cet arrêt. Liste vide : aucun
+// GET /api/directions?arret_ref=...&ligne_refs=a,b : les terminus réellement
+// annoncés par le temps réel pour ces lignes à cet arrêt. Liste vide : aucun
 // train annoncé (nuit, ou arrêt non couvert par le temps réel).
 func (a *API) directions(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
@@ -26,7 +26,7 @@ func (a *API) directions(w http.ResponseWriter, r *http.Request) {
 		erreurPRIM(w, err)
 		return
 	}
-	trouvees := idfm.Destinations(passages, q.Get("ligne_ref"), time.Now())
+	trouvees := idfm.Destinations(passages, lignesDemandees(q), time.Now())
 	directions := make([]Direction, len(trouvees))
 	for i, d := range trouvees {
 		directions[i] = Direction{

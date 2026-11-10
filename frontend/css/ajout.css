@@ -30,8 +30,6 @@
   border-radius: 10px;
 }
 .lignes button {
-  display: grid;
-  justify-items: center;
   min-width: 48px;
   padding: 10px 12px;
   font-weight: 700;
@@ -39,7 +37,6 @@
   border: 1px solid var(--bord);
   border-radius: 10px;
 }
-.lignes small { font-weight: 400; font-size: .75rem; }
 
 .liste-choix { display: grid; gap: 6px; align-content: start; } /* dans un cadre fixe : pas étirés */
 button.choix {

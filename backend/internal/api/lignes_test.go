@@ -1,8 +1,6 @@
 package api
 
 import (
-	"porte-cle/backend/internal/idfm"
-
 	"net/http"
 	"strings"
 	"testing"
@@ -35,14 +33,5 @@ func TestOngletsTrain(t *testing.T) {
 	ter, ok := onglet("idfm", "ter")
 	if len(train.modes) != 1 || train.modes[0] != "LocalTrain" || !ok || ter.modes[0] != "regionalRail" {
 		t.Errorf("train %v, ter %v", train.modes, ter.modes)
-	}
-}
-
-func TestPrecision(t *testing.T) {
-	cas := map[[2]string]string{{"TER", "TER Normandie"}: "Normandie", {"1", "1"}: "", {"21", "21"}: ""}
-	for codeNom, attendu := range cas {
-		if got := precision(idfm.Ligne{Code: codeNom[0], Nom: codeNom[1]}); got != attendu {
-			t.Errorf("%v : %q, attendu %q", codeNom, got, attendu)
-		}
 	}
 }

@@ -8,14 +8,15 @@ import (
 	"porte-cle/backend/internal/heure"
 )
 
-// Filtrer : les passages d'un favori (une ligne vers un terminus), coupés à
+// Filtrer : les passages d'un favori (ses lignes vers un terminus), coupés à
 // la minute (heure.Minute), à venir, triés et sans doublon (deux sources
-// annoncent parfois le même train).
-func Filtrer(passages []Passage, ligneRef, destinationRef string, maintenant time.Time) []time.Time {
+// annoncent parfois le même train). Plusieurs lignes : IDFM découpe par
+// exemple les TER d'une région en plusieurs lignes de même nom.
+func Filtrer(passages []Passage, lignes []string, destinationRef string, maintenant time.Time) []time.Time {
 	var heures []time.Time
 	for _, p := range passages {
 		h := heure.Minute(p.Heure)
-		if p.LigneRef == ligneRef && p.DestinationRef == destinationRef && heure.AVenir(h, maintenant) {
+		if slices.Contains(lignes, p.LigneRef) && p.DestinationRef == destinationRef && heure.AVenir(h, maintenant) {
 			heures = append(heures, h)
 		}
 	}
@@ -30,24 +31,24 @@ type Destination struct {
 	Passages int // passages à venir dans la réponse
 }
 
-// Destinations : les terminus réellement annoncés pour une ligne, du plus
+// Destinations : les terminus réellement annoncés pour des lignes, du plus
 // desservi au moins desservi. Ce sont les identifiants exacts que Filtrer
-// utilisera ensuite (ceux de Navitia ne correspondent pas, et Navitia oublie
-// les terminus partiels).
-func Destinations(passages []Passage, ligneRef string, maintenant time.Time) []Destination {
-	destinations := compter(passages, ligneRef, maintenant)
+// utilisera ensuite. Un terminus servi par deux lignes n'apparaît qu'une
+// fois.
+func Destinations(passages []Passage, lignes []string, maintenant time.Time) []Destination {
+	destinations := compter(passages, lignes, maintenant)
 	slices.SortFunc(destinations, func(a, b Destination) int {
 		return cmp.Or(b.Passages-a.Passages, cmp.Compare(a.Nom, b.Nom))
 	})
 	return destinations
 }
 
-// compter les passages à venir de la ligne, par terminus
-func compter(passages []Passage, ligneRef string, maintenant time.Time) []Destination {
+// compter les passages à venir des lignes, par terminus
+func compter(passages []Passage, lignes []string, maintenant time.Time) []Destination {
 	var destinations []Destination
 	place := map[string]int{} // terminus → place dans destinations
 	for _, p := range passages {
-		if p.LigneRef != ligneRef || !heure.AVenir(heure.Minute(p.Heure), maintenant) {
+		if !slices.Contains(lignes, p.LigneRef) || !heure.AVenir(heure.Minute(p.Heure), maintenant) {
 			continue
 		}
 		if _, ok := place[p.DestinationRef]; !ok {

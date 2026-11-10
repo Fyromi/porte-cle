@@ -9,7 +9,7 @@ func favoriValide() Favori {
 	return Favori{
 		Ville: "Serris", Ligne: "RER A", Arret: "Val d'Europe", Direction: "Saint-Germain-en-Laye",
 		Couleur: "EB2132", CouleurTexte: "FFFFFF",
-		Source: SourceIDFM, ArretRef: "STIF:StopArea:SP:68266:", LigneRef: "STIF:Line::C01742:",
+		Source: SourceIDFM, ArretRef: "STIF:StopArea:SP:68266:", LigneRefs: []string{"STIF:Line::C01742:"},
 		DestinationRef: "STIF:StopArea:SP:43198:",
 	}
 }
@@ -23,6 +23,7 @@ var favorisInvalides = map[string]func(*Favori){
 	"accent":            func(f *Favori) { f.Arret = "Châtelet" },
 	"réseau":            func(f *Favori) { f.Source = "sncf" },
 	"sans terminus":     func(f *Favori) { f.DestinationRef = "" },
+	"sans ligne":        func(f *Favori) { f.LigneRefs = nil },
 	"couleur":           func(f *Favori) { f.Couleur = "red;x" },
 }
 
@@ -63,5 +64,16 @@ func TestNormaliser(t *testing.T) {
 	l.Normaliser()
 	if l.Favoris[0].Arret != "Chatelet - Les Halles" {
 		t.Errorf("Normaliser : %q", l.Favoris[0].Arret)
+	}
+}
+
+// Ancien format (une seule ligne) : converti à la lecture, jamais réécrit
+func TestNormaliserAncienneLigne(t *testing.T) {
+	f := favoriValide()
+	f.LigneRefs, f.AncienneLigneRef = nil, "STIF:Line::C01742:"
+	l := Liste{Favoris: []Favori{f}}
+	l.Normaliser()
+	if g := l.Favoris[0]; len(g.LigneRefs) != 1 || g.LigneRefs[0] != "STIF:Line::C01742:" || g.AncienneLigneRef != "" {
+		t.Errorf("converti : %+v", g)
 	}
 }

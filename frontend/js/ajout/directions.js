@@ -10,7 +10,7 @@ export function etapeDirections(ligne, arret, ajouter) {
   return zoneChargee("liste-choix cadre sans-recherche", async () => {
     const directions = await lire("/api/directions", {
       arret_ref: arret.arret_ref,
-      ligne_ref: ligne.ligne_ref,
+      ligne_refs: ligne.ligne_refs.join(","),
     });
     if (!directions.length) return [el("p", { class: "discret" }, AUCUNE)];
     return directions.map((d) => choixSimple(`→ ${d.nom}`, null, () => ajouter(d)));

@@ -10,7 +10,7 @@ export function etapeArrets(ligne, choisir) {
     oninput: () => filtrer(liste, sansAccents(filtre.value)),
   });
   const liste = zoneChargee("liste-choix cadre", async () => {
-    const arrets = await lire("/api/arrets", { ligne_ref: ligne.ligne_ref });
+    const arrets = await lire("/api/arrets", { ligne_refs: ligne.ligne_refs.join(",") });
     return arrets.map((a) => {
       const bouton = choixSimple(a.nom, a.ville, () => { marquer(liste, bouton); choisir(a); });
       bouton.dataset.cherche = sansAccents(`${a.nom} ${a.ville}`);

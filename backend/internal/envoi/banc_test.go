@@ -48,7 +48,7 @@ func (f fauxFichier) Lire() (favoris.Liste, error) { return f.liste, f.err }
 // favori de la ligne "A" à l'arrêt "VdE", vers dest
 func favori(dest string) favoris.Favori {
 	return favoris.Favori{Ligne: "RER A", Arret: "VdE", Direction: dest, Source: "idfm",
-		ArretRef: "VdE", LigneRef: "A", DestinationRef: dest}
+		ArretRef: "VdE", LigneRefs: []string{"A"}, DestinationRef: dest}
 }
 
 // banc : un service avec 2 favoris au même arrêt (SGL puis Cergy), une

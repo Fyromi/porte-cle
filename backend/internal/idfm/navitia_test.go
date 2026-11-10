@@ -6,8 +6,7 @@ import (
 )
 
 const lignesMetro = `{"lines":[{"id":"line:IDFM:C01371","code":"1","name":"1","color":"FFBE00",
- "text_color":"000000","commercial_mode":{"id":"commercial_mode:Metro"},
- "routes":[{"name":"Nation - La Défense"},{"name":"La Défense - Nation"}]}]}`
+ "text_color":"000000","commercial_mode":{"id":"commercial_mode:Metro"}}]}`
 
 const rechercheBus = `{"pt_objects":[
  {"name":"RATP Bus 21","line":{"id":"line:IDFM:C01073","code":"21","name":"21","commercial_mode":{"id":"commercial_mode:Bus"}}},
@@ -19,8 +18,7 @@ const arretsRERA = `{"stop_areas":[{"id":"stop_area:IDFM:68266","name":"Val d'Eu
 func TestLignesDuMode(t *testing.T) {
 	c := clientTest(t, map[string]string{"/v2/navitia/commercial_modes/commercial_mode:Metro/lines": lignesMetro})
 	lignes, err := c.LignesDuMode(context.Background(), "Metro")
-	if err != nil || len(lignes) != 1 || lignes[0].Ref != "STIF:Line::C01371:" || lignes[0].Mode != "Metro" ||
-		lignes[0].Trajet != "La Défense - Nation" {
+	if err != nil || len(lignes) != 1 || lignes[0].Ref != "STIF:Line::C01371:" || lignes[0].Mode != "Metro" {
 		t.Errorf("%+v, %v", lignes, err)
 	}
 }

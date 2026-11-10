@@ -3,6 +3,7 @@ package favoris
 import (
 	"os"
 	"path/filepath"
+	"reflect"
 	"testing"
 )
 
@@ -25,7 +26,7 @@ func TestFichierEcrireLire(t *testing.T) {
 		t.Fatal(err)
 	}
 	lue, err := f.Lire()
-	if err != nil || len(lue.Favoris) != 1 || lue.Favoris[0] != ecrite.Favoris[0] {
+	if err != nil || !reflect.DeepEqual(lue, ecrite) {
 		t.Fatalf("relue : %v, %v", lue, err)
 	}
 	if restes, _ := filepath.Glob(filepath.Join(dossier, ".favoris-*")); len(restes) != 0 {

@@ -16,7 +16,9 @@ const SourceIDFM = "idfm"
 
 // Favori : une ligne, à un arrêt, vers un vrai terminus. Ligne, Arret et
 // Direction sont affichés par le porte-clé ; les *_ref servent à trier la
-// réponse temps réel ; Ville et les couleurs ne servent qu'à la page.
+// réponse temps réel ; Ville et les couleurs ne servent qu'à la page. Une
+// « ligne » peut regrouper plusieurs lignes IDFM de même nom (les TER d'une
+// région) : LigneRefs les liste toutes.
 type Favori struct {
 	Ville        string `json:"ville"`
 	Couleur      string `json:"couleur,omitempty"`       // couleur de la ligne : "EB2132"
@@ -27,9 +29,13 @@ type Favori struct {
 	Direction string `json:"direction"`
 	Source    string `json:"source"`
 
-	ArretRef       string `json:"arret_ref"`
-	LigneRef       string `json:"ligne_ref"`
-	DestinationRef string `json:"destination_ref"`
+	ArretRef       string   `json:"arret_ref"`
+	LigneRefs      []string `json:"ligne_refs"`
+	DestinationRef string   `json:"destination_ref"`
+
+	// Ancien format (une seule ligne) : lu, puis converti
+	// en LigneRefs par Normaliser ; jamais réécrit
+	AncienneLigneRef string `json:"ligne_ref,omitempty"`
 }
 
 // Liste : le contenu de favoris.json. L'ordre est celui des boutons du porte-clé.

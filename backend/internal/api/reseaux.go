@@ -19,7 +19,6 @@ type Onglet struct {
 	ID        string   `json:"id"`
 	Nom       string   `json:"nom"`
 	Recherche bool     `json:"recherche"` // trop de lignes : on cherche par numéro
-	Liste     bool     `json:"liste"`     // lignes en liste (nom et trajet) plutôt qu'en pastilles
 	modes     []string // modes Navitia regroupés dans l'onglet
 }
 
@@ -30,9 +29,9 @@ var reseaux = []Reseau{{
 		{ID: "metro", Nom: "Métro", modes: []string{"Metro"}},
 		{ID: "rer", Nom: "RER", modes: []string{"RapidTransit"}},
 		{ID: "train", Nom: "Train", modes: []string{"LocalTrain"}}, // Transilien
-		// À part, en liste : une dizaine de lignes toutes nommées « TER »,
-		// distinguées par leur région et leur trajet
-		{ID: "ter", Nom: "TER", Liste: true, modes: []string{"regionalRail"}},
+		// À part : une dizaine de lignes « TER », regroupées par région
+		// (presentation_lignes.go)
+		{ID: "ter", Nom: "TER", modes: []string{"regionalRail"}},
 		{ID: "tram", Nom: "Tram", modes: []string{"Tramway"}},
 		{ID: "bus", Nom: "Bus", Recherche: true, modes: []string{"Bus"}},
 	},

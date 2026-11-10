@@ -2,6 +2,7 @@ package envoi
 
 import (
 	"slices"
+	"strings"
 	"time"
 
 	"porte-cle/backend/internal/favoris"
@@ -27,7 +28,7 @@ type suivi struct {
 // identite : un favori dont la ligne, l'arrêt, le terminus ou les noms
 // affichés changent est un autre favori (son état repart de zéro)
 func identite(f favoris.Favori) string {
-	return f.Cle() + "|" + f.ArretRef + "|" + f.LigneRef + "|" + f.DestinationRef
+	return f.Cle() + "|" + f.ArretRef + "|" + strings.Join(f.LigneRefs, ",") + "|" + f.DestinationRef
 }
 
 // pret : un envoi est à faire et la minute depuis le dernier est écoulée
