@@ -1,12 +1,20 @@
 // Étape 3 : la ligne. Les bus sont trop nombreux (près de 2 000) : on
-// cherche par numéro.
+// cherche par numéro. Les TER, tous nommés « TER », s'affichent en liste :
+// région et trajet.
 import { el } from "../dom.js";
 import { lire } from "../api.js";
-import { zoneChargee } from "./zone.js";
+import { zoneChargee, choixSimple } from "./zone.js";
 
 export function etapeLignes(choix, choisir) {
   if (choix.type.recherche) return rechercheLignes(choix, choisir);
+  if (choix.type.liste) return listeLignes(choix, choisir);
   return zoneChargee("lignes", async () => (await chercher(choix, "")).map((l) => boutonLigne(l, choisir)));
+}
+
+// listeLignes : une rangée par ligne, « Normandie … Dreux - Gare Montparnasse »
+function listeLignes(choix, choisir) {
+  return zoneChargee("liste-choix", async () => (await chercher(choix, ""))
+    .map((l) => choixSimple(l.precision || l.ligne, l.trajet, () => choisir(l))));
 }
 
 function chercher(choix, q) {

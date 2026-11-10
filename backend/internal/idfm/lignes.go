@@ -3,6 +3,7 @@ package idfm
 import (
 	"context"
 	"net/url"
+	"slices"
 	"strings"
 )
 
@@ -16,6 +17,7 @@ type Ligne struct {
 	Mode         string // "Metro", "RapidTransit", "LocalTrain", "Bus"…
 	Code         string // "1", "A", "P", "T3a", "TER"…
 	Nom          string // "TER Grand-Est", "21"…
+	Trajet       string // un trajet de la ligne ("Dreux - Gare Montparnasse") : distingue des lignes de même nom
 	Couleur      string // "EB2132"
 	CouleurTexte string
 }
@@ -30,6 +32,9 @@ type ligneNavitia struct {
 	CommercialMode struct {
 		ID string `json:"id"`
 	} `json:"commercial_mode"`
+	Routes []struct {
+		Name string `json:"name"`
+	} `json:"routes"` // seulement avec depth=1
 }
 
 // LignesDuMode : toutes les lignes d'un mode ("Metro", "RapidTransit"…).
@@ -39,7 +44,8 @@ func (c *Client) LignesDuMode(ctx context.Context, mode string) ([]Ligne, error)
 		Lines []ligneNavitia `json:"lines"`
 	}
 	chemin := cheminNavitia + "/commercial_modes/" + url.PathEscape("commercial_mode:"+mode) + "/lines"
-	if err := c.get(ctx, chemin, url.Values{"count": {"1000"}, "depth": {"0"}}, &rep); err != nil {
+	// depth=1 : avec les trajets de chaque ligne
+	if err := c.get(ctx, chemin, url.Values{"count": {"1000"}, "depth": {"1"}}, &rep); err != nil {
 		return nil, err
 	}
 	var lignes []Ligne
@@ -75,5 +81,19 @@ func (c *Client) ChercherLignes(ctx context.Context, mode, q string) ([]Ligne, e
 func (l ligneNavitia) ligne() (Ligne, bool) {
 	ref, ok := LigneSIRI(l.ID)
 	mode, _ := strings.CutPrefix(l.CommercialMode.ID, "commercial_mode:")
-	return Ligne{Ref: ref, Mode: mode, Code: l.Code, Nom: l.Name, Couleur: l.Color, CouleurTexte: l.TextColor}, ok
+	return Ligne{Ref: ref, Mode: mode, Code: l.Code, Nom: l.Name, Trajet: l.trajet(),
+		Couleur: l.Color, CouleurTexte: l.TextColor}, ok
+}
+
+// trajet : le premier par ordre alphabétique (stable d'un appel à l'autre)
+func (l ligneNavitia) trajet() string {
+	noms := make([]string, len(l.Routes))
+	for i, r := range l.Routes {
+		noms[i] = r.Name
+	}
+	slices.Sort(noms)
+	if len(noms) == 0 {
+		return ""
+	}
+	return noms[0]
 }

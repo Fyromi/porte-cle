@@ -53,4 +53,5 @@ button.choix {
   border: 1px solid var(--bord);
   border-radius: 10px;
 }
-button.choix .detail { margin-left: auto; color: var(--discret); font-size: .85rem; white-space: nowrap; }
+/* Détail à droite (ville, trajet) : passe à la ligne s'il est long */
+button.choix .detail { margin-left: auto; max-width: 60%; color: var(--discret); font-size: .85rem; text-align: right; }

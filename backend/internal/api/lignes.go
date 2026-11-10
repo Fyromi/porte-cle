@@ -14,7 +14,8 @@ import (
 // Ligne proposée au frontend
 type Ligne struct {
 	Ligne        string `json:"ligne"`     // nom qui donne le bon logo : M1, RER B, P
-	Precision    string `json:"precision"` // seulement si le nom ne suffit pas : "TER Grand-Est"
+	Precision    string `json:"precision"` // seulement si le nom ne suffit pas : "Grand-Est" (TER)
+	Trajet       string `json:"trajet"`    // un trajet de la ligne (onglets en liste)
 	LigneRef     string `json:"ligne_ref"`
 	Couleur      string `json:"couleur"`
 	CouleurTexte string `json:"couleur_texte"`
@@ -68,23 +69,22 @@ func presenterLignes(trouvees []idfm.Ligne) []Ligne {
 		lignes[i] = Ligne{
 			Ligne:        favoris.NomLigne(l.Mode, l.Code),
 			Precision:    precision(l),
+			Trajet:       l.Trajet,
 			LigneRef:     l.Ref,
 			Couleur:      l.Couleur,
 			CouleurTexte: l.CouleurTexte,
 		}
 	}
 	slices.SortStableFunc(lignes, func(x, y Ligne) int {
-		return cmp.Or(cmp.Compare(len(x.Ligne), len(y.Ligne)), cmp.Compare(x.Ligne, y.Ligne), cmp.Compare(x.Precision, y.Precision))
+		return cmp.Or(cmp.Compare(len(x.Ligne), len(y.Ligne)), cmp.Compare(x.Ligne, y.Ligne),
+			cmp.Compare(x.Precision, y.Precision), cmp.Compare(x.Trajet, y.Trajet))
 	})
 	return lignes
 }
 
-// precision : le nom complet, quand le code ne suffit pas à distinguer la
-// ligne (dix lignes "TER" : "TER Grand-Est"…). Les bus n'en ont pas : leur
-// nom est leur numéro.
+// precision : le nom complet sans le code, quand le code ne suffit pas à
+// distinguer la ligne (dix lignes "TER" : "TER Normandie" → "Normandie").
+// Les autres lignes n'en ont pas : leur nom est leur code ("1", "A", "21").
 func precision(l idfm.Ligne) string {
-	if l.Nom == l.Code {
-		return ""
-	}
-	return l.Nom
+	return strings.TrimSpace(strings.TrimPrefix(l.Nom, l.Code))
 }
