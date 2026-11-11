@@ -1,0 +1,8 @@
+# Fichiers de travail de KiCad
+*.kicad_prl
+*-backups/
+fp-info-cache
+~*.lck
+
+# Datasheets
+docs/
