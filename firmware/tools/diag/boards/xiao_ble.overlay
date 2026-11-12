@@ -1,0 +1,136 @@
+/*
+ * Même câblage que le porte-clé (boards/xiao_ble.overlay du projet), avec
+ * deux différences pour le diagnostic :
+ *   - l'écran n'est pas démarré au boot (zephyr,deferred-init) : on teste ses
+ *     fils d'abord ;
+ *   - hauteur 128 au lieu de 122 : le firmware écrit aussi les rangées que le
+ *     porte-clé n'écrit jamais (122 n'est pas un multiple de 8).
+ */
+
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	chosen {
+		zephyr,display = &epaper;
+	};
+
+	zephyr,user {
+		charging-gpios = <&gpio0 17 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		/* Tension d'alimentation de la puce (sortie du régulateur 3,3 V) */
+		io-channels = <&adc 0>;
+	};
+
+	mipi_dbi_epaper {
+		compatible = "zephyr,mipi-dbi-spi";
+		spi-dev = <&xiao_spi>;
+		dc-gpios = <&xiao_d 2 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&xiao_d 1 GPIO_ACTIVE_LOW>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		epaper: ssd16xxfb@0 {
+			compatible = "gooddisplay,gdey0213b74", "solomon,ssd1680";
+			zephyr,deferred-init;
+			mipi-max-frequency = <4000000>;
+			reg = <0>;
+			width = <250>;
+			height = <128>;
+			busy-gpios = <&xiao_d 0 GPIO_ACTIVE_HIGH>;
+			tssv = <0x80>;
+
+			full {
+				border-waveform = <0x05>;
+			};
+
+			partial {
+				border-waveform = <0x80>;
+				lut = [00 40 00 00 00 00 00 00 00 00 00 00
+				      80 80 00 00 00 00 00 00 00 00 00 00
+				      40 40 00 00 00 00 00 00 00 00 00 00
+				      00 80 00 00 00 00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00 00 00 00 00 00
+				      14 00 00 00 00 00 00
+				      01 00 00 00 00 00 00
+				      01 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      00 00 00 00 00 00 00
+				      22 22 22 22 22 22 00 00 00];
+				gdv = [17];
+				sdv = [41 00 32];
+				vcom = <0x36>;
+			};
+		};
+	};
+
+	vbatt: vbatt {
+		compatible = "voltage-divider";
+		io-channels = <&adc 7>;
+		output-ohms = <510000>;
+		full-ohms = <(1000000 + 510000)>;
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+
+		btn_next: btn_next {
+			gpios = <&xiao_d 4 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			zephyr,code = <INPUT_KEY_RIGHT>;
+		};
+
+		btn_prev: btn_prev {
+			gpios = <&xiao_d 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			zephyr,code = <INPUT_KEY_LEFT>;
+		};
+	};
+};
+
+&xiao_spi {
+	cs-gpios = <&xiao_d 3 GPIO_ACTIVE_LOW>;
+};
+
+&adc {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@0 {
+		reg = <0>;
+		zephyr,gain = "ADC_GAIN_1_6";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,input-positive = <NRF_SAADC_VDD>;
+		zephyr,resolution = <12>;
+	};
+
+	channel@7 {
+		reg = <7>;
+		zephyr,gain = "ADC_GAIN_1_6";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+		zephyr,input-positive = <NRF_SAADC_AIN7>;
+		zephyr,resolution = <12>;
+	};
+};
+
+/* P0.14 ferme le pont diviseur de la batterie : toujours bas (voir le projet) */
+&gpio0 {
+	vbat_read_enable {
+		gpio-hog;
+		gpios = <14 GPIO_ACTIVE_HIGH>;
+		output-low;
+	};
+};
+
+&pwm0 {
+	status = "disabled";
+};
+
+&xiao_i2c {
+	status = "disabled";
+};
