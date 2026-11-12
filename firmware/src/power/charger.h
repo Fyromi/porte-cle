@@ -1,6 +1,7 @@
 /*
  * État du chargeur de batterie (BQ25101 de la XIAO), lu sur sa sortie CHG
- * (charging-gpios dans zephyr,user de l'overlay). Chaque début ou fin de charge envoie EVT_CHARGE (voir events.h).
+ * (charging-gpios dans zephyr,user de l'overlay) et sur la présence de
+ * l'USB. Chaque début ou fin de charge envoie EVT_CHARGE (voir events.h).
  */
 
 #ifndef POWER_CHARGER_H_

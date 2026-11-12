@@ -1,11 +1,15 @@
 #include "charger.h"
 #include "events.h"
 
+#include <hal/nrf_power.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/kernel.h>
 
 /* La sortie CHG peut hésiter au branchement : on attend qu'elle soit stable */
 #define SETTLE_TIME K_SECONDS(2)
+
+/* Pendant la charge : délai entre deux vérifications que l'USB est toujours là */
+#define USB_CHECK_PERIOD K_SECONDS(5)
 
 static const struct gpio_dt_spec chg = GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), charging_gpios);
 
@@ -22,6 +26,11 @@ static void settle_handler(struct k_work *work)
 		reported = charging;
 		has_reported = true;
 		events_post(EVT_CHARGE);
+	}
+
+	/* Pendant la charge, la présence de l'USB est revérifiée régulièrement */
+	if (charging) {
+		k_work_reschedule(&settle_work, USB_CHECK_PERIOD);
 	}
 }
 
@@ -54,7 +63,8 @@ int charger_init(void)
 	return err;
 }
 
+/* En charge : CHG à l'état bas et USB présent (VBUS) */
 bool charger_is_charging(void)
 {
-	return gpio_pin_get_dt(&chg) == 1;
+	return nrf_power_usbregstatus_vbusdet_get(NRF_POWER) && gpio_pin_get_dt(&chg) == 1;
 }
