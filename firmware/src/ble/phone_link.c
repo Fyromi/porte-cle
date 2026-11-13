@@ -15,6 +15,43 @@
 
 LOG_MODULE_REGISTER(phone_link, CONFIG_APP_LOG_LEVEL);
 
+/* Attente entre le chiffrement de la liaison et la recherche des services de l'iPhone */
+#define DISCOVERY_DELAY K_SECONDS(10)
+
+static struct k_work_delayable discovery_work;
+static atomic_ptr_t discovery_conn; /* connexion en attente de la recherche */
+
+/* Abandonne la recherche prévue, s'il y en a une */
+static void discovery_cancel(void)
+{
+	struct bt_conn *conn = atomic_ptr_clear(&discovery_conn);
+
+	if (conn) {
+		bt_conn_unref(conn);
+	}
+}
+
+static void discovery_handler(struct k_work *work)
+{
+	struct bt_conn *conn = atomic_ptr_clear(&discovery_conn);
+
+	if (conn) {
+		phone_services_discover(conn);
+		bt_conn_unref(conn);
+	}
+}
+
+static void discovery_schedule(struct bt_conn *conn)
+{
+	struct bt_conn *old = atomic_ptr_set(&discovery_conn, bt_conn_ref(conn));
+
+	if (old) {
+		bt_conn_unref(old);
+	}
+
+	k_work_reschedule(&discovery_work, DISCOVERY_DELAY);
+}
+
 static void connected(struct bt_conn *conn, uint8_t err)
 {
 	if (err) {
@@ -35,6 +72,8 @@ static void connected(struct bt_conn *conn, uint8_t err)
 static void disconnected(struct bt_conn *conn, uint8_t reason)
 {
 	LOG_INF("iPhone déconnecté (0x%02x)", reason);
+	k_work_cancel_delayable(&discovery_work);
+	discovery_cancel();
 	ancs_notif_stop();
 	phone_time_stop();
 	advertising_start();
@@ -49,7 +88,7 @@ static void security_changed(struct bt_conn *conn, bt_security_t level,
 	}
 
 	if (level >= BT_SECURITY_L2) {
-		phone_services_discover(conn);
+		discovery_schedule(conn);
 	}
 }
 
@@ -136,6 +175,7 @@ int phone_link_init(const struct phone_link_cb *cb)
 	int err;
 
 	advertising_init();
+	k_work_init_delayable(&discovery_work, discovery_handler);
 
 	err = clients_init(cb);
 	if (!err) {
