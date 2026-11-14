@@ -82,6 +82,11 @@ static int measure_mv(void)
 	return volts.val1 * 1000 + volts.val2 / 1000;
 }
 
+int battery_read_mv(void)
+{
+	return measure_mv();
+}
+
 int8_t battery_percent(void)
 {
 	int32_t minute = clock_now() / 60;

@@ -17,6 +17,7 @@
 #include "inputs.h"
 #include "power/battery.h"
 #include "power/charger.h"
+#include "power/report.h"
 #include "power/sleep.h"
 #include "ui/ui.h"
 #include "view.h"
@@ -72,9 +73,24 @@ static void handle_event(enum app_event evt)
 	}
 }
 
+/* Diagnostic de consommation à la place des horaires, une fois par minute */
+static void render_power_report(void)
+{
+	char text[POWER_REPORT_LEN];
+
+	if (power_report_take(text, sizeof(text))) {
+		ui_render_text(text);
+	}
+}
+
 static void render(void)
 {
 	struct ui_view view;
+
+	if (IS_ENABLED(CONFIG_APP_POWER_REPORT)) {
+		render_power_report();
+		return;
+	}
 
 	view_build(&view);
 	ui_render(&view);
@@ -99,6 +115,10 @@ static void start(void)
 	err = inputs_init();
 	if (err) {
 		LOG_ERR("Bluetooth indisponible (err %d)", err);
+	}
+
+	if (IS_ENABLED(CONFIG_APP_POWER_REPORT)) {
+		power_report_init();
 	}
 }
 

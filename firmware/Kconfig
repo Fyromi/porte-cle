@@ -10,6 +10,17 @@ config APP_PAYLOAD_MAX_LEN
 	  iOS coupe le texte d'une notification vers 256 caractères. Un
 	  message PC3 (un favori, 6 passages) fait environ 80 octets.
 
+config APP_POWER_REPORT
+	bool "Diagnostic de consommation à l'écran (à la place des horaires)"
+	select THREAD_RUNTIME_STATS
+	select SCHED_THREAD_USAGE_ALL
+	help
+	  Chaque minute, l'écran montre ce qui peut empêcher la carte de
+	  dormir : part du temps où le processeur travaille, part du temps où
+	  le quartz rapide (HFXO) tourne, DC/DC, réglages réels de la liaison
+	  Bluetooth, circuits internes restés allumés. Avec batterie.conf :
+	  -DEXTRA_CONF_FILE="batterie.conf;conso.conf"
+
 config APP_FULL_REFRESH_EVERY
 	int "Rafraîchissement complet de l'écran toutes les N mises à jour"
 	default 15

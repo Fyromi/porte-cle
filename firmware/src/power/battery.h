@@ -22,6 +22,9 @@
  */
 int8_t battery_percent(void);
 
+/* Tension de la batterie en mV, mesurée maintenant (diagnostic) ; négatif si impossible */
+int battery_read_mv(void);
+
 /* À appeler à chaque changement : pas de mesure pendant la charge, une à la fin */
 void battery_set_charging(bool charging);
 

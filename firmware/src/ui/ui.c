@@ -6,6 +6,7 @@
 
 #include "ui.h"
 #include "draw.h"
+#include "notice.h"
 #include "screen.h"
 
 #include <stdio.h>
@@ -109,6 +110,16 @@ int ui_render(const struct ui_view *view)
 
 	memcpy(last_frame, key, sizeof(last_frame));
 	return 0;
+}
+
+int ui_render_text(const char *text)
+{
+	cfb_framebuffer_clear(display, false);
+	notice_text(text);
+
+	/* Le prochain écran normal sera forcément redessiné */
+	last_frame[0] = '\0';
+	return refresh();
 }
 
 static int set_pixel_format(void)

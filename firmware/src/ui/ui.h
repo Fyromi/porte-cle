@@ -31,4 +31,7 @@ int ui_init(void);
 /* Redessine l'écran, seulement si le contenu a changé */
 int ui_render(const struct ui_view *view);
 
+/* Affiche un texte brut sur tout l'écran (diagnostic), lignes séparées par '\n' */
+int ui_render_text(const char *text);
+
 #endif /* UI_H_ */
