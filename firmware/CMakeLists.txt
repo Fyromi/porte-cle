@@ -60,3 +60,6 @@ target_sources(app PRIVATE
 	lib/ancs_client/ancs_app_attr_get.c
 )
 target_include_directories(app PRIVATE lib/ancs_client)
+
+# Copie modifiée du driver d'écran Zephyr, avec veille (voir lib/ssd16xx/ssd16xx.c)
+target_sources(app PRIVATE lib/ssd16xx/ssd16xx.c)
