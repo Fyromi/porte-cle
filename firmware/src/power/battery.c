@@ -11,8 +11,9 @@
 
 LOG_MODULE_REGISTER(battery, CONFIG_APP_LOG_LEVEL);
 
-/* Deuxième mesure du jour, à midi (HHMM) ; la première est à la fin de la nuit */
-#define NOON 1200
+/* Deuxième mesure du jour (HHMM) : milieu de la journée active, de 06:00 à 00:00 ;
+ * la première est à la fin de la nuit */
+#define AFTERNOON 1500
 
 static const struct device *const vbatt = DEVICE_DT_GET(DT_NODELABEL(vbatt));
 
@@ -51,7 +52,7 @@ static int8_t percent_from_mv(int mv)
 static bool is_measure_time(int32_t minute)
 {
 	return minute == clock_hhmm_to_minutes(CONFIG_APP_NIGHT_END) ||
-	       minute == clock_hhmm_to_minutes(NOON);
+	       minute == clock_hhmm_to_minutes(AFTERNOON);
 }
 
 /* Faut-il mesurer maintenant (minute = minutes depuis minuit) ? */
@@ -80,11 +81,6 @@ static int measure_mv(void)
 	}
 
 	return volts.val1 * 1000 + volts.val2 / 1000;
-}
-
-int battery_read_mv(void)
-{
-	return measure_mv();
 }
 
 int8_t battery_percent(void)

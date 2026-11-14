@@ -130,6 +130,7 @@ static int ssd16xx_set_profile(const struct device *dev,
 			       enum ssd16xx_profile_type type);
 static int ssd16xx_wake(const struct device *dev);
 static int ssd16xx_sleep(const struct device *dev);
+static int ssd16xx_clear_cntlr_mem(const struct device *dev, uint8_t ram_cmd);
 
 /* Après la fin du reset, avant la première commande (code Waveshare : 20 ms) */
 #define SSD16XX_WAKE_DELAY_MS 20
@@ -540,6 +541,27 @@ static int ssd16xx_wake(const struct device *dev)
 	data->profile = SSD16XX_PROFILE_INVALID;
 	err = ssd16xx_set_profile(dev, profile < SSD16XX_NUM_PROFILES ?
 				  profile : SSD16XX_PROFILE_FULL);
+	if (err < 0) {
+		return err;
+	}
+
+	/*
+	 * La mémoire de la puce ne survit pas au reset : remise à blanc, y
+	 * compris les 2 rangées que l'application ne dessine pas (122 n'est
+	 * pas un multiple de 8). Puis on rétablit le sens d'écriture, que le
+	 * nettoyage change.
+	 */
+	err = ssd16xx_clear_cntlr_mem(dev, SSD16XX_CMD_WRITE_RAM);
+	if (err < 0) {
+		return err;
+	}
+
+	err = ssd16xx_clear_cntlr_mem(dev, SSD16XX_CMD_WRITE_RED_RAM);
+	if (err < 0) {
+		return err;
+	}
+
+	err = ssd16xx_write_uint8(dev, SSD16XX_CMD_ENTRY_MODE, data->scan_mode);
 	if (err < 0) {
 		return err;
 	}

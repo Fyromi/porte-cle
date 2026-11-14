@@ -58,7 +58,7 @@ void view_build(struct ui_view *view)
 		.night = is_night(),
 		.forgotten = k_uptime_get() < forgotten_until_ms,
 		.battery = battery_percent(),
-		.charging = IS_ENABLED(CONFIG_APP_CHARGING_SCREEN) && charger_is_charging(),
+		.charging = charger_is_charging(),
 	};
 
 	if (view->fav != NULL) {

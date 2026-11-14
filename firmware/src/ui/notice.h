@@ -1,7 +1,6 @@
 /*
  * Écrans "message" qui prennent tout l'écran (interne au dossier ui/) :
- * attente des premiers horaires, recharge en cours, iPhone oublié, nuit,
- * texte brut du diagnostic.
+ * attente des premiers horaires, recharge en cours, iPhone oublié, nuit.
  */
 
 #ifndef UI_NOTICE_H_
@@ -25,8 +24,5 @@ void notice_forgotten(int16_t width);
 
 /* "Bonne nuit" et l'heure de reprise (CONFIG_APP_NIGHT_END) */
 void notice_night(int16_t width);
-
-/* Texte brut, une ligne par '\n' (diagnostic de consommation) */
-void notice_text(const char *text);
 
 #endif /* UI_NOTICE_H_ */

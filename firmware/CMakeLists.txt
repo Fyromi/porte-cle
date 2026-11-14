@@ -21,7 +21,6 @@ target_sources(app PRIVATE
 	src/power/battery.c
 	src/power/charger.c
 )
-target_sources_ifdef(CONFIG_APP_POWER_REPORT app PRIVATE src/power/report.c)
 
 # Lecture des messages du serveur
 target_sources(app PRIVATE

@@ -4,12 +4,10 @@
 #include "layout.h"
 
 #include <stdio.h>
-#include <string.h>
 
 #define TITLE_Y    30
 #define SUBTITLE_Y 80
 #define ALONE_Y    45
-#define TEXT_LINE_H 17
 
 static void draw_centered(enum draw_font font, const char *text, int16_t width, int16_t y)
 {
@@ -50,19 +48,4 @@ void notice_night(int16_t width)
 
 	draw_centered(FONT_BIG, "Bonne nuit", width, TITLE_Y);
 	draw_centered(FONT_SMALL, resume, width, SUBTITLE_Y);
-}
-
-void notice_text(const char *text)
-{
-	char line[32];
-	int16_t y = 1;
-
-	while (*text != '\0') {
-		size_t len = strcspn(text, "\n");
-
-		snprintf(line, sizeof(line), "%.*s", (int)len, text);
-		draw_text(FONT_SMALL, line, LAYOUT_MARGIN, y);
-		y += TEXT_LINE_H;
-		text += len + (text[len] == '\n');
-	}
 }

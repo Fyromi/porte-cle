@@ -43,9 +43,8 @@ static void handle_message(const char *text, uint32_t uid)
 		app_cb->message(text);
 	}
 
-	if (IS_ENABLED(CONFIG_APP_DISMISS_NOTIFICATIONS)) {
-		ancs_cmd_dismiss(uid);
-	}
+	/* Lue : on l'efface de l'iPhone, pour ne pas remplir son centre de notifications */
+	ancs_cmd_dismiss(uid);
 }
 
 /* Texte de la notification demandée */

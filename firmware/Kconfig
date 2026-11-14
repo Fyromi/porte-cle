@@ -10,17 +10,6 @@ config APP_PAYLOAD_MAX_LEN
 	  iOS coupe le texte d'une notification vers 256 caractères. Un
 	  message PC3 (un favori, 6 passages) fait environ 80 octets.
 
-config APP_POWER_REPORT
-	bool "Diagnostic de consommation à l'écran (à la place des horaires)"
-	select THREAD_RUNTIME_STATS
-	select SCHED_THREAD_USAGE_ALL
-	help
-	  Chaque minute, l'écran montre ce qui peut empêcher la carte de
-	  dormir : part du temps où le processeur travaille, part du temps où
-	  le quartz rapide (HFXO) tourne, DC/DC, réglages réels de la liaison
-	  Bluetooth, circuits internes restés allumés. Avec batterie.conf :
-	  -DEXTRA_CONF_FILE="batterie.conf;conso.conf"
-
 config APP_FULL_REFRESH_EVERY
 	int "Rafraîchissement complet de l'écran toutes les N mises à jour"
 	default 15
@@ -29,15 +18,6 @@ config APP_FULL_REFRESH_EVERY
 	  clignotement). Un rafraîchissement complet efface les traces.
 	  L'écran change environ une fois par minute : 15 = toutes les
 	  ~15 min. Moins souvent = un peu plus d'autonomie, plus de traces.
-
-config APP_CHARGING_SCREEN
-	bool "Écran \"En charge\" pendant la recharge de la batterie"
-	default y
-	help
-	  Pendant la charge (sortie CHG du chargeur à l'état bas), tout l'écran
-	  affiche "En charge". À la fin de la charge, la batterie est mesurée.
-	  Sans batterie branchée, l'état du chargeur peut être incohérent :
-	  désactiver pour travailler sur USB seul si besoin.
 
 config APP_NIGHT_START
 	int "Début de la nuit (HHMM, 0 = 00:00)"
@@ -53,12 +33,6 @@ config APP_NIGHT_END
 	int "Fin de la nuit (HHMM, 600 = 06:00)"
 	default 600
 	range 0 2359
-
-config APP_DISMISS_NOTIFICATIONS
-	bool "Effacer de l'iPhone les notifications d'horaires une fois lues"
-	default y
-	help
-	  Évite de remplir le centre de notifications de l'iPhone.
 
 config APP_STALE_TIMEOUT_SEC
 	int "Données considérées comme périmées après (secondes)"
