@@ -17,3 +17,11 @@ input { -webkit-user-select: text; user-select: text; }
 /* La zone qui défile sous l'en-tête (base.css), sans barre visible */
 .defilement { overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; }
 .defilement::-webkit-scrollbar { display: none; }
+
+/* Ouverte depuis l'écran d'accueil, la page passe sous la barre d'état, et
+   iOS floute le contenu qui la touche, un peu plus bas que la zone réservée
+   (env(safe-area-inset-top)) : l'en-tête descend un peu plus, dans l'app
+   seulement. */
+@media (display-mode: standalone) {
+  .entete { padding-top: calc(24px + env(safe-area-inset-top)); }
+}
