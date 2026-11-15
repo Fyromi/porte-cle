@@ -12,7 +12,7 @@
 int inputs_init(void);
 
 /*
- * Sur EVT_DATA : range les horaires reçus dans les favoris et recale
+ * Sur EVT_DATA : range les horaires reçus dans les panneaux et recale
  * l'horloge. Renvoie true si au moins un message a été pris (pas trop ancien).
  */
 bool inputs_take_data(void);

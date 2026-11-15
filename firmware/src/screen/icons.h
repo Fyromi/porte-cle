@@ -1,10 +1,10 @@
 /*
- * Pictogrammes d'état (interne au dossier ui/) : Bluetooth barré, nuage
+ * Pictogrammes d'état (interne au dossier screen/) : Bluetooth barré, nuage
  * barré, pile vide. Chacun est dessiné avec son coin haut gauche en (x, y).
  */
 
-#ifndef UI_ICONS_H_
-#define UI_ICONS_H_
+#ifndef SCREEN_ICONS_H_
+#define SCREEN_ICONS_H_
 
 #include <stdint.h>
 
@@ -26,4 +26,4 @@ void icon_no_data(int16_t x, int16_t y);
 /* Batterie presque vide (pile debout) */
 void icon_battery_empty(int16_t x, int16_t y);
 
-#endif /* UI_ICONS_H_ */
+#endif /* SCREEN_ICONS_H_ */

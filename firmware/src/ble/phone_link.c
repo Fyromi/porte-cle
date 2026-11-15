@@ -24,7 +24,10 @@ static atomic_ptr_t discovery_conn; /* connexion en attente de la recherche */
 /* Abandonne la recherche prévue, s'il y en a une */
 static void discovery_cancel(void)
 {
-	struct bt_conn *conn = atomic_ptr_clear(&discovery_conn);
+	struct bt_conn *conn;
+
+	k_work_cancel_delayable(&discovery_work);
+	conn = atomic_ptr_clear(&discovery_conn);
 
 	if (conn) {
 		bt_conn_unref(conn);
@@ -72,7 +75,6 @@ static void connected(struct bt_conn *conn, uint8_t err)
 static void disconnected(struct bt_conn *conn, uint8_t reason)
 {
 	LOG_INF("iPhone déconnecté (0x%02x)", reason);
-	k_work_cancel_delayable(&discovery_work);
 	discovery_cancel();
 	ancs_notif_stop();
 	phone_time_stop();

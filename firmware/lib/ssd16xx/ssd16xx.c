@@ -8,9 +8,13 @@
 
 /*
  * Copie modifiée du driver Zephyr drivers/display/ssd16xx.c (NCS v3.4.1),
- * pour le porte-clé. Seul ajout : la veille entre deux rafraîchissements
- * (ssd16xx_sleep / ssd16xx_wake, chercher « Veille »). Le reste est
- * identique à l'original. Le driver Zephyr est désactivé (prj.conf).
+ * pour le porte-clé. Ajouts (chercher « porte-clé ») :
+ *   - la veille entre deux rafraîchissements, RST tenu bas (ssd16xx_sleep /
+ *     ssd16xx_wake) ; au réveil, mémoires d'image remises à blanc et image
+ *     précédente réécrite ;
+ *   - BUSY bloqué plus de 15 s : puce remise en reset au lieu d'attendre
+ *     sans fin (ssd16xx_busy_wait).
+ * Le reste est identique à l'original. Le driver Zephyr est désactivé (prj.conf).
  */
 
 #define LOG_LEVEL CONFIG_DISPLAY_LOG_LEVEL
@@ -130,6 +134,7 @@ static int ssd16xx_set_profile(const struct device *dev,
 			       enum ssd16xx_profile_type type);
 static int ssd16xx_wake(const struct device *dev);
 static int ssd16xx_sleep(const struct device *dev);
+static int ssd16xx_sleep_after(const struct device *dev, int err);
 static int ssd16xx_clear_cntlr_mem(const struct device *dev, uint8_t ram_cmd);
 
 /* Après la fin du reset, avant la première commande (code Waveshare : 20 ms) */
@@ -332,16 +337,12 @@ static int ssd16xx_blanking_off(const struct device *dev)
 		data->blanking_on = false;
 
 		err = ssd16xx_wake(dev);
-		if (err < 0) {
-			return err;
+		if (err == 0) {
+			err = ssd16xx_update_display(dev);
 		}
 
-		err = ssd16xx_update_display(dev);
-		if (err < 0) {
-			return err;
-		}
-
-		return ssd16xx_sleep(dev);
+		/* Veille même après une erreur */
+		return ssd16xx_sleep_after(dev, err);
 	}
 
 	return 0;
@@ -499,6 +500,24 @@ static int ssd16xx_sleep(const struct device *dev)
 	return 0;
 }
 
+/*
+ * Remet en veille après une opération qui a renvoyé err, réussie ou non :
+ * renvoie err s'il y en a une, sinon le résultat de la mise en veille.
+ * Déjà en veille (rien réveillé, ou BUSY bloqué) : rien à faire.
+ */
+static int ssd16xx_sleep_after(const struct device *dev, int err)
+{
+	const struct ssd16xx_data *data = dev->data;
+	int sleep_err;
+
+	if (data->asleep) {
+		return err;
+	}
+
+	sleep_err = ssd16xx_sleep(dev);
+	return err < 0 ? err : sleep_err;
+}
+
 static int ssd16xx_restore_old_image(const struct device *dev)
 {
 	const struct ssd16xx_config *config = dev->config;
@@ -589,10 +608,10 @@ static void ssd16xx_remember(const struct device *dev, uint16_t x, uint16_t y,
 	data->last_desc = *desc;
 }
 
-static int ssd16xx_write(const struct device *dev, const uint16_t x,
-			 const uint16_t y,
-			 const struct display_buffer_descriptor *desc,
-			 const void *buf)
+static int ssd16xx_write_frame(const struct device *dev, const uint16_t x,
+			       const uint16_t y,
+			       const struct display_buffer_descriptor *desc,
+			       const void *buf)
 {
 	const struct ssd16xx_config *config = dev->config;
 	const struct ssd16xx_data *data = dev->data;
@@ -673,12 +692,28 @@ static int ssd16xx_write(const struct device *dev, const uint16_t x,
 
 	ssd16xx_remember(dev, x, y, desc, buf, buf_len);
 
-	/* Rafraîchissement lancé : veille. Sinon, blanking_off() suivra */
-	if (!data->blanking_on) {
-		return ssd16xx_sleep(dev);
+	return 0;
+}
+
+/*
+ * Envoi d'une image (ajout du porte-clé autour de l'envoi d'origine) : la
+ * puce retourne en veille ensuite, même si l'envoi a échoué. En
+ * rafraîchissement complet (blanking actif), c'est blanking_off() qui
+ * lance l'affichage puis la remet en veille.
+ */
+static int ssd16xx_write(const struct device *dev, const uint16_t x,
+			 const uint16_t y,
+			 const struct display_buffer_descriptor *desc,
+			 const void *buf)
+{
+	const struct ssd16xx_data *data = dev->data;
+	int err = ssd16xx_write_frame(dev, x, y, desc, buf);
+
+	if (data->blanking_on) {
+		return err;
 	}
 
-	return 0;
+	return ssd16xx_sleep_after(dev, err);
 }
 
 int ssd16xx_read_ram(const struct device *dev, enum ssd16xx_ram ram_type,

@@ -29,7 +29,5 @@ static void suspend_ext_flash(void)
 
 void sleep_unused_parts(void)
 {
-	if (IS_ENABLED(CONFIG_PM_DEVICE)) {
-		suspend_ext_flash();
-	}
+	suspend_ext_flash();
 }

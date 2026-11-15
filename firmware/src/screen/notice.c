@@ -9,11 +9,6 @@
 #define SUBTITLE_Y 80
 #define ALONE_Y    45
 
-static void draw_centered(enum draw_font font, const char *text, int16_t width, int16_t y)
-{
-	draw_text(font, text, (width - draw_text_width(font, text)) / 2, y);
-}
-
 void notice_waiting(bool empty_list, bool connected, int16_t width)
 {
 	draw_text(FONT_SMALL, empty_list ? "Aucun panneau" : "En attente", 2 * LAYOUT_MARGIN,
@@ -28,14 +23,14 @@ void notice_waiting(bool empty_list, bool connected, int16_t width)
 
 void notice_charging(int16_t width)
 {
-	draw_centered(FONT_BIG, "En charge", width, ALONE_Y);
+	draw_text_centered(FONT_BIG, "En charge", width / 2, ALONE_Y);
 }
 
 void notice_forgotten(int16_t width)
 {
-	draw_centered(FONT_BIG, "Appairage", width, TITLE_Y - 10);
-	draw_centered(FONT_SMALL, "efface. Sur l'iPhone :", width, SUBTITLE_Y - 18);
-	draw_centered(FONT_SMALL, "oublier PorteCle", width, SUBTITLE_Y);
+	draw_text_centered(FONT_BIG, "Appairage", width / 2, TITLE_Y - 10);
+	draw_text_centered(FONT_SMALL, "efface. Sur l'iPhone :", width / 2, SUBTITLE_Y - 18);
+	draw_text_centered(FONT_SMALL, "oublier PorteCle", width / 2, SUBTITLE_Y);
 }
 
 /* Nuit : rien ne change jusqu'au matin, donc ni heure ni minutes */
@@ -46,6 +41,6 @@ void notice_night(int16_t width)
 	snprintf(resume, sizeof(resume), "Reprise a %02d:%02d", CONFIG_APP_NIGHT_END / 100,
 		 CONFIG_APP_NIGHT_END % 100);
 
-	draw_centered(FONT_BIG, "Bonne nuit", width, TITLE_Y);
-	draw_centered(FONT_SMALL, resume, width, SUBTITLE_Y);
+	draw_text_centered(FONT_BIG, "Bonne nuit", width / 2, TITLE_Y);
+	draw_text_centered(FONT_SMALL, resume, width / 2, SUBTITLE_Y);
 }

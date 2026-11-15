@@ -1,8 +1,6 @@
 #include "ancs_notif.h"
 #include "ancs_cmd.h"
-#include "transit/transit.h"
 
-#include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
 LOG_MODULE_REGISTER(ancs_notif, CONFIG_APP_LOG_LEVEL);
@@ -33,17 +31,13 @@ static void notification_source_handler(struct bt_ancs_client *client, int err,
 
 static void handle_message(const char *text, uint32_t uid)
 {
-	if (!transit_is_payload(text)) {
+	if (!app_cb || !app_cb->message || !app_cb->message(text)) {
 		LOG_DBG("Notification ignorée : %.20s", text);
 		return;
 	}
 
-	LOG_INF("Horaires reçus");
-	if (app_cb && app_cb->message) {
-		app_cb->message(text);
-	}
-
 	/* Lue : on l'efface de l'iPhone, pour ne pas remplir son centre de notifications */
+	LOG_INF("Notification pour l'application lue");
 	ancs_cmd_dismiss(uid);
 }
 

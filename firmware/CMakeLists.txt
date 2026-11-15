@@ -10,7 +10,7 @@ target_sources(app PRIVATE
 	src/main.c
 	src/events.c
 	src/inputs.c
-	src/favorites.c
+	src/boards.c
 	src/clock.c
 	src/view.c
 )
@@ -31,14 +31,14 @@ target_sources(app PRIVATE
 
 # Affichage e-ink
 target_sources(app PRIVATE
-	src/ui/ui.c
-	src/ui/screen.c
-	src/ui/draw.c
-	src/ui/shapes.c
-	src/ui/logo.c
-	src/ui/icons.c
-	src/ui/gauge.c
-	src/ui/notice.c
+	src/screen/screen.c
+	src/screen/page.c
+	src/screen/draw.c
+	src/screen/shapes.c
+	src/screen/logo.c
+	src/screen/icons.c
+	src/screen/gauge.c
+	src/screen/notice.c
 )
 
 # Bluetooth : lien avec l'iPhone, annonce, notifications (ANCS), heure

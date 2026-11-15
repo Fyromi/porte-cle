@@ -37,33 +37,27 @@ static enum line_kind line_kind(const char *line, const char **label)
 	return LINE_OTHER;
 }
 
-/* Texte centré sur (cx, cy) */
-static void draw_centered(const char *label, int16_t cx, int16_t cy)
-{
-	draw_text(FONT_SMALL, label, cx - draw_text_width(FONT_SMALL, label) / 2,
-		  cy - FONT_SMALL_HEIGHT / 2);
-}
-
 int16_t logo_draw(const char *line, int16_t x, int16_t cy)
 {
 	const char *label;
 	int16_t cx = x + LOGO_RADIUS;
+	int16_t text_y = cy - FONT_SMALL_HEIGHT / 2; /* texte centré verticalement sur cy */
 	int16_t box_w;
 
 	switch (line_kind(line, &label)) {
 	case LINE_METRO:
 		/* Texte noir puis disque inversé : rond noir, texte blanc */
-		draw_centered(label, cx, cy);
+		draw_text_centered(FONT_SMALL, label, cx, text_y);
 		shape_invert_disc(cx, cy, LOGO_RADIUS);
 		return LOGO_HEIGHT;
 	case LINE_RER:
 		shape_thick_circle(cx, cy, LOGO_RADIUS);
-		draw_centered(label, cx, cy);
+		draw_text_centered(FONT_SMALL, label, cx, text_y);
 		return LOGO_HEIGHT;
 	default:
 		box_w = draw_text_width(FONT_SMALL, label) + 2 * BOX_PADDING;
 		shape_rounded_box(x, cy - LOGO_RADIUS, box_w, LOGO_HEIGHT);
-		draw_centered(label, x + box_w / 2, cy);
+		draw_text_centered(FONT_SMALL, label, x + box_w / 2, text_y);
 		return box_w;
 	}
 }

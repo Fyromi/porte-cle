@@ -1,10 +1,10 @@
 /*
- * Formes dessinées sur le framebuffer (interne au dossier ui/) :
+ * Formes dessinées sur le framebuffer (interne au dossier screen/) :
  * disques et lignes inversés (noir <-> blanc), contours épais.
  */
 
-#ifndef UI_SHAPES_H_
-#define UI_SHAPES_H_
+#ifndef SCREEN_SHAPES_H_
+#define SCREEN_SHAPES_H_
 
 #include <stdint.h>
 
@@ -19,4 +19,4 @@ void shape_invert_line(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
 void shape_thick_circle(int16_t cx, int16_t cy, int16_t r);
 void shape_rounded_box(int16_t x, int16_t y, int16_t w, int16_t h);
 
-#endif /* UI_SHAPES_H_ */
+#endif /* SCREEN_SHAPES_H_ */

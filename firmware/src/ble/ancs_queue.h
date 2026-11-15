@@ -16,7 +16,7 @@
 
 #include "ancs_client.h"
 
-/* Une notification en attente par favori (25 au plus), plus celles des autres apps */
+/* Une notification en attente par panneau (25 au plus), plus celles des autres apps */
 #define ANCS_QUEUE_SIZE 48
 
 void ancs_queue_clear(void);

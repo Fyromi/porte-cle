@@ -1,8 +1,8 @@
 /*
  * Notifications de l'iPhone (interne au dossier ble/).
  *
- * Pour chaque notification signalée par l'iPhone, on demande son texte ;
- * si c'est un message d'horaires, on le transmet à l'application puis on
+ * Pour chaque notification signalée par l'iPhone, on demande son texte et
+ * on le transmet à l'application ; si elle dit qu'il était pour elle, on
  * efface la notification de l'iPhone.
  */
 

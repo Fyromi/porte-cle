@@ -10,8 +10,8 @@
 
 enum app_event {
 	EVT_DATA,   /* nouveaux horaires reçus */
-	EVT_NEXT,   /* bouton favori suivant */
-	EVT_PREV,   /* bouton favori précédent */
+	EVT_NEXT,   /* bouton : panneau suivant */
+	EVT_PREV,   /* bouton : panneau précédent */
 	EVT_LINK,   /* iPhone connecté / déconnecté */
 	EVT_TIME,   /* heure reçue de l'iPhone */
 	EVT_CHARGE, /* début ou fin de la recharge */

@@ -4,22 +4,22 @@
 #include <errno.h>
 #include <string.h>
 
-#define FAV_FIELD_COUNT 4
+#define BOARD_FIELD_COUNT 4
 
 /* "17:21,17:25,..." : heures de passage. "-" ou heure invalide : ignorée. */
-static void parse_departures(const char *s, size_t len, struct transit_fav *fav)
+static void parse_departures(const char *s, size_t len, struct transit_board *board)
 {
 	const char *start = s;
 	int32_t sec;
 
-	fav->departure_count = 0;
+	board->departure_count = 0;
 
-	for (size_t i = 0; i <= len && fav->departure_count < TRANSIT_MAX_DEPARTURES; i++) {
+	for (size_t i = 0; i <= len && board->departure_count < TRANSIT_MAX_DEPARTURES; i++) {
 		if (i < len && s[i] != ',') {
 			continue;
 		}
 		if (text_parse_time(start, (size_t)(&s[i] - start), &sec) == 0) {
-			fav->departures[fav->departure_count++] = (uint16_t)(sec / 60);
+			board->departures[board->departure_count++] = (uint16_t)(sec / 60);
 		}
 		if (i < len) {
 			start = &s[i + 1];
@@ -33,7 +33,7 @@ static int split_fields(const char *s, size_t len, const char **field, size_t *f
 	const char *start = s;
 	int n = 0;
 
-	for (size_t i = 0; i <= len && n < FAV_FIELD_COUNT; i++) {
+	for (size_t i = 0; i <= len && n < BOARD_FIELD_COUNT; i++) {
 		if (i == len || s[i] == '|') {
 			field[n] = start;
 			field_len[n] = (size_t)(&s[i] - start);
@@ -47,19 +47,19 @@ static int split_fields(const char *s, size_t len, const char **field, size_t *f
 	return n;
 }
 
-static int parse_fav(const char *s, size_t len, struct transit_fav *fav)
+static int parse_board(const char *s, size_t len, struct transit_board *board)
 {
-	const char *f[FAV_FIELD_COUNT];
-	size_t n[FAV_FIELD_COUNT];
+	const char *f[BOARD_FIELD_COUNT];
+	size_t n[BOARD_FIELD_COUNT];
 
-	if (split_fields(s, len, f, n) != FAV_FIELD_COUNT) {
+	if (split_fields(s, len, f, n) != BOARD_FIELD_COUNT) {
 		return -EINVAL;
 	}
 
-	text_copy_ascii(fav->line, sizeof(fav->line), f[0], n[0]);
-	text_copy_ascii(fav->stop, sizeof(fav->stop), f[1], n[1]);
-	text_copy_ascii(fav->direction, sizeof(fav->direction), f[2], n[2]);
-	parse_departures(f[3], n[3], fav);
+	text_copy_ascii(board->line, sizeof(board->line), f[0], n[0]);
+	text_copy_ascii(board->stop, sizeof(board->stop), f[1], n[1]);
+	text_copy_ascii(board->direction, sizeof(board->direction), f[2], n[2]);
+	parse_departures(f[3], n[3], board);
 
 	return 0;
 }
@@ -85,7 +85,7 @@ static bool next_segment(const char **p, size_t *len)
 	return true;
 }
 
-/* "2/4" : favori 2 d'une liste de 4 ; "0/0" : liste vide */
+/* "2/4" : panneau 2 d'une liste de 4 ; "0/0" : liste vide */
 static int parse_position(const char *s, size_t len, struct transit_update *out)
 {
 	size_t k = 0;
@@ -99,7 +99,7 @@ static int parse_position(const char *s, size_t len, struct transit_update *out)
 	}
 
 	empty = (i == 0 && n == 0);
-	if (!empty && (i < 1 || i > n || n > TRANSIT_MAX_FAVS)) {
+	if (!empty && (i < 1 || i > n || n > TRANSIT_MAX_BOARDS)) {
 		return -EINVAL;
 	}
 
@@ -113,7 +113,7 @@ bool transit_is_payload(const char *msg)
 	return strncmp(msg, TRANSIT_PREFIX, strlen(TRANSIT_PREFIX)) == 0;
 }
 
-/* "HH:MM:SS;i/n" à partir de *p : heure d'envoi et place du favori */
+/* "HH:MM:SS;i/n" à partir de *p : heure d'envoi et place du panneau */
 static int parse_header(const char **p, size_t *len, struct transit_update *out)
 {
 	*len = segment_len(*p);
@@ -141,15 +141,15 @@ int transit_parse(const char *msg, struct transit_update *out)
 		return -EINVAL;
 	}
 
-	/* Liste vide : pas de favori après "0/0" */
+	/* Liste vide : pas de panneau après "0/0" */
 	if (out->count == 0) {
 		return 0;
 	}
 
-	return next_segment(&p, &len) ? parse_fav(p, len, &out->fav) : -EINVAL;
+	return next_segment(&p, &len) ? parse_board(p, len, &out->board) : -EINVAL;
 }
 
-bool transit_same_fav(const struct transit_fav *a, const struct transit_fav *b)
+bool transit_same_board(const struct transit_board *a, const struct transit_board *b)
 {
 	return strcmp(a->line, b->line) == 0 &&
 	       strcmp(a->stop, b->stop) == 0 &&

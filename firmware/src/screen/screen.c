@@ -1,12 +1,12 @@
 /*
  * Affichage sur l'écran e-ink avec le "character framebuffer" (CFB) de Zephyr :
- * screen.c dessine en mémoire, puis cfb_framebuffer_finalize() envoie l'image
+ * page.c dessine en mémoire, puis cfb_framebuffer_finalize() envoie l'image
  * complète à l'écran en une fois.
  */
 
-#include "ui.h"
-#include "draw.h"
 #include "screen.h"
+#include "draw.h"
+#include "page.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -17,7 +17,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
-LOG_MODULE_REGISTER(ui, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_REGISTER(screen, CONFIG_APP_LOG_LEVEL);
 
 static const struct device *const display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 
@@ -25,28 +25,28 @@ static const struct device *const display = DEVICE_DT_GET(DT_CHOSEN(zephyr_displ
 static char last_frame[128];
 static unsigned int updates_since_full;
 
-static void frame_key(const struct ui_view *view, char *buf, size_t size)
+/* Tout ce qui est dessiné sur la page, et rien d'autre (voir page_draw) */
+static void frame_key(const struct screen_view *view, char *buf, size_t size)
 {
-	const struct transit_fav *fav = view->fav;
+	const struct transit_board *board = view->board;
+	enum page_kind kind = page_kind(view);
+	enum page_status status;
 
-	if (view->charging || view->forgotten) {
-		snprintf(buf, size, view->charging ? "charging" : "forgotten");
+	if (kind == PAGE_WAITING) {
+		snprintf(buf, size, "%d|%d|%d", kind, view->empty_list, view->connected);
 		return;
 	}
 
-	if (fav == NULL) {
-		snprintf(buf, size, "empty|%d|%d", view->empty_list, view->connected);
+	if (kind != PAGE_DEPARTURES) {
+		snprintf(buf, size, "%d", kind);
 		return;
 	}
 
-	if (view->night) {
-		snprintf(buf, size, "night");
-		return;
-	}
-
-	snprintf(buf, size, "%s|%s|%s|%d|%d|%d|%s|%d", fav->line, fav->direction, fav->stop,
-		 view->next_min[0], view->next_min[1], view->connected,
-		 view->stale ? "" : view->time, view->battery);
+	/* L'heure ne compte que si elle est affichée (pas d'icône à sa place) */
+	status = page_status(view);
+	snprintf(buf, size, "%d|%s|%s|%s|%d|%d|%d|%s|%d", kind, board->line, board->direction,
+		 board->stop, view->next_min[0], view->next_min[1], status,
+		 status == STATUS_TIME ? view->time : "", view->battery);
 }
 
 /*
@@ -71,7 +71,7 @@ static int send_frame(bool full)
 	return err;
 }
 
-static int  refresh(void)
+static int refresh(void)
 {
 	bool full = updates_since_full >= CONFIG_APP_FULL_REFRESH_EVERY;
 	int64_t start_ms = k_uptime_get();
@@ -89,7 +89,7 @@ static int  refresh(void)
 	return err;
 }
 
-int ui_render(const struct ui_view *view)
+int screen_render(const struct screen_view *view)
 {
 	char key[sizeof(last_frame)];
 	int err;
@@ -99,7 +99,7 @@ int ui_render(const struct ui_view *view)
 		return 0;
 	}
 
-	screen_draw(view);
+	page_draw(view);
 
 	err = refresh();
 	if (err) {
@@ -121,7 +121,7 @@ static int set_pixel_format(void)
 	return -ENOTSUP;
 }
 
-int ui_init(void)
+int screen_init(void)
 {
 	int err;
 

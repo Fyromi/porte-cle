@@ -1,4 +1,4 @@
-#include "screen.h"
+#include "page.h"
 #include "draw.h"
 #include "gauge.h"
 #include "icons.h"
@@ -8,22 +8,17 @@
 
 #include <stdio.h>
 
-#include <zephyr/device.h>
-#include <zephyr/display/cfb.h>
-
 #define LOGO_CENTER_Y 14
 #define HEADER_LINE_Y 30
 #define DEPARTURE_Y   50
 #define UNIT_GAP      6
 
-static const struct device *const display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
-
-static void draw_header(const struct transit_fav *fav, int16_t width)
+static void draw_header(const struct transit_board *board, int16_t width)
 {
 	char cut[TRANSIT_DIR_LEN];
-	int16_t x = LAYOUT_MARGIN + logo_draw(fav->line, LAYOUT_MARGIN, LOGO_CENTER_Y) + 8;
+	int16_t x = LAYOUT_MARGIN + logo_draw(board->line, LAYOUT_MARGIN, LOGO_CENTER_Y) + 8;
 
-	draw_fit(cut, sizeof(cut), fav->direction, FONT_SMALL, width - x - LAYOUT_MARGIN);
+	draw_fit(cut, sizeof(cut), board->direction, FONT_SMALL, width - x - LAYOUT_MARGIN);
 	draw_text(FONT_SMALL, cut, x, LOGO_CENTER_Y - FONT_SMALL_HEIGHT / 2);
 
 	draw_line(0, HEADER_LINE_Y, width - 1, HEADER_LINE_Y);
@@ -59,70 +54,98 @@ static void draw_departure(int16_t minutes, int16_t col_x, int16_t col_w)
  * (Bluetooth barré : iPhone absent ; nuage barré : plus de données).
  * Renvoie le x du bord gauche de ce qui a été dessiné.
  */
-static int16_t draw_status(const struct ui_view *view, int16_t width)
+static int16_t draw_status(const struct screen_view *view, int16_t width)
 {
 	int16_t x;
 
-	if (!view->connected) {
+	switch (page_status(view)) {
+	case STATUS_NO_BLUETOOTH:
 		x = width - LAYOUT_MARGIN - ICON_NO_BT_WIDTH;
 		icon_no_bluetooth(x, LAYOUT_FOOTER_Y);
-	} else if (view->stale) {
+		break;
+	case STATUS_NO_DATA:
 		x = width - LAYOUT_MARGIN - ICON_NO_DATA_WIDTH;
 		icon_no_data(x, LAYOUT_FOOTER_Y);
-	} else {
+		break;
+	default:
 		x = width - LAYOUT_MARGIN - draw_text_width(FONT_SMALL, view->time);
 		draw_text(FONT_SMALL, view->time, x, LAYOUT_FOOTER_Y);
+		break;
 	}
 
 	return x;
 }
 
-static void draw_footer(const struct ui_view *view, int16_t width)
+static void draw_footer(const struct screen_view *view, int16_t width)
 {
 	char cut[TRANSIT_STOP_LEN];
 	int16_t status_x = draw_status(view, width);
 
-	draw_fit(cut, sizeof(cut), view->fav->stop, FONT_SMALL, status_x - 3 * LAYOUT_MARGIN);
+	draw_fit(cut, sizeof(cut), view->board->stop, FONT_SMALL, status_x - 3 * LAYOUT_MARGIN);
 	draw_text(FONT_SMALL, cut, LAYOUT_MARGIN, LAYOUT_FOOTER_Y);
 }
 
 /* Les 2 passages, séparés par la jauge de batterie */
-static void draw_departures(const struct ui_view *view, int16_t width)
+static void draw_departures(const struct screen_view *view, int16_t width)
 {
 	draw_departure(view->next_min[0], 0, width / 2);
 	draw_departure(view->next_min[1], width / 2, width / 2);
 	gauge_draw_battery(view->battery, width / 2, HEADER_LINE_Y + 12, LAYOUT_FOOTER_Y - 12);
 }
 
-/* Écrans sans horaires (recharge, iPhone oublié, attente, nuit). Renvoie true si l'un est dessiné. */
-static bool draw_notice(const struct ui_view *view, int16_t width)
+enum page_kind page_kind(const struct screen_view *view)
 {
 	if (view->charging) {
-		notice_charging(width);
-	} else if (view->forgotten) {
-		notice_forgotten(width);
-	} else if (view->fav == NULL) {
-		notice_waiting(view->empty_list, view->connected, width);
-	} else if (view->night) {
-		notice_night(width);
-	} else {
-		return false;
+		return PAGE_CHARGING;
+	}
+	if (view->forgotten) {
+		return PAGE_FORGOTTEN;
+	}
+	if (view->board == NULL) {
+		return PAGE_WAITING;
+	}
+	if (view->night) {
+		return PAGE_NIGHT;
 	}
 
-	return true;
+	return PAGE_DEPARTURES;
 }
 
-void screen_draw(const struct ui_view *view)
+enum page_status page_status(const struct screen_view *view)
+{
+	if (!view->connected) {
+		return STATUS_NO_BLUETOOTH;
+	}
+	if (view->stale) {
+		return STATUS_NO_DATA;
+	}
+
+	return STATUS_TIME;
+}
+
+void page_draw(const struct screen_view *view)
 {
 	int16_t width = draw_screen_width();
 
-	cfb_framebuffer_clear(display, false);
+	draw_clear();
 
-	if (draw_notice(view, width)) {
-		return;
+	switch (page_kind(view)) {
+	case PAGE_CHARGING:
+		notice_charging(width);
+		break;
+	case PAGE_FORGOTTEN:
+		notice_forgotten(width);
+		break;
+	case PAGE_WAITING:
+		notice_waiting(view->empty_list, view->connected, width);
+		break;
+	case PAGE_NIGHT:
+		notice_night(width);
+		break;
+	case PAGE_DEPARTURES:
+		draw_header(view->board, width);
+		draw_departures(view, width);
+		draw_footer(view, width);
+		break;
 	}
-
-	draw_header(view->fav, width);
-	draw_departures(view, width);
-	draw_footer(view, width);
 }

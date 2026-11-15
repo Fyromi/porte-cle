@@ -5,7 +5,7 @@
  * cherche les services de l'iPhone (phone_services.c) :
  *   - ANCS (Apple Notification Center Service) : l'iPhone signale chaque
  *     notification, on en lit le texte (ancs_notif.c) et on le transmet à
- *     l'application s'il commence par TRANSIT_PREFIX ;
+ *     l'application, qui dit si elle était pour elle ;
  *   - Current Time : l'heure de l'iPhone (phone_time.c).
  * Le niveau de batterie est publié par le service Bluetooth Batterie
  * (power/battery.c), que l'iPhone lit de lui-même.
@@ -18,8 +18,12 @@
 #include <stdint.h>
 
 struct phone_link_cb {
-	/* Texte d'une notification de notre serveur (appelé depuis le thread Bluetooth) */
-	void (*message)(const char *msg);
+	/*
+	 * Texte d'une notification (appelé depuis le thread Bluetooth). Renvoie
+	 * true si elle était pour l'application : elle est alors effacée de
+	 * l'iPhone, pour ne pas remplir son centre de notifications.
+	 */
+	bool (*message)(const char *msg);
 	/* L'iPhone est connecté et les notifications sont activées (ou plus) */
 	void (*ready)(bool ready);
 	/* Heure locale de l'iPhone, en secondes depuis minuit (thread Bluetooth) */

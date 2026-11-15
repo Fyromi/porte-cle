@@ -1,11 +1,11 @@
-#include "favorites.h"
+#include "boards.h"
 #include "clock.h"
 
 #include <stddef.h>
 
-static struct transit_fav favs[TRANSIT_MAX_FAVS];
-static int32_t sent_at[TRANSIT_MAX_FAVS]; /* heure d'envoi du message de chaque case */
-static bool filled[TRANSIT_MAX_FAVS];
+static struct transit_board boards[TRANSIT_MAX_BOARDS];
+static int32_t sent_at[TRANSIT_MAX_BOARDS]; /* heure d'envoi du message de chaque case */
+static bool filled[TRANSIT_MAX_BOARDS];
 static uint8_t count;
 
 /* Message le plus récent rangé, pour reconnaître les restes d'une ancienne liste */
@@ -13,11 +13,11 @@ static int32_t latest_sec;
 static bool has_latest;
 
 /*
- * Favori affiché, retenu par son identité (ligne, arrêt, direction) et pas par
+ * Panneau affiché, retenu par son identité (ligne, arrêt, direction) et pas par
  * sa place : il reste affiché si la liste est réordonnée. Seuls les boutons le
  * changent. selected : sa case, ou la case montrée s'il n'est pas (ou plus) là.
  */
-static struct transit_fav shown;
+static struct transit_board shown;
 static bool has_shown;
 static uint8_t selected;
 
@@ -39,7 +39,7 @@ static bool is_stale(const struct transit_update *u)
 	return has_latest && u->count != count && sent_before(u->clock_sec, latest_sec);
 }
 
-/* La liste passe à n favoris : les cases en trop sont vidées */
+/* La liste passe à n panneaux : les cases en trop sont vidées */
 static void resize(uint8_t n)
 {
 	for (uint8_t i = n; i < count; i++) {
@@ -52,32 +52,11 @@ static void resize(uint8_t n)
 	}
 }
 
-bool favorites_apply(const struct transit_update *u)
-{
-	if (is_stale(u)) {
-		return false;
-	}
-
-	resize(u->count);
-	if (u->count > 0) {
-		favs[u->index] = u->fav;
-		sent_at[u->index] = u->clock_sec;
-		filled[u->index] = true;
-	}
-
-	if (!has_latest || !sent_before(u->clock_sec, latest_sec)) {
-		latest_sec = u->clock_sec;
-		has_latest = true;
-	}
-
-	return true;
-}
-
-/* Case où se trouve le favori affiché, s'il est dans la liste */
+/* Case où se trouve le panneau affiché, s'il est dans la liste */
 static bool find_shown(uint8_t *index)
 {
 	for (uint8_t i = 0; has_shown && i < count; i++) {
-		if (filled[i] && transit_same_fav(&favs[i], &shown)) {
+		if (filled[i] && transit_same_board(&boards[i], &shown)) {
 			*index = i;
 			return true;
 		}
@@ -97,7 +76,44 @@ static void step(int dir)
 	}
 }
 
-/* Bouton : passe au favori suivant (+1) ou précédent (-1) et le retient */
+void boards_select_shown(void)
+{
+	if (find_shown(&selected)) {
+		return;
+	}
+
+	if (count > 0 && !filled[selected]) {
+		step(1);
+	}
+
+	if (count > 0 && filled[selected] && !has_shown) {
+		shown = boards[selected];
+		has_shown = true;
+	}
+}
+
+bool boards_apply(const struct transit_update *u)
+{
+	if (is_stale(u)) {
+		return false;
+	}
+
+	resize(u->count);
+	if (u->count > 0) {
+		boards[u->index] = u->board;
+		sent_at[u->index] = u->clock_sec;
+		filled[u->index] = true;
+	}
+
+	if (!has_latest || !sent_before(u->clock_sec, latest_sec)) {
+		latest_sec = u->clock_sec;
+		has_latest = true;
+	}
+
+	return true;
+}
+
+/* Bouton : passe au panneau suivant (+1) ou précédent (-1) et le retient */
 static void move(int dir)
 {
 	if (count == 0) {
@@ -107,44 +123,30 @@ static void move(int dir)
 	(void)find_shown(&selected);
 	step(dir);
 	if (filled[selected]) {
-		shown = favs[selected];
+		shown = boards[selected];
 		has_shown = true;
 	}
+
+	boards_select_shown();
 }
 
-void favorites_next(void)
+void boards_next(void)
 {
 	move(1);
 }
 
-void favorites_prev(void)
+void boards_prev(void)
 {
 	move(-1);
 }
 
-bool favorites_list_empty(void)
+bool boards_list_empty(void)
 {
 	return has_latest && count == 0;
 }
 
-const struct transit_fav *favorites_current(void)
+/* Lecture seule : la case a été choisie par boards_select_shown() */
+const struct transit_board *boards_current(void)
 {
-	if (find_shown(&selected)) {
-		return &favs[selected];
-	}
-
-	/* Pas (ou plus) dans la liste : la case choisie, ou la suivante déjà reçue */
-	if (count > 0 && !filled[selected]) {
-		step(1);
-	}
-	if (count == 0 || !filled[selected]) {
-		return NULL;
-	}
-
-	if (!has_shown) {
-		shown = favs[selected];
-		has_shown = true;
-	}
-
-	return &favs[selected];
+	return (count > 0 && filled[selected]) ? &boards[selected] : NULL;
 }

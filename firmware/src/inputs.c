@@ -2,7 +2,7 @@
 #include "ble/phone_link.h"
 #include "clock.h"
 #include "events.h"
-#include "favorites.h"
+#include "boards.h"
 #include "transit/transit.h"
 
 #include <zephyr/input/input.h>
@@ -13,29 +13,38 @@ LOG_MODULE_REGISTER(inputs, CONFIG_APP_LOG_LEVEL);
 
 /*
  * Horaires reçus (thread Bluetooth), rangés par main sur EVT_DATA. Une liste
- * complète arrive d'un coup, une notification par favori : on les garde tous.
+ * complète arrive d'un coup, une notification par panneau : on les garde tous.
  */
-K_MSGQ_DEFINE(updates, sizeof(struct transit_update), TRANSIT_MAX_FAVS + 2, 4);
+K_MSGQ_DEFINE(updates, sizeof(struct transit_update), TRANSIT_MAX_BOARDS + 2, 4);
 
 static atomic_t link_ready;
 static atomic_t phone_time; /* secondes depuis minuit */
 
-/* Thread Bluetooth */
-static void on_message(const char *msg)
+/*
+ * Thread Bluetooth. Renvoie true si le message vient de notre serveur (même
+ * illisible ou perdu : il est effacé de l'iPhone, il ne servira plus).
+ */
+static bool on_message(const char *msg)
 {
 	struct transit_update update;
 
+	if (!transit_is_payload(msg)) {
+		return false;
+	}
+
+	LOG_INF("Horaires reçus");
 	if (transit_parse(msg, &update)) {
 		LOG_WRN("Message illisible");
-		return;
+		return true;
 	}
 
 	if (k_msgq_put(&updates, &update, K_NO_WAIT)) {
 		LOG_WRN("Trop d'horaires d'un coup : message perdu");
-		return;
+		return true;
 	}
 
 	events_post(EVT_DATA);
+	return true;
 }
 
 /* Thread Bluetooth */
@@ -118,12 +127,16 @@ bool inputs_take_data(void)
 	bool applied = false;
 
 	while (k_msgq_get(&updates, &update, K_NO_WAIT) == 0) {
-		if (favorites_apply(&update)) {
+		if (boards_apply(&update)) {
 			clock_sync(update.clock_sec);
 			applied = true;
 		} else {
 			LOG_INF("Horaires plus anciens que ceux déjà reçus : ignorés");
 		}
+	}
+
+	if (applied) {
+		boards_select_shown();
 	}
 
 	return applied;

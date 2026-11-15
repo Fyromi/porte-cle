@@ -4,7 +4,7 @@
  * Les entrées (Bluetooth, boutons, chargeur) deviennent des événements
  * (events.h), traités ici dans le thread main. Après chaque événement, et à
  * chaque changement de minute (décompte et heure), on redessine l'écran :
- * view.c calcule quoi montrer, ui_render() ne rafraîchit l'e-ink que si
+ * view.c calcule quoi montrer, screen_render() ne rafraîchit l'e-ink que si
  * quelque chose a changé.
  */
 
@@ -13,12 +13,12 @@
 
 #include "clock.h"
 #include "events.h"
-#include "favorites.h"
+#include "boards.h"
 #include "inputs.h"
 #include "power/battery.h"
 #include "power/charger.h"
 #include "power/sleep.h"
-#include "ui/ui.h"
+#include "screen/screen.h"
 #include "view.h"
 
 LOG_MODULE_REGISTER(app, CONFIG_APP_LOG_LEVEL);
@@ -28,9 +28,9 @@ static void on_button(enum app_event evt)
 	view_button_pressed();
 
 	if (evt == EVT_NEXT) {
-		favorites_next();
+		boards_next();
 	} else {
-		favorites_prev();
+		boards_prev();
 	}
 }
 
@@ -74,10 +74,10 @@ static void handle_event(enum app_event evt)
 
 static void render(void)
 {
-	struct ui_view view;
+	struct screen_view view;
 
 	view_build(&view);
-	ui_render(&view);
+	screen_render(&view);
 }
 
 static void start(void)
@@ -86,7 +86,7 @@ static void start(void)
 
 	sleep_unused_parts();
 
-	err = ui_init();
+	err = screen_init();
 	if (err) {
 		LOG_ERR("Écran indisponible (err %d)", err);
 	}

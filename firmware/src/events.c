@@ -1,14 +1,17 @@
 #include "events.h"
+#include "transit/transit.h"
 
 #include <zephyr/logging/log.h>
 
 LOG_MODULE_REGISTER(events, CONFIG_APP_LOG_LEVEL);
 
 /*
- * Assez de place pour une liste complète de favoris arrivée d'un coup
- * (TRANSIT_MAX_FAVS = 25, un événement par favori), plus les boutons.
+ * Assez de place pour une liste complète de panneaux arrivée d'un coup (un
+ * événement par panneau), plus quelques autres (boutons, liaison, heure...).
  */
-K_MSGQ_DEFINE(event_q, sizeof(enum app_event), 32, 4);
+#define EVENT_QUEUE_LEN (TRANSIT_MAX_BOARDS + 7)
+
+K_MSGQ_DEFINE(event_q, sizeof(enum app_event), EVENT_QUEUE_LEN, 4);
 
 void events_post(enum app_event evt)
 {

@@ -1,12 +1,12 @@
 /*
- * Logo d'une ligne, déduit de son nom (interne au dossier ui/) :
+ * Logo d'une ligne, déduit de son nom (interne au dossier screen/) :
  *   "M3", "M14"    -> numéro blanc dans un rond noir   (métro)
  *   "RER B" ou "B" -> lettre noire dans un cercle      (RER)
  *   autre ("TER")  -> texte dans un rectangle à coins arrondis
  */
 
-#ifndef UI_LOGO_H_
-#define UI_LOGO_H_
+#ifndef SCREEN_LOGO_H_
+#define SCREEN_LOGO_H_
 
 #include <stdint.h>
 
@@ -15,4 +15,4 @@
 /* Dessine le logo, bord gauche en x, centré verticalement sur cy. Renvoie sa largeur. */
 int16_t logo_draw(const char *line, int16_t x, int16_t cy);
 
-#endif /* UI_LOGO_H_ */
+#endif /* SCREEN_LOGO_H_ */

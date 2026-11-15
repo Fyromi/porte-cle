@@ -46,6 +46,11 @@ uint16_t draw_screen_width(void)
 	return cfb_get_display_parameter(display, CFB_DISPLAY_WIDTH);
 }
 
+void draw_clear(void)
+{
+	cfb_framebuffer_clear(display, false);
+}
+
 void draw_text(enum draw_font font, const char *text, int16_t x, int16_t y)
 {
 	/* Le CFB superpose les pixels : deux passes décalées = gras */
@@ -57,6 +62,11 @@ void draw_text(enum draw_font font, const char *text, int16_t x, int16_t y)
 int16_t draw_text_width(enum draw_font font, const char *text)
 {
 	return strlen(text) * fonts[font].width + 1;
+}
+
+void draw_text_centered(enum draw_font font, const char *text, int16_t cx, int16_t y)
+{
+	draw_text(font, text, cx - draw_text_width(font, text) / 2, y);
 }
 
 const char *draw_fit(char *buf, size_t size, const char *text, enum draw_font font,
@@ -82,4 +92,16 @@ void draw_line(int16_t x0, int16_t y0, int16_t x1, int16_t y1)
 	struct cfb_position b = {x1, y1};
 
 	cfb_draw_line(display, &a, &b);
+}
+
+void draw_circle(int16_t cx, int16_t cy, int16_t r)
+{
+	struct cfb_position center = {cx, cy};
+
+	cfb_draw_circle(display, &center, r);
+}
+
+void draw_invert(int16_t x, int16_t y, uint16_t w, uint16_t h)
+{
+	cfb_invert_area(display, x, y, w, h);
 }

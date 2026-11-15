@@ -8,7 +8,7 @@ config APP_PAYLOAD_MAX_LEN
 	range 64 2048
 	help
 	  iOS coupe le texte d'une notification vers 256 caractères. Un
-	  message PC3 (un favori, 6 passages) fait environ 80 octets.
+	  message PC3 (un panneau, 6 passages) fait environ 80 octets.
 
 config APP_FULL_REFRESH_EVERY
 	int "Rafraîchissement complet de l'écran toutes les N mises à jour"

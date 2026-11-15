@@ -1,6 +1,6 @@
 #include "view.h"
 #include "clock.h"
-#include "favorites.h"
+#include "boards.h"
 #include "inputs.h"
 #include "power/battery.h"
 #include "power/charger.h"
@@ -48,11 +48,11 @@ static bool is_night(void)
 	       k_uptime_get() > night_peek_until_ms;
 }
 
-void view_build(struct ui_view *view)
+void view_build(struct screen_view *view)
 {
-	*view = (struct ui_view){
-		.fav = favorites_current(),
-		.empty_list = favorites_list_empty(),
+	*view = (struct screen_view){
+		.board = boards_current(),
+		.empty_list = boards_list_empty(),
 		.connected = inputs_link_ready(),
 		.stale = is_stale(),
 		.night = is_night(),
@@ -61,8 +61,8 @@ void view_build(struct ui_view *view)
 		.charging = charger_is_charging(),
 	};
 
-	if (view->fav != NULL) {
-		transit_next_minutes(view->fav, clock_now(), view->next_min);
+	if (view->board != NULL) {
+		transit_next_minutes(view->board, clock_now(), view->next_min);
 	}
 
 	clock_format(view->time, sizeof(view->time));

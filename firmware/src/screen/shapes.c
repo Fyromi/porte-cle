@@ -3,12 +3,9 @@
 
 #include <stdlib.h>
 
-#include <zephyr/device.h>
-#include <zephyr/display/cfb.h>
+#include <zephyr/sys/util.h>
 
 #define CORNER_RADIUS 3
-
-static const struct device *const display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 
 int16_t shape_disc_half_width(int16_t r, int16_t dy)
 {
@@ -27,7 +24,7 @@ void shape_invert_disc(int16_t cx, int16_t cy, int16_t r)
 	for (int16_t dy = -r; dy <= r; dy++) {
 		int16_t dx = shape_disc_half_width(r, dy);
 
-		cfb_invert_area(display, cx - dx, cy + dy, 2 * dx + 1, 1);
+		draw_invert(cx - dx, cy + dy, 2 * dx + 1, 1);
 	}
 }
 
@@ -40,16 +37,14 @@ void shape_invert_line(int16_t x0, int16_t y0, int16_t x1, int16_t y1)
 		int16_t x = steps ? x0 + (x1 - x0) * i / steps : x0;
 		int16_t y = steps ? y0 + (y1 - y0) * i / steps : y0;
 
-		cfb_invert_area(display, x, y, 1, 1);
+		draw_invert(x, y, 1, 1);
 	}
 }
 
 void shape_thick_circle(int16_t cx, int16_t cy, int16_t r)
 {
-	struct cfb_position center = {cx, cy};
-
-	cfb_draw_circle(display, &center, r);
-	cfb_draw_circle(display, &center, r - 1);
+	draw_circle(cx, cy, r);
+	draw_circle(cx, cy, r - 1);
 }
 
 /* Contour d'1 pixel, coins coupés en diagonale */

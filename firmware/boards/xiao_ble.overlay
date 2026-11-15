@@ -22,7 +22,7 @@
 	};
 
 	zephyr,user {
-		/* Sortie CHG du chargeur BQ25101 (aussi la LED rouge) : bas = en charge */
+		/* Sortie CHG du chargeur BQ25101 (aussi la LED de charge, verte) : bas = en charge */
 		charging-gpios = <&gpio0 17 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
 	};
 
