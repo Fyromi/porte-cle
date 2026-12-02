@@ -64,7 +64,7 @@ func (a appel) supprime() bool {
 // heure : départ prévu, à défaut arrivée prévue
 func (a appel) heure() time.Time {
 	if a.ExpectedDepartureTime.IsZero() {
-		return a.ExpectedArrivalTime
+		return a.ExpectedArrivalTime.Time
 	}
-	return a.ExpectedDepartureTime
+	return a.ExpectedDepartureTime.Time
 }

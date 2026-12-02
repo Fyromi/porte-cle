@@ -31,6 +31,22 @@ func TestPassages(t *testing.T) {
 	}
 }
 
+// Heure vide : l'heure d'arrivée sert à défaut ; un train
+// sans aucune heure est écarté, sans rendre la réponse illisible
+func TestPassagesHeureVide(t *testing.T) {
+	visites := `{"Siri":{"ServiceDelivery":{"StopMonitoringDelivery":[{"MonitoredStopVisit":[
+	{"MonitoredVehicleJourney":{"DestinationRef":{"value":"B"},"MonitoredCall":{"ExpectedDepartureTime":"","ExpectedArrivalTime":"2026-12-02T18:00:00.000Z"}}},
+	{"MonitoredVehicleJourney":{"DestinationRef":{"value":"B"},"MonitoredCall":{"ExpectedDepartureTime":"","ExpectedArrivalTime":""}}}]}]}}}`
+	c := clientTest(t, map[string]string{"/stop-monitoring": visites})
+	passages, err := c.Passages(context.Background(), valDEurope)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(passages) != 1 || !passages[0].Heure.Equal(time.Date(2026, 12, 2, 18, 0, 0, 0, time.UTC)) {
+		t.Errorf("passages : %+v", passages)
+	}
+}
+
 func TestPassagesErreurs(t *testing.T) {
 	c := clientTest(t, nil)
 	var e ErreurHTTP
