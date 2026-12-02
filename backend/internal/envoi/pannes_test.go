@@ -62,6 +62,21 @@ func TestStatutAccesIDFM(t *testing.T) {
 	}
 }
 
+// Un refus isolé (PRIM 470) puis IDFM en panne : le refus ne
+// reste pas affiché comme un souci de notre côté tant qu'IDFM est en panne
+func TestStatutAccesIsole(t *testing.T) {
+	b := nouveauBanc(paris(8, 0))
+	b.source.panne = idfm.ErreurHTTP{Code: 470}
+	b.cycle(8, 0)
+	b.source.panne = errors.New("réponse PRIM illisible")
+	b.cycleLe(paris(8, 0).Add(30 * time.Second))
+	b.cycle(8, 1)
+	b.cycleLe(paris(8, 1).Add(30 * time.Second))
+	if s := b.service.Etat().Statut; s != StatutPanneIDFM {
+		t.Errorf("refus isolé, puis panne d'IDFM : %q", s)
+	}
+}
+
 func TestStatutNuit(t *testing.T) {
 	b := nouveauBanc(paris(2, 0))
 	b.cycle(2, 0)
