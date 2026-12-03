@@ -4,6 +4,9 @@ Projet KiCad 10 : ouvrir `porte_cle.kicad_pro`.
 
 ERC 0, DRC 0, parité schéma/PCB 0.
 
+**La carte à commander est la variante `variante_dessus/`** : la même carte retournée en
+miroir (assemblage JLCPCB Économique : une seule face, le dessus).
+
 ## Choix
 
 - PCB 57 × 27 mm, **0,8 mm**, 2 couches. Écran collé sur la face avant (aucun composant
@@ -14,19 +17,28 @@ ERC 0, DRC 0, parité schéma/PCB 0.
   de la nappe, surélevée de 2,2 mm. Fils soudés sur J2 (pas de connecteur : trop haut).
 - Boutons sur la tranche du haut : SW1 Suivant, SW2 Précédent (Panasonic EVQ-PUB02K).
 - Pas de bouton reset : pour reflasher, ouvrir le dos et utiliser celui de la XIAO.
-- Connecteur de nappe Hirose FH12-24S-0.5SH(55) (LCSC C202112).
-  Les signaux de l'écran sortent par la gauche du connecteur (éventail + vias). Repliée, la broche
-  1 de la nappe arrive sur la pastille 24 du connecteur (pastille k = broche 25-k).
+- Connecteur de nappe **Jushuo AFC24-S24FIA-00** (LCSC C262683) : contacts **des deux
+  côtés**, insertion par l'avant, clapet à l'arrière, 2,0 mm de haut. Empreinte faite
+  d'après la fiche Jushuo (`lib/porte_cle.pretty`). La nappe entre comme elle arrive
+  (« FPC-A002 » à l'opposé du PCB) et touche les contacts du haut.
+  Pastilles au même endroit que le FH12 : repliée, la broche 1 de la nappe arrive sur la
+  pastille 24 (pastille k = broche 25-k), en haut (y = 107,55). Entrée de la nappe à
+  x = 108,5, butée à 110,6 (la nappe repliée finit vers 110,8 : elle bombe à peine).
+- Sérigraphie du dos : référence à côté de chaque composant,
+  rôle des points de test (TP1 3V3, TP2 GND, TP3 VBAT, TP4 BUSY), des boutons, de J1 et
+  J2, « haute tension écran », et « Belo » au milieu.
 - Convertisseur haute tension : schéma de référence de la fiche Good Display GDEY0213B74.
 
 ## Commande JLCPCB
 
-- Fichiers : `fab/porte_cle_gerbers.zip`, `fab/porte_cle_bom.csv`, `fab/porte_cle_cpl.csv`.
-- PCB : 2 couches, épaisseur **0,8 mm**, finition **ENIG** (pastilles plates : pas de
-  0,5 mm et pastilles crénelées), couleur au choix.
-- Assemblage (PCBA) : face **Bottom** uniquement. La XIAO est une pièce
-  « étendue » : JLCPCB la fournit et la soude.
-- Dans l'aperçu de placement de JLCPCB, vérifier l'orientation de : D1-D3 (barre
-  de cathode), Q1 (broche 1), J1 (clapet vers le bord gauche vu de face, donc vers la
-  nappe), U1 (USB-C dans l'encoche). Comparer avec `out/render_dos.png`.
+- Fichiers (variante) : `variante_dessus/fab/COMMANDE_porte_cle_DESSUS_gerbers.zip`,
+  `..._bom.csv`, `..._cpl.csv`.
+- Réglages : 5 PCB dont 2 assemblés (PCBA **Économique**, face **Top**), 0,8 mm, HASL sans
+  plomb, trous d'outillage H1/H2.
+- Dans l'aperçu de placement de JLCPCB, vérifier : J1 (**fente d'entrée de la nappe
+  vers le bord de la carte côté écran replié, clapet noir vers la XIAO**), D1-D3 (barre
+  de cathode), Q1 (broche 1), U1 (USB-C dans l'encoche). Comparer avec `out/render_dos.png`
+  (vu du dos).
 - Le stock affiché par JLCPCB fait foi. Bobine de secours : SMNR3015-470MT.
+- J1, SW1 et SW2 sont à tourner de 180° dans l'aperçu (poussoirs vers le bord, clapet
+  de J1 vers l'intérieur).

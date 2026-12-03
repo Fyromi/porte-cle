@@ -26,7 +26,7 @@
 (symbol "EPD_GDEY0213B74_FPC" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27))))
  (property "Value" "GDEY0213B74" (at 0 0 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "porte_cle:Jushuo_AFC24-S24FIA-00_1x24-1MP_P0.50mm_Horizontal" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
  (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
  (property "Description" "Nappe 24 broches 0,5 mm de l'écran e-paper 2.13\" SSD1680 (GDEY0213B74 / Waveshare V4)" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
  (symbol "EPD_GDEY0213B74_FPC_0_1" (rectangle (start -12.7 17.78) (end 12.7 -17.78) (stroke (width 0.254) (type default)) (fill (type background))))
