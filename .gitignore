@@ -9,3 +9,6 @@ data/
 
 # Réglages personnels de l'éditeur
 .vscode/
+
+# Build du firmware (west build -p -b xiao_ble firmware, depuis la racine)
+build/
