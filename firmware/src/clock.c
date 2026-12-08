@@ -5,7 +5,7 @@
 #include <zephyr/kernel.h>
 
 /* Un message en retard de plus d'une minute ne fait pas reculer l'horloge */
-#define MAX_LATE_SEC 60
+#define MAX_LATE_SEC 60 // au-delà, c'est une vieille notif restée sur l'iPhone
 
 /* Heure du jour (en ms) = base_ms + temps écoulé depuis base_uptime_ms */
 static int64_t base_ms;

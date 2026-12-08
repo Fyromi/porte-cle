@@ -6,10 +6,10 @@
 #include <zephyr/kernel.h>
 
 /* La sortie CHG peut hésiter au branchement : on attend qu'elle soit stable */
-#define SETTLE_TIME K_SECONDS(2)
+#define SETTLE_TIME K_SECONDS(2) // assez pour que CHG se calme après le branchement
 
 /* Pendant la charge : délai entre deux vérifications que l'USB est toujours là */
-#define USB_CHECK_PERIOD K_SECONDS(5)
+#define USB_CHECK_PERIOD K_SECONDS(5) // vérification gratuite, et seulement pendant la charge
 
 static const struct gpio_dt_spec chg = GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), charging_gpios);
 

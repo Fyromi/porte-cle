@@ -68,7 +68,7 @@ static const struct phone_link_cb link_cb = {
 };
 
 /* Les deux boutons tenus ensemble pendant ce temps : oublier l'iPhone */
-#define FORGET_HOLD K_SECONDS(5)
+#define FORGET_HOLD K_SECONDS(5) // assez long pour ne pas le faire par erreur
 
 static void forget_handler(struct k_work *work)
 {

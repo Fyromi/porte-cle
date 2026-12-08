@@ -17,7 +17,7 @@
 #include "ancs_client.h"
 
 /* Une notification en attente par panneau (25 au plus), plus celles des autres apps */
-#define ANCS_QUEUE_SIZE 48
+#define ANCS_QUEUE_SIZE 48 // 25 panneaux, et de la marge pour les autres apps
 
 void ancs_queue_clear(void);
 

@@ -11,11 +11,11 @@ LOG_MODULE_REGISTER(advertising, CONFIG_APP_LOG_LEVEL);
 #define DEVICE_NAME_LEN (sizeof(DEVICE_NAME) - 1)
 
 /* Intervalles en unités de 0,625 ms, valeurs conseillées par Apple */
-#define FAST_INTERVAL 32   /* 20 ms */
-#define SLOW_INTERVAL 1636 /* 1022,5 ms */
+#define FAST_INTERVAL 32   // 20 ms : l'iPhone retrouve le porte-clé tout de suite
+#define SLOW_INTERVAL 1636 // 1022,5 ms : un des intervalles lents qu'Apple recommande
 
-#define FAST_DURATION K_SECONDS(30)
-#define RETRY_DELAY   K_SECONDS(1)
+#define FAST_DURATION K_SECONDS(30) // Apple conseille 30 s en rapide avant de ralentir
+#define RETRY_DELAY   K_SECONDS(1) // le temps que l'ancienne connexion soit libérée
 
 /* L'annonce indique qu'on cherche le service ANCS de l'iPhone */
 static const struct bt_data ad[] = {

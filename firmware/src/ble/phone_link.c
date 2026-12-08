@@ -16,7 +16,7 @@
 LOG_MODULE_REGISTER(phone_link, CONFIG_APP_LOG_LEVEL);
 
 /* Attente entre le chiffrement de la liaison et la recherche des services de l'iPhone */
-#define DISCOVERY_DELAY K_SECONDS(10)
+#define DISCOVERY_DELAY K_SECONDS(10) // je crois que l'iPhone a fini de s'installer au bout de 10 s
 
 static struct k_work_delayable discovery_work;
 static atomic_ptr_t discovery_conn; /* connexion en attente de la recherche */

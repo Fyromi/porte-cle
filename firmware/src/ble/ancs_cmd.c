@@ -7,7 +7,7 @@
 LOG_MODULE_REGISTER(ancs_cmd, CONFIG_APP_LOG_LEVEL);
 
 /* Sans réponse de l'iPhone après ce délai, la commande est considérée perdue */
-#define COMMAND_TIMEOUT K_SECONDS(2)
+#define COMMAND_TIMEOUT K_SECONDS(2) // l'iPhone répond bien plus vite d'habitude
 
 enum command {
 	CMD_NONE,

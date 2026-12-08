@@ -4,7 +4,7 @@ menu "Application"
 
 config APP_PAYLOAD_MAX_LEN
 	int "Taille max d'un message reçu de l'iPhone (octets)"
-	default 256
+	default 256 # iOS coupe le texte des notifications vers 256 caractères
 	range 64 2048
 	help
 	  iOS coupe le texte d'une notification vers 256 caractères. Un
@@ -12,7 +12,7 @@ config APP_PAYLOAD_MAX_LEN
 
 config APP_FULL_REFRESH_EVERY
 	int "Rafraîchissement complet de l'écran toutes les N mises à jour"
-	default 15
+	default 15 # ~15 min entre deux complets : peu de traces, peu de flashs
 	help
 	  Les autres mises à jour sont partielles (plus rapides, sans
 	  clignotement). Un rafraîchissement complet efface les traces.
@@ -21,7 +21,7 @@ config APP_FULL_REFRESH_EVERY
 
 config APP_NIGHT_START
 	int "Début de la nuit (HHMM, 0 = 00:00)"
-	default 0
+	default 0 # minuit
 	range 0 2359
 	help
 	  La nuit, l'écran affiche "Bonne nuit" et n'est plus rafraîchi, et le
@@ -31,12 +31,12 @@ config APP_NIGHT_START
 
 config APP_NIGHT_END
 	int "Fin de la nuit (HHMM, 600 = 06:00)"
-	default 600
+	default 600 # 6 h ; le serveur reprend à 05:59 pour des horaires à jour
 	range 0 2359
 
 config APP_STALE_TIMEOUT_SEC
 	int "Données considérées comme périmées après (secondes)"
-	default 420
+	default 420 # 7 min : le serveur envoie au moins toutes les 5 min, plus 2 min de marge
 	help
 	  Le serveur envoie un message dès que les horaires changent, et au
 	  moins toutes les 5 min. Sans message pendant ce délai (7 min), le
@@ -52,7 +52,7 @@ menu "Client ANCS (copie modifiée du SDK, lib/ancs_client)"
 
 config APP_ANCS_CP_BUFF_SIZE
 	int "Taille du tampon d'envoi du Control Point"
-	default 160
+	default 160 # valeur du SDK, largement assez pour nos commandes
 	range 20 65535
 
 module = APP_ANCS

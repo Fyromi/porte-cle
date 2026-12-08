@@ -25,11 +25,11 @@
 
 #define TRANSIT_PREFIX "PC3;"
 
-#define TRANSIT_MAX_BOARDS       25
-#define TRANSIT_MAX_DEPARTURES 6
-#define TRANSIT_LINE_LEN       7
-#define TRANSIT_STOP_LEN       25
-#define TRANSIT_DIR_LEN        25
+#define TRANSIT_MAX_BOARDS       25 // assez pour tous les trajets, mémoire réservée d'avance
+#define TRANSIT_MAX_DEPARTURES 6 // le serveur renvoie la suite quand il n'en reste que 2
+#define TRANSIT_LINE_LEN       7 // « RER A », « M14 » : 6 caractères et la fin de chaîne
+#define TRANSIT_STOP_LEN       25 // 24 caractères, la largeur de l'écran en petite police
+#define TRANSIT_DIR_LEN        25 // pareil que l'arrêt
 
 /* Valeur de transit_next_minutes() quand il n'y a pas de passage connu */
 #define TRANSIT_NO_DEPARTURE (-1)

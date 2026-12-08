@@ -13,7 +13,7 @@ LOG_MODULE_REGISTER(battery, CONFIG_APP_LOG_LEVEL);
 
 /* Deuxième mesure du jour (HHMM) : milieu de la journée active, de 06:00 à 00:00 ;
  * la première est à la fin de la nuit */
-#define AFTERNOON 1500
+#define AFTERNOON 1500 // 15 h : à mi-chemin entre 6 h et minuit
 
 static const struct device *const vbatt = DEVICE_DT_GET(DT_NODELABEL(vbatt));
 
