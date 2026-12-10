@@ -6,7 +6,7 @@
 
 #include <zephyr/sys/util.h>
 
-#define BATTERY_TERMINAL_ROWS 3
+#define BATTERY_TERMINAL_ROWS 3 // la borne + de la pile
 
 void icon_no_bluetooth(int16_t x, int16_t y)
 {
@@ -32,10 +32,10 @@ static const struct {
 	int8_t r;
 } cloud_discs[] = {{6, 9, 5}, {11, 6, 6}, {16, 9, 4}};
 
-#define CLOUD_ROWS       15
-#define CLOUD_BASE_ROW   9
-#define CLOUD_BASE_LEFT  6
-#define CLOUD_BASE_RIGHT 16
+#define CLOUD_ROWS       15 // le nuage fait 15 px de haut
+#define CLOUD_BASE_ROW   9 // à partir d'ici, une base plate sous les disques
+#define CLOUD_BASE_LEFT  6 // du centre du premier disque...
+#define CLOUD_BASE_RIGHT 16 // ... au centre du dernier
 
 /* Nuage plein, ligne de pixels par ligne de pixels */
 static void fill_cloud(int16_t x, int16_t y)

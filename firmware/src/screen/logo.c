@@ -7,7 +7,7 @@
 #include <string.h>
 
 #define LOGO_RADIUS  (LOGO_HEIGHT / 2)
-#define BOX_PADDING  5
+#define BOX_PADDING  5 // un peu d'air entre le texte et le cadre du logo
 
 enum line_kind {
 	LINE_METRO,

@@ -8,10 +8,10 @@
 
 #include <stdio.h>
 
-#define LOGO_CENTER_Y 14
-#define HEADER_LINE_Y 30
-#define DEPARTURE_Y   50
-#define UNIT_GAP      6
+#define LOGO_CENTER_Y 14 // le logo (25 px) centré dans l'en-tête
+#define HEADER_LINE_Y 30 // juste sous le logo
+#define DEPARTURE_Y   50 // à peu près centré entre l'en-tête et le bas
+#define UNIT_GAP      6 // espace entre le nombre et « min »
 
 static void draw_header(const struct transit_board *board, int16_t width)
 {

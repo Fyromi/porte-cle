@@ -5,9 +5,9 @@
 
 #include <stdio.h>
 
-#define TITLE_Y    30
-#define SUBTITLE_Y 80
-#define ALONE_Y    45
+#define TITLE_Y    30 // laisse la place à une ou deux lignes dessous
+#define SUBTITLE_Y 80 // sous un titre en grande police, avec de l'air
+#define ALONE_Y    45 // (122 - 32) / 2 : une ligne seule, centrée en hauteur
 
 void notice_waiting(bool empty_list, bool connected, int16_t width)
 {

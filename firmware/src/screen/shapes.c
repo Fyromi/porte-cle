@@ -5,7 +5,7 @@
 
 #include <zephyr/sys/util.h>
 
-#define CORNER_RADIUS 3
+#define CORNER_RADIUS 3 // à cette taille, 3 px suffisent pour avoir l'air arrondi
 
 int16_t shape_disc_half_width(int16_t r, int16_t dy)
 {

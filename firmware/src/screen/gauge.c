@@ -2,7 +2,7 @@
 #include "draw.h"
 #include "icons.h"
 
-#define BATTERY_LOW 5
+#define BATTERY_LOW 5 // en dessous, la tension chute vite : il est temps de recharger
 
 void gauge_draw_battery(int8_t percent, int16_t x, int16_t top, int16_t bottom)
 {
