@@ -5,7 +5,7 @@ import { appel } from "./api.js";
 import { annoncer } from "./message.js";
 import { enNuit } from "./statut.js";
 
-export const MAX_FAVORIS = 25;
+export const MAX_FAVORIS = 25; // la limite du porte-clé, comme côté serveur
 
 let liste = [];
 const abonnes = [];

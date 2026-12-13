@@ -5,10 +5,10 @@ package favoris
 // Limites imposées par le porte-clé (mémoire réservée à l'avance, polices de
 // l'écran, format PC3).
 const (
-	MaxFavoris   = 25
-	MaxLigne     = 6
-	MaxArret     = 24
-	MaxDirection = 24
+	MaxFavoris   = 25 // la mémoire du porte-clé est réservée pour 25 panneaux
+	MaxLigne     = 6  // « RER A », « M14 » : ça tient dans le logo
+	MaxArret     = 24 // la largeur de l'écran en petite police
+	MaxDirection = 24 // pareil que l'arrêt
 )
 
 // SourceIDFM : temps réel d'Île-de-France Mobilités (PRIM)

@@ -7,11 +7,11 @@ import { annoncer } from "../message.js";
 import { enNuit } from "../statut.js";
 import { surClic, montrerEnvoi, montrerResultat, retablir } from "./bouton-synchro.js";
 
-const DUREE_RESULTAT = 5000; // ms
+const DUREE_RESULTAT = 5000; // ms : le temps de lire « Envoyé à HH:MM »
 // L'envoi est vérifié chaque seconde, 45 s au plus : il part en 1 à 2 s, ou
 // jusqu'à 10 s plus tard si une place vient de servir
-const INTERVALLE = 1000; // ms
-const DUREE_MAX = 45000; // ms
+const INTERVALLE = 1000; // ms : l'envoi part en 1 à 2 s, chaque seconde suffit
+const DUREE_MAX = 45000; // ms : même délai max que l'appel à bark-server
 
 export function initialiserSynchro() {
   surClic(synchroniser);
