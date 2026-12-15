@@ -23,15 +23,7 @@ flowchart LR
   standard d'iOS pour les accessoires, les efface, et calcule lui-même le
   temps restant avant chaque passage. Pas d'app iOS à écrire.
 
-```
-+--------------------------------------------+
-| (1)  Chateau de Vincennes                  |
-|============================================|
-|      2 min          |      6 min           |
-|                                            |
-| Nation                             17:18   |
-+--------------------------------------------+
-```
+![L'écran du porte-clé](ecran.png)
 
 ## Le dépôt
 
