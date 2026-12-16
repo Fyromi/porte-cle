@@ -1,7 +1,7 @@
 (kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0")
 (uuid "58aaa727-5a99-4c85-bc55-bbe04c135759")
 (paper "A3")
-(title_block (title "Porte-clé horaires") (date "2026-11-05") (rev "0.1") (comment 1 "XIAO nRF52840 + e-paper 2.13 nu (GDEY0213B74 / SSD1680)"))
+(title_block (title "Porte-clé horaires") (date "2026-12-03") (rev "0.2") (comment 1 "XIAO nRF52840 + e-paper 2.13 nu (GDEY0213B74 / SSD1680)"))
 (lib_symbols
 (symbol "porte_cle:XIAO_nRF52840_SMD" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))

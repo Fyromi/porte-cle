@@ -1,4 +1,0 @@
-(sym_lib_table
-  (version 7)
-  (lib (name "porte_cle")(type "KiCad")(uri "${KIPRJMOD}/lib/porte_cle.kicad_sym")(options "")(descr "Symboles du porte-clé"))
-)
