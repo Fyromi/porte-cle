@@ -67,20 +67,49 @@ static const struct phone_link_cb link_cb = {
 	.time = on_phone_time,
 };
 
-/* Les deux boutons tenus ensemble pendant ce temps : oublier l'iPhone */
-#define FORGET_HOLD K_SECONDS(5) // assez long pour ne pas le faire par erreur
+/*
+ * Les deux boutons ensemble : relâchés après RESTART_HOLD_MS, le porte-clé
+ * redémarre ; tenus FORGET_HOLD_MS, il oublie l'iPhone (et le relâchement qui
+ * suit ne redémarre pas).
+ */
+#define RESTART_HOLD_MS 3000  // assez long pour ne pas redémarrer par erreur
+#define FORGET_HOLD_MS  10000 // bien plus long que le redémarrage : pas de confusion
+
+static atomic_t forget_sent;
 
 static void forget_handler(struct k_work *work)
 {
+	atomic_set(&forget_sent, true);
 	events_post(EVT_FORGET);
 }
 static K_WORK_DELAYABLE_DEFINE(forget_work, forget_handler);
 
-/* Thread input : suit l'état des deux boutons, lance ou annule l'attente */
+/* Thread input : les deux boutons viennent d'être enfoncés ensemble */
+static void both_pressed(int64_t *since)
+{
+	*since = k_uptime_get();
+	atomic_set(&forget_sent, false);
+	k_work_reschedule(&forget_work, K_MSEC(FORGET_HOLD_MS));
+}
+
+/* Thread input : l'un des deux vient d'être relâché après un appui commun */
+static void both_released(int64_t since)
+{
+	int64_t held = k_uptime_get() - since;
+
+	k_work_cancel_delayable(&forget_work);
+	if (!atomic_get(&forget_sent) && held >= RESTART_HOLD_MS && held < FORGET_HOLD_MS) {
+		events_post(EVT_RESTART);
+	}
+}
+
+/* Thread input : suit l'état des deux boutons */
 static void track_both_buttons(uint16_t code, bool down)
 {
 	static bool next_down;
 	static bool prev_down;
+	static bool both;
+	static int64_t both_since;
 
 	if (code == INPUT_KEY_RIGHT) {
 		next_down = down;
@@ -88,10 +117,12 @@ static void track_both_buttons(uint16_t code, bool down)
 		prev_down = down;
 	}
 
-	if (next_down && prev_down) {
-		k_work_reschedule(&forget_work, FORGET_HOLD);
-	} else {
-		k_work_cancel_delayable(&forget_work);
+	if (next_down && prev_down && !both) {
+		both = true;
+		both_pressed(&both_since);
+	} else if (!(next_down && prev_down) && both) {
+		both = false;
+		both_released(both_since);
 	}
 }
 

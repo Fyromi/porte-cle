@@ -11,7 +11,7 @@
 /* La nuit, un appui sur un bouton affiche les horaires pendant ce temps */
 #define NIGHT_PEEK_MS (60 * 1000) // une minute pour jeter un œil, puis l'écran se fige à nouveau
 
-/* Durée de la confirmation « Appairage efface » */
+/* Durée de la confirmation « Appairage en cours » */
 #define FORGOTTEN_SHOW_MS (15 * 1000) // le temps de lire le message
 
 static int64_t last_data_ms;

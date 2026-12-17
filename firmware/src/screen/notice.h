@@ -19,7 +19,7 @@ void notice_waiting(bool empty_list, bool connected, int16_t width);
 /* "En charge" */
 void notice_charging(int16_t width);
 
-/* "Appairage efface", et quoi faire sur l'iPhone */
+/* "Appairage en cours" : l'iPhone vient d'être oublié */
 void notice_forgotten(int16_t width);
 
 /* "Bonne nuit" et l'heure de reprise (CONFIG_APP_NIGHT_END) */

@@ -8,6 +8,8 @@
 #define TITLE_Y    30 // laisse la place à une ou deux lignes dessous
 #define SUBTITLE_Y 80 // sous un titre en grande police, avec de l'air
 #define ALONE_Y    45 // (122 - 32) / 2 : une ligne seule, centrée en hauteur
+#define PAIR_Y     26 // (122 - 70) / 2 : deux lignes en grande police, centrées en hauteur
+#define PAIR_GAP   38 // hauteur de la grande police (32) plus un peu d'air
 
 void notice_waiting(bool empty_list, bool connected, int16_t width)
 {
@@ -28,9 +30,8 @@ void notice_charging(int16_t width)
 
 void notice_forgotten(int16_t width)
 {
-	draw_text_centered(FONT_BIG, "Appairage", width / 2, TITLE_Y - 10);
-	draw_text_centered(FONT_SMALL, "efface. Sur l'iPhone :", width / 2, SUBTITLE_Y - 18);
-	draw_text_centered(FONT_SMALL, "oublier PorteCle", width / 2, SUBTITLE_Y);
+	draw_text_centered(FONT_BIG, "Appairage", width / 2, PAIR_Y);
+	draw_text_centered(FONT_BIG, "en cours", width / 2, PAIR_Y + PAIR_GAP);
 }
 
 /* Nuit : rien ne change jusqu'au matin, donc ni heure ni minutes */

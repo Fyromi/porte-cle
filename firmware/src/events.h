@@ -9,13 +9,14 @@
 #include <zephyr/kernel.h>
 
 enum app_event {
-	EVT_DATA,   /* nouveaux horaires reçus */
-	EVT_NEXT,   /* bouton : panneau suivant */
-	EVT_PREV,   /* bouton : panneau précédent */
-	EVT_LINK,   /* iPhone connecté / déconnecté */
-	EVT_TIME,   /* heure reçue de l'iPhone */
-	EVT_CHARGE, /* début ou fin de la recharge */
-	EVT_FORGET, /* les deux boutons tenus 5 s : oublier l'iPhone */
+	EVT_DATA,    /* nouveaux horaires reçus */
+	EVT_NEXT,    /* bouton : panneau suivant */
+	EVT_PREV,    /* bouton : panneau précédent */
+	EVT_LINK,    /* iPhone connecté / déconnecté */
+	EVT_TIME,    /* heure reçue de l'iPhone */
+	EVT_CHARGE,  /* début ou fin de la recharge */
+	EVT_FORGET,  /* les deux boutons tenus 10 s : oublier l'iPhone */
+	EVT_RESTART, /* les deux boutons tenus 3 s puis relâchés : redémarrer */
 };
 
 void events_post(enum app_event evt);

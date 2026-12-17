@@ -10,6 +10,7 @@
 
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/sys/reboot.h>
 
 #include "clock.h"
 #include "events.h"
@@ -66,6 +67,10 @@ static void handle_event(enum app_event evt)
 		break;
 	case EVT_FORGET:
 		on_forget();
+		break;
+	case EVT_RESTART:
+		LOG_INF("Redemarrage demande");
+		sys_reboot(SYS_REBOOT_COLD);
 		break;
 	case EVT_LINK: /* rien à faire : view_build() lit l'état de la liaison */
 		break;
