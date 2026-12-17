@@ -6,7 +6,7 @@
 #include <zephyr/kernel.h>
 
 /* La sortie CHG peut hésiter au branchement : on attend qu'elle soit stable */
-#define SETTLE_TIME K_SECONDS(2) // assez pour que CHG se calme après le branchement
+#define SETTLE_TIME K_MSEC(500) // le temps que CHG se stabilise après le branchement
 
 /* Pendant la charge : délai entre deux vérifications que l'USB est toujours là */
 #define USB_CHECK_PERIOD K_SECONDS(5) // vérification gratuite, et seulement pendant la charge
