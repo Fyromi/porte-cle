@@ -58,26 +58,40 @@ firmware/
 
 Boutons entre la broche et GND : suivant sur D4, précédent sur D5.
 Batterie LiPo sur les pastilles BAT+ / BAT- sous la XIAO.
-
 ## Installer le SDK
 
-Avec VS Code : extension « nRF Connect for VS Code », puis *Manage SDKs* →
-*Install SDK* → **v3.4.1**.
+Avec VS Code / VSCodium : extension « nRF Connect for VS Code », puis
+*Manage SDKs* → *Install SDK* → **v3.4.3**.
 
 En ligne de commande, avec nRF Util (à télécharger sur le site de Nordic) :
 
 ```bash
 nrfutil install sdk-manager
-nrfutil sdk-manager install v3.4.1
+nrfutil sdk-manager install v3.4.3
 ```
 
 ## Compiler
 
+### Avec VS Code / VSCodium
+
+Panneau nRF Connect → *Applications* → `firmware` → *Add build configuration* :
+
+- SDK et toolchain : **v3.4.3**
+- Board target : filtre **All**, puis `xiao_ble/nrf52840`
+- *Generate and Build*
+
+Résultat : `firmware/build/firmware/zephyr/zephyr.uf2`.
+
+### En ligne de commande
+
+Nécessite nRF Util dans le PATH. Celui de l'extension n'est pas accessible
+depuis un terminal normal.
+
 Depuis la racine du dépôt :
 
 ```bash
-nrfutil sdk-manager toolchain launch --ncs-version v3.4.1 --shell
-source ~/ncs/v3.4.1/zephyr/zephyr-env.sh
+nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 --shell
+source ~/ncs/v3.4.3/zephyr/zephyr-env.sh
 west build -p -b xiao_ble firmware
 ```
 
@@ -87,7 +101,7 @@ Résultat : `build/firmware/zephyr/zephyr.uf2`.
 
 1. Brancher la XIAO en USB-C.
 2. Appuyer deux fois rapidement sur son bouton reset : un disque USB
-   apparaît (souvent `XIAO-SENSE`).
+   apparaît.
 3. Copier le firmware dessus :
 
    ```bash
