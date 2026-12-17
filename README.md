@@ -21,16 +21,19 @@ flowchart LR
   notifications silencieuses : ni bannière ni son sur l'iPhone.
 - Le **porte-clé** lit ces notifications en Bluetooth avec ANCS, le service
   standard d'iOS pour les accessoires, les efface, et calcule lui-même le
-  temps restant avant chaque passage. Pas d'app iOS à écrire.
+  temps restant avant chaque passage.
+- La **page web** sert à choisir et ordonner les panneaux affichés.
 
 ![L'écran du porte-clé](ecran.png)
 
 ## Le dépôt
 
-```
-backend/        serveur Go : temps réel IDFM, règles d'envoi, envoi à Bark, API de la page
-frontend/       page web (web app pour l'iPhone) pour choisir et ordonner les panneaux
-deploy/         docker-compose générique et modèle de .env
-firmware/       firmware du porte-clé (Zephyr, nRF Connect SDK)
-materiel/pcb/   projet KiCad : schéma, PCB, bibliothèques, fichiers de fabrication
-```
+| Dossier | Contenu |
+|---|---|
+| [firmware/](firmware/) | firmware du porte-clé (Zephyr, nRF Connect SDK) |
+| [backend/](backend/) | serveur Go : temps réel IDFM, envoi à Bark, API de la page |
+| [frontend/](frontend/) | page web pour choisir les panneaux, servie par le backend |
+| [deploy/](deploy/) | docker-compose et modèle de `.env` |
+| [materiel/pcb/](materiel/pcb/) | projet KiCad : schéma, PCB, fichiers de fabrication |
+
+Chaque dossier a son README.
