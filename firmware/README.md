@@ -1,6 +1,6 @@
 # Firmware
 
-Application Zephyr (nRF Connect SDK v3.4.1) pour la Seeed XIAO nRF52840.
+Application Zephyr (nRF Connect SDK v3.4.3) pour la Seeed XIAO nRF52840.
 
 ## En bref
 
@@ -58,6 +58,9 @@ firmware/
 
 Boutons entre la broche et GND : suivant sur D4, précédent sur D5.
 Batterie LiPo sur les pastilles BAT+ / BAT- sous la XIAO.
+
+Le PCB (`materiel/pcb/`) relie l'écran et les boutons aux mêmes broches ; seul
+l'écran change (GDEY0213B74 sur nappe, au lieu du module Waveshare).
 ## Installer le SDK
 
 Avec VS Code / VSCodium : extension « nRF Connect for VS Code », puis

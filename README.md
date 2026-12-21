@@ -26,6 +26,17 @@ flowchart LR
 
 ![L'écran du porte-clé](ecran.png)
 
+## Mise en route
+
+1. **bark-server** joignable depuis le backend (le compose du dépôt ne lance
+   que le backend).
+2. **iPhone** : app Bark reliée au bark-server ; noter sa clé d'appareil.
+3. **Backend** : remplir `deploy/.env` (jeton PRIM, clé Bark, `BARK_URL`), puis
+   lancer (voir [backend/README.md](backend/README.md), « Déployer »).
+4. **Porte-clé** : flasher, puis appairer l'iPhone (voir
+   [firmware/README.md](firmware/README.md)).
+5. **Page web** : choisir les panneaux.
+
 ## Le dépôt
 
 | Dossier | Contenu |
