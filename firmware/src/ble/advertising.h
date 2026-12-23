@@ -17,4 +17,7 @@ void advertising_start(void);
 /* Connecté : l'annonce s'arrête d'elle-même, on annule les relances */
 void advertising_connected(void);
 
+/* Relance l'annonce sans changer de mode (objet connexion libéré) */
+void advertising_resume(void);
+
 #endif /* ADVERTISING_H_ */

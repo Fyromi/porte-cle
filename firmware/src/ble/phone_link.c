@@ -105,7 +105,7 @@ static void le_param_updated(struct bt_conn *conn, uint16_t interval, uint16_t l
 /* L'objet connexion est libéré : on peut se ré-annoncer */
 static void recycled(void)
 {
-	advertising_start();
+	advertising_resume();
 }
 
 BT_CONN_CB_DEFINE(conn_callbacks) = {

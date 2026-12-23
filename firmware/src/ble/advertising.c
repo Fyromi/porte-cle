@@ -82,6 +82,12 @@ void advertising_start(void)
 	k_work_reschedule(&start_work, K_NO_WAIT);
 }
 
+/* Relance l'annonce dans le mode en cours (rapide ou lent) */
+void advertising_resume(void)
+{
+	k_work_reschedule(&start_work, K_NO_WAIT);
+}
+
 void advertising_connected(void)
 {
 	atomic_set(&connected, true);
