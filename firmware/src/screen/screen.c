@@ -19,7 +19,7 @@
 
 LOG_MODULE_REGISTER(screen, CONFIG_APP_LOG_LEVEL);
 
-static const struct device *const display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
+static const struct device *const display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display)); // Display est une valeur static a ton module, c'est de bonne pratique d'ajouter le nom du module devant le nom de la variable pour eviter les incomprehensions
 
 /* Résumé du dernier écran affiché, pour ne pas rafraîchir pour rien */
 static char last_frame[128];
@@ -68,7 +68,7 @@ static int send_frame(bool full)
 		display_blanking_off(display);
 	}
 
-	return err;
+	return err; // pourquoi tu ne geres pas les erreurs des deux autres fonctions ?
 }
 
 static int refresh(void)
@@ -114,7 +114,7 @@ int screen_render(const struct screen_view *view)
 static int set_pixel_format(void)
 {
 	if (display_set_pixel_format(display, PIXEL_FORMAT_MONO10) == 0 ||
-	    display_set_pixel_format(display, PIXEL_FORMAT_MONO01) == 0) {
+	    display_set_pixel_format(display, PIXEL_FORMAT_MONO01) == 0) { // pense a bien mettre des parenthese pour eviter les erreurs, pour que ca soit plus lisible et plus facile à maintenir.
 		return 0;
 	}
 
@@ -123,10 +123,12 @@ static int set_pixel_format(void)
 
 int screen_init(void)
 {
-	int err;
+	int err; // en embarqué on vomis sur ceux qui utilisent les int. Ca signifie simplement que tu ne geres pas bien ton systeme et qu'en plus tu prends le risque d'avoir un comportement different en changeant d'architecture de micro d'un 32bits à un 16 bits.
 
-	if (!device_is_ready(display)) {
-		return -ENODEV;
+	// Faire un appel de fonction dans une condition n'est pas une bonne pratique. Il vaut mieux faire l'appel de fonction avant la condition et ensuite tester le résultat. Cela rend le code plus lisible et plus facile à déboguer. Pareil pour le jour ou tu souhaite maintenir ton code ou le faire evoluer en reutilisant le retour de la fonction ailleurs.
+	if (!device_is_ready(display)) { // dans ta condition prend la bonne habitude d'etre explicite et de ne pas mettre juste un ! mais plutot device_is_ready(display) == false ou device_is_ready(display) != true. C'est plus lisible et plus clair pour les autres développeurs qui liront ton code.
+		return -ENODEV; // tu te prends la tête avec ton nombre negatif a plusieurs niveau de 1 c'est compliqué pour le micro de gerer les negatifs et de deux si tu veux qu'il soit negatif defini le ainsi dans le define
+		// C'est pas de bonne pratique de faire des retours en plein milieu de la fonction. Pour des histoires de securité que je pourrais t'expliquer si tu veux plus tard. Le mieux est d'enregistrer le code d'erreur dans une variable et de faire un seul return à la fin de la fonction. Cela rend le code plus lisible et plus facile à maintenir.
 	}
 
 	err = set_pixel_format();

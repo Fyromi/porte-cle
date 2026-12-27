@@ -85,11 +85,11 @@ static int measure_mv(void)
 
 int8_t battery_percent(void)
 {
-	int32_t minute = clock_now() / 60;
+	int32_t minute = clock_now() / 60; // mauvaise gestion de l'heure ici, ton module devrait completement en etre independant et avoir sa propre gestion du temps.
 	int mv;
 
-	if (!measure_due(minute)) {
-		return percent;
+	if (!measure_due(minute)) { // une state machine interne a ce module ameliorerait la gestion de ton module battery
+		return percent; // pas de return au milieu de la fonction
 	}
 
 	measured_minute = minute;
@@ -100,6 +100,7 @@ int8_t battery_percent(void)
 		LOG_INF("Batterie : %d mV, %d %%", mv, percent);
 		bt_bas_set_battery_level(percent);
 	}
+	// heu il se passe quoi en cas de mv < 0 ? tu acceptes la condition sans rien faire ? Si ca arrive c'est qu'il y a un probleme, hardware, software ou autre mais qui necessite une attention particuliere.
 
 	return percent;
 }

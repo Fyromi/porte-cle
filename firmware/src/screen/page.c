@@ -95,6 +95,7 @@ static void draw_departures(const struct screen_view *view, int16_t width)
 
 enum page_kind page_kind(const struct screen_view *view)
 {
+	// Je vois une limitation au pages que tu charges ici, je peux ne pas avoir mon telephone connecté (plus de batterie) mais souhaite tout de même voir les dernieres horaires chargées sur mon ecran.
 	if (view->charging) {
 		return PAGE_CHARGING;
 	}

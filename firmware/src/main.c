@@ -96,11 +96,13 @@ static void start(void)
 		LOG_ERR("Écran indisponible (err %d)", err);
 	}
 
+	// je l'ai deja evoqué mais en gros si le screen init fail tu ne fais aucune action pour le gérer et en plus tu continues à faire tourner ton programme alors que l'écran est indisponible. Se qui pourrait conduire a des crashs ou des comportements indésirables. Il faut soit arrêter le programme soit faire un fallback pour continuer à fonctionner sans écran.
 	err = charger_init();
 	if (err) {
 		LOG_ERR("État du chargeur illisible (err %d)", err);
 	}
 
+	// Pareil pour l'état du chargeur et la fonction en dessous
 	err = inputs_init();
 	if (err) {
 		LOG_ERR("Bluetooth indisponible (err %d)", err);
@@ -116,7 +118,7 @@ int main(void)
 	while (1) {
 		render();
 		if (events_wait(&evt, K_MSEC(clock_ms_to_next_minute())) == 0) {
-			handle_event(evt);
+			handle_event(evt); // ton main ne devrais pas gerer les events ou autres, il devrais juste schduler chacun de tes modules et chacun de tes modules devrais gerer ses propres events. Ton main ne devrais pas etre un gros switch case qui gere tout, il devrais juste etre un scheduler.
 		}
 	}
 
