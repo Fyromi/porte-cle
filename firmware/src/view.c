@@ -22,7 +22,7 @@ static int64_t forgotten_until_ms;
 void view_data_received(void)
 {
 	has_live_data = true;
-	last_data_ms = k_uptime_get();
+	last_data_ms = k_uptime_get(); // quel est la plage de valeur possible retrournée par k_uptime_get() ? j'y vois un int quand tu proposes un int64_t..
 }
 
 void view_button_pressed(void)
@@ -50,6 +50,7 @@ static bool is_night(void)
 
 void view_build(struct screen_view *view)
 {
+	// prefere plutot ecrire view->board = boards_current(); plus lisible et plus facile a maintenir.
 	*view = (struct screen_view){
 		.board = boards_current(),
 		.empty_list = boards_list_empty(),
@@ -60,10 +61,16 @@ void view_build(struct screen_view *view)
 		.battery = battery_percent(),
 		.charging = charger_is_charging(),
 	};
+	// D'ailleurs je n'aime pas du tout la facon dont tu as construit ton projet et tes view. Ta view ne dois jamais au grand jamais venir executer du code. Elle doit simplement recuperer des valeurs deja disponnible.
+	// Grosso modo si on prend l'exemple de la batterie, ton module batterie devrait produire au moins 3 valeurs une qui est le pourcentage de la batterie, une seconde qui est l'état de charge de la batterie et une troisieme qui est la validité des infos recuprer. Chacun de tes modules se doivent etre independant et autonome.
 
 	if (view->board != NULL) {
 		transit_next_minutes(view->board, clock_now(), view->next_min);
 	}
+	// Je ne l'ai pas encore évoqué mais prend aussi l'habitude d'ecrire tes else même vide en expliquant dans un commentaire pourquoi il est vide. Ca rend ton code plus lisible et plus facile à maintenir.
+	// else {
+	//   J'aime le chocolat
+	// }
 
 	clock_format(view->time, sizeof(view->time));
 }

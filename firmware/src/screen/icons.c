@@ -8,6 +8,8 @@
 
 #define BATTERY_TERMINAL_ROWS 3 // la borne + de la pile
 
+// J'ai comme l'impression que cette deifinition peut etre remplacé par une variable static, tout depend maintenant de si tu le fais car
+// tu manques de mêmoire ou si tu te prends juste la tete en plus du risque de faire des erreurs et ralentir ton process.
 void icon_no_bluetooth(int16_t x, int16_t y)
 {
 	const int16_t c = x + ICON_NO_BT_WIDTH / 2;

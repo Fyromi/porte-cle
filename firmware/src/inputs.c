@@ -11,6 +11,12 @@
 
 LOG_MODULE_REGISTER(inputs, CONFIG_APP_LOG_LEVEL);
 
+// Je vais faire simple la gestion de tes bouttons est compliqué pour rien du tout, surtout que tu mets beaucoup trop d'intelligence dans les callbacks d'events.
+// Chaque fois qu'une callback a lieu elle interrompt ta boucle principale et fait des actions qui ne sont pas thread safe. Il faut juste lever un flag dans la
+// callback et traiter ce flag dans la boucle principale. C'est beaucoup plus simple et plus sûr.
+// En plus j'ai l'impression que tu géres le changement de page de ton application alors que tu pars sur un appuie long pour oublier l'iphone ou redemarrer.
+
+
 /*
  * Horaires reçus (thread Bluetooth), rangés par main sur EVT_DATA. Une liste
  * complète arrive d'un coup, une notification par panneau : on les garde tous.
@@ -180,7 +186,8 @@ void inputs_take_time(void)
 
 void inputs_forget_phone(void)
 {
-	(void)phone_link_forget();
+	(void)phone_link_forget(); // pourquoi tu ignores le retour de cette fonction ? si c'est expres commentaire est le bienvenue, sinon tu devrais le traiter et loguer une erreur si besoin.
+	// D'ailleurs l'erreur peut egalement etre un succes gérer par ton application pour effectuer un evenement
 }
 
 bool inputs_link_ready(void)

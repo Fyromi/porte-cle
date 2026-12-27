@@ -9,6 +9,12 @@
 
 static const struct device *const display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 
+// je te conseille plutot se type d'écriture qui te simplifiera l'ecriture de ton code:
+// typedef struct {
+//   uint8_t idx;
+//   uint8_t width;
+// } font_info_t;
+// static font_info_t fonts[FONT_COUNT];
 static struct {
 	uint8_t idx;
 	uint8_t width;
@@ -18,12 +24,12 @@ static int find_font(uint8_t height, enum draw_font font)
 {
 	int count = cfb_get_numof_fonts(display);
 
-	for (int i = 0; i < count; i++) {
+	for (int i = 0; i < count; i++) { // on ne declare pas de variable dans la boucle for, c'est a declarer en debut de fonction avec un nom explicite pour que ce soit plus lisible et plus facile à maintenir.
 		uint8_t w;
 		uint8_t h;
 
 		if (cfb_get_font_size(display, i, &w, &h) == 0 && h == height) {
-			fonts[font].idx = i;
+			fonts[font].idx = i; // Probleme de type, un int ne peux pas convenir dans un uint8_t. Il faut faire attention aux types de données que l'on utilise pour éviter les erreurs de compilation et les comportements inattendus à l'exécution.
 			fonts[font].width = w;
 			return 0;
 		}
@@ -32,8 +38,10 @@ static int find_font(uint8_t height, enum draw_font font)
 	return -ENOENT;
 }
 
+// ta fonction s'appel draw init mais elle ne fait pas que de l'initialisation, elle trouve les polices et les stocke dans un tableau. Il serait plus clair de renommer la fonction en find_fonts ou load_fonts pour refléter son rôle réel.
 int draw_init(void)
 {
+	// separe les appels de fonction et les conditions pour plus de lisibilité et de facilité de débogage.
 	if (find_font(FONT_SMALL_HEIGHT, FONT_SMALL) || find_font(FONT_BIG_HEIGHT, FONT_BIG)) {
 		return -ENOENT;
 	}
@@ -76,7 +84,7 @@ const char *draw_fit(char *buf, size_t size, const char *text, enum draw_font fo
 
 	snprintf(buf, size, "%s", text);
 
-	if (strlen(buf) > max_chars) {
+	if (strlen(buf) > max_chars) { // on evite absolument l'emploi de strlen, il existe par exemple strnlen qui est plus sûr et plus efficace pour éviter les dépassements de tampon et les erreurs de segmentation. En plus juste avant tu as fait un snprintf qui te permet de savoir combien de caractères ont été écrits dans le buffer, donc tu peux utiliser cette valeur pour savoir si le texte a été tronqué ou non.
 		buf[max_chars] = '\0';
 		if (max_chars > 0) {
 			buf[max_chars - 1] = '.';

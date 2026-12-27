@@ -2,6 +2,7 @@
 #include "draw.h"
 #include "icons.h"
 
+// vite ? combien de temps a t'elle ? si elle se retrouve avec 10min ca va lui poser des problemes ^^
 #define BATTERY_LOW 5 // en dessous, la tension chute vite : il est temps de recharger
 
 void gauge_draw_battery(int8_t percent, int16_t x, int16_t top, int16_t bottom)
@@ -9,7 +10,7 @@ void gauge_draw_battery(int8_t percent, int16_t x, int16_t top, int16_t bottom)
 	int16_t center = (top + bottom) / 2;
 	int16_t half = (bottom - top) / 2;
 
-	if (percent < 0) {
+	if (percent < 0) { // Hein ??? quand est-ce que ca arrive ?
 		percent = 100;
 	}
 
